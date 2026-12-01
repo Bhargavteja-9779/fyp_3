@@ -2,3 +2,4 @@
 | tag | commit | date |
 |---|---|---|
 | journal-selected | 587f4ab (re-pointed after D-004 on next commit) | 2026-12-01 |
+| prereg-v1 | a44e832 | 2026-12-01 |
