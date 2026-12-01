@@ -1,16 +1,17 @@
 {
-  "phase": "P1_guidelines",
-  "step": "1_author_guidelines",
+  "phase": "P2_landscape",
+  "step": "2_landscape",
   "status": "in_progress",
   "completed_steps": [
     "C.1",
     "0.1",
     "0.2",
     "0.3",
-    "0.4"
+    "0.4",
+    "1"
   ],
-  "next_action": "Extract Frontiers in Microbiology official author guidelines via web-fetch agent -> journal_selection/author_guidelines.md",
-  "target_journal": "Frontiers in Microbiology",
+  "next_action": "STEP 2 (E.1): landscape search in PubMed/Europe PMC/medRxiv incl. FPH last 3 y; log queries to literature/search_log.csv",
+  "target_journal": "Frontiers in Public Health",
   "publisher": "Frontiers Media SA",
   "topic": null,
   "datasets": [],
@@ -27,5 +28,5 @@
   "session_seq": 1,
   "working_branch": "claude/festive-bohr-cjiqao",
   "last_commit": null,
-  "updated_utc": "2026-12-01T16:54:32Z"
+  "updated_utc": "2026-12-01T16:57:25Z"
 }

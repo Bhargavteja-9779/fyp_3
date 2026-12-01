@@ -51,3 +51,6 @@ Hard filter 4 (median <=90 d) applied to the sensitivity median (intervals >=14 
 | The Lancet Infectious Diseases | 2 | 3 | 5 | 2 | 1 | 2.65 |
 
 Rationale: FMICRO has the fastest clean median (all 60 sampled articles carry a revision date, no artefacts), the largest volume of computational/surveillance AMR papers (section Antimicrobials, Resistance and Chemotherapy), and a mirror-reported JCR 2025 Q1 in Microbiology. FPH fits surveillance/stewardship well but is slower with a lower JIF rank. ASHE: no verified JCR Q1 (JIF rank scored 1; fails filter 2 unless verified). LID: Q1 but scope volume for computational AMR is small, editorial bar extreme, timeline data contaminated by commissioned content.
+
+## Revision (D-004)
+Frontiers in Microbiology REJECTED on hard filter 5 after reading the official section scope (computational-only and epidemiological prevalence studies excluded). Selected: Frontiers in Public Health (score 3.80; median 69 d).

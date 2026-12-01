@@ -1,4 +1,4 @@
 # Tags (git proxy refuses tag pushes with HTTP 403; tags recorded here and kept locally)
 | tag | commit | date |
 |---|---|---|
-| journal-selected | b5a2e7a | 2026-12-01 |
+| journal-selected | 587f4ab (re-pointed after D-004 on next commit) | 2026-12-01 |
