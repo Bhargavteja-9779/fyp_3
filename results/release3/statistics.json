@@ -1,0 +1,756 @@
+{
+ "reason": "release run 3 (D4): pre-registered A6 for R2 + lead time, probabilistic persistence control, smoothed probabilities; commit fd0ffaa",
+ "all_pathogen_R1": {
+  "internal": {
+   "n": 135,
+   "n_events": 135,
+   "brier_P": 2.49500749001287e-07,
+   "brier_B1": 2.49500749001287e-07,
+   "note": "not estimable (<10 events or non-events)"
+  },
+  "external": {
+   "n": 36,
+   "n_events": 36,
+   "brier_P": 3.0494535989045274e-07,
+   "brier_B1": 4.712791925579465e-07,
+   "note": "not estimable (<10 events or non-events)"
+  },
+  "lead_time": [
+   {
+    "country": "AT",
+    "first_event": 2023.0,
+    "first_alert_origin": 2022,
+    "lead": 1.0
+   },
+   {
+    "country": "BE",
+    "first_event": 2023.0,
+    "first_alert_origin": 2022,
+    "lead": 1.0
+   },
+   {
+    "country": "BG",
+    "first_event": 2023.0,
+    "first_alert_origin": 2022,
+    "lead": 1.0
+   },
+   {
+    "country": "CY",
+    "first_event": 2023.0,
+    "first_alert_origin": 2022,
+    "lead": 1.0
+   },
+   {
+    "country": "CZ",
+    "first_event": 2023.0,
+    "first_alert_origin": 2022,
+    "lead": 1.0
+   },
+   {
+    "country": "DE",
+    "first_event": 2023.0,
+    "first_alert_origin": 2022,
+    "lead": 1.0
+   },
+   {
+    "country": "DK",
+    "first_event": 2023.0,
+    "first_alert_origin": 2022,
+    "lead": 1.0
+   },
+   {
+    "country": "EE",
+    "first_event": 2023.0,
+    "first_alert_origin": 2022,
+    "lead": 1.0
+   },
+   {
+    "country": "EL",
+    "first_event": 2023.0,
+    "first_alert_origin": 2022,
+    "lead": 1.0
+   },
+   {
+    "country": "ES",
+    "first_event": 2023.0,
+    "first_alert_origin": 2022,
+    "lead": 1.0
+   },
+   {
+    "country": "FI",
+    "first_event": 2023.0,
+    "first_alert_origin": 2022,
+    "lead": 1.0
+   },
+   {
+    "country": "FR",
+    "first_event": 2024.0,
+    "first_alert_origin": 2022,
+    "lead": 2.0
+   },
+   {
+    "country": "HR",
+    "first_event": 2023.0,
+    "first_alert_origin": 2022,
+    "lead": 1.0
+   },
+   {
+    "country": "HU",
+    "first_event": 2023.0,
+    "first_alert_origin": 2022,
+    "lead": 1.0
+   },
+   {
+    "country": "IE",
+    "first_event": 2023.0,
+    "first_alert_origin": 2022,
+    "lead": 1.0
+   },
+   {
+    "country": "IS",
+    "first_event": 2023.0,
+    "first_alert_origin": 2022,
+    "lead": 1.0
+   },
+   {
+    "country": "IT",
+    "first_event": 2023.0,
+    "first_alert_origin": 2022,
+    "lead": 1.0
+   },
+   {
+    "country": "LT",
+    "first_event": 2023.0,
+    "first_alert_origin": 2022,
+    "lead": 1.0
+   },
+   {
+    "country": "LU",
+    "first_event": 2023.0,
+    "first_alert_origin": 2022,
+    "lead": 1.0
+   },
+   {
+    "country": "LV",
+    "first_event": 2023.0,
+    "first_alert_origin": 2022,
+    "lead": 1.0
+   },
+   {
+    "country": "MT",
+    "first_event": 2023.0,
+    "first_alert_origin": 2022,
+    "lead": 1.0
+   },
+   {
+    "country": "NL",
+    "first_event": 2023.0,
+    "first_alert_origin": 2022,
+    "lead": 1.0
+   },
+   {
+    "country": "NO",
+    "first_event": 2023.0,
+    "first_alert_origin": 2022,
+    "lead": 1.0
+   },
+   {
+    "country": "PL",
+    "first_event": 2023.0,
+    "first_alert_origin": 2022,
+    "lead": 1.0
+   },
+   {
+    "country": "PT",
+    "first_event": 2023.0,
+    "first_alert_origin": 2022,
+    "lead": 1.0
+   },
+   {
+    "country": "RO",
+    "first_event": 2023.0,
+    "first_alert_origin": 2022,
+    "lead": 1.0
+   },
+   {
+    "country": "SE",
+    "first_event": 2023.0,
+    "first_alert_origin": 2022,
+    "lead": 1.0
+   },
+   {
+    "country": "SI",
+    "first_event": 2023.0,
+    "first_alert_origin": 2022,
+    "lead": 1.0
+   },
+   {
+    "country": "SK",
+    "first_event": 2023.0,
+    "first_alert_origin": 2022,
+    "lead": 1.0
+   }
+  ]
+ },
+ "all_pathogen_R2": {
+  "internal": {
+   "n": 135,
+   "n_events": 135,
+   "brier_P": 8.909394523780148e-05,
+   "brier_B1": 0.0003125283345063567,
+   "note": "not estimable (<10 events or non-events)"
+  },
+  "external": {
+   "n": 36,
+   "n_events": 36,
+   "brier_P": 0.012758109910957067,
+   "brier_B1": 0.01759565221103682,
+   "note": "not estimable (<10 events or non-events)"
+  },
+  "lead_time": [
+   {
+    "country": "AT",
+    "first_event": 2023.0,
+    "first_alert_origin": 2022,
+    "lead": 1.0
+   },
+   {
+    "country": "BE",
+    "first_event": 2023.0,
+    "first_alert_origin": 2022,
+    "lead": 1.0
+   },
+   {
+    "country": "BG",
+    "first_event": 2023.0,
+    "first_alert_origin": 2022,
+    "lead": 1.0
+   },
+   {
+    "country": "CY",
+    "first_event": 2023.0,
+    "first_alert_origin": 2022,
+    "lead": 1.0
+   },
+   {
+    "country": "CZ",
+    "first_event": 2023.0,
+    "first_alert_origin": 2022,
+    "lead": 1.0
+   },
+   {
+    "country": "DE",
+    "first_event": 2023.0,
+    "first_alert_origin": 2022,
+    "lead": 1.0
+   },
+   {
+    "country": "DK",
+    "first_event": 2023.0,
+    "first_alert_origin": 2022,
+    "lead": 1.0
+   },
+   {
+    "country": "EE",
+    "first_event": 2023.0,
+    "first_alert_origin": 2022,
+    "lead": 1.0
+   },
+   {
+    "country": "EL",
+    "first_event": 2023.0,
+    "first_alert_origin": 2022,
+    "lead": 1.0
+   },
+   {
+    "country": "ES",
+    "first_event": 2023.0,
+    "first_alert_origin": 2022,
+    "lead": 1.0
+   },
+   {
+    "country": "FI",
+    "first_event": 2023.0,
+    "first_alert_origin": 2022,
+    "lead": 1.0
+   },
+   {
+    "country": "FR",
+    "first_event": 2024.0,
+    "first_alert_origin": 2022,
+    "lead": 2.0
+   },
+   {
+    "country": "HR",
+    "first_event": 2023.0,
+    "first_alert_origin": 2022,
+    "lead": 1.0
+   },
+   {
+    "country": "HU",
+    "first_event": 2023.0,
+    "first_alert_origin": 2022,
+    "lead": 1.0
+   },
+   {
+    "country": "IE",
+    "first_event": 2023.0,
+    "first_alert_origin": 2022,
+    "lead": 1.0
+   },
+   {
+    "country": "IS",
+    "first_event": 2023.0,
+    "first_alert_origin": 2022,
+    "lead": 1.0
+   },
+   {
+    "country": "IT",
+    "first_event": 2023.0,
+    "first_alert_origin": 2022,
+    "lead": 1.0
+   },
+   {
+    "country": "LT",
+    "first_event": 2023.0,
+    "first_alert_origin": 2022,
+    "lead": 1.0
+   },
+   {
+    "country": "LU",
+    "first_event": 2023.0,
+    "first_alert_origin": 2022,
+    "lead": 1.0
+   },
+   {
+    "country": "LV",
+    "first_event": 2023.0,
+    "first_alert_origin": 2022,
+    "lead": 1.0
+   },
+   {
+    "country": "MT",
+    "first_event": 2023.0,
+    "first_alert_origin": 2022,
+    "lead": 1.0
+   },
+   {
+    "country": "NL",
+    "first_event": 2023.0,
+    "first_alert_origin": 2022,
+    "lead": 1.0
+   },
+   {
+    "country": "NO",
+    "first_event": 2023.0,
+    "first_alert_origin": 2022,
+    "lead": 1.0
+   },
+   {
+    "country": "PL",
+    "first_event": 2023.0,
+    "first_alert_origin": 2022,
+    "lead": 1.0
+   },
+   {
+    "country": "PT",
+    "first_event": 2023.0,
+    "first_alert_origin": 2022,
+    "lead": 1.0
+   },
+   {
+    "country": "RO",
+    "first_event": 2023.0,
+    "first_alert_origin": 2022,
+    "lead": 1.0
+   },
+   {
+    "country": "SE",
+    "first_event": 2023.0,
+    "first_alert_origin": 2022,
+    "lead": 1.0
+   },
+   {
+    "country": "SI",
+    "first_event": 2023.0,
+    "first_alert_origin": 2022,
+    "lead": 1.0
+   },
+   {
+    "country": "SK",
+    "first_event": 2023.0,
+    "first_alert_origin": 2022,
+    "lead": 1.0
+   }
+  ]
+ },
+ "spectrum_R1": {
+  "internal": {
+   "n": 135,
+   "n_events": 97,
+   "brier_P": 0.03479746471754464,
+   "brier_B1": 0.03377973822529266,
+   "auroc_P": 0.9967444384156267,
+   "auroc_B1": 0.9953879544221378,
+   "cal_slope_P": 5.518231685806672,
+   "citl_P": 0.3818082962786007,
+   "cal_slope_B1": 3.501241398394884,
+   "citl_B1": 0.8483075328804177,
+   "brier_P_ci": [
+    0.008428080338778336,
+    0.06661219016689632
+   ],
+   "brier_B1_ci": [
+    0.004074286746160325,
+    0.06892692204380516
+   ],
+   "auroc_P_ci": [
+    0.9794974927675989,
+    1.0
+   ],
+   "auroc_B1_ci": [
+    0.969424833440791,
+    1.0
+   ],
+   "auroc_diff_ci": [
+    -1.1102230246251565e-16,
+    0.012081082634179985
+   ],
+   "brier_diff_ci": [
+    -0.006189936159966123,
+    0.009667230862991613
+   ]
+  },
+  "external": {
+   "n": 36,
+   "n_events": 19,
+   "brier_P": 0.10655714027342396,
+   "brier_B1": 0.14050049739360426,
+   "auroc_P": 0.9458204334365325,
+   "auroc_B1": 0.9287925696594428,
+   "cal_slope_P": 1.3485301618558478,
+   "citl_P": 0.6328973719871129,
+   "cal_slope_B1": 0.5928625380440755,
+   "citl_B1": 1.8689558186703459,
+   "brier_P_ci": [
+    0.004840508586762333,
+    0.224074488060502
+   ],
+   "brier_B1_ci": [
+    0.000536787000323464,
+    0.31197526527196856
+   ],
+   "auroc_P_ci": [
+    0.7484285714285716,
+    1.0
+   ],
+   "auroc_B1_ci": [
+    0.6785714285714286,
+    1.0
+   ],
+   "auroc_diff_ci": [
+    0.0,
+    0.0576923076923076
+   ],
+   "brier_diff_ci": [
+    -0.09271203876598486,
+    0.008550002555996562
+   ]
+  },
+  "lead_time": [
+   {
+    "country": "BE",
+    "first_event": 2024.0,
+    "first_alert_origin": 2024,
+    "lead": 0.0
+   },
+   {
+    "country": "BG",
+    "first_event": 2023.0,
+    "first_alert_origin": 2022,
+    "lead": 1.0
+   },
+   {
+    "country": "CY",
+    "first_event": 2023.0,
+    "first_alert_origin": 2022,
+    "lead": 1.0
+   },
+   {
+    "country": "CZ",
+    "first_event": 2023.0,
+    "first_alert_origin": 2022,
+    "lead": 1.0
+   },
+   {
+    "country": "EL",
+    "first_event": 2023.0,
+    "first_alert_origin": 2022,
+    "lead": 1.0
+   },
+   {
+    "country": "ES",
+    "first_event": 2023.0,
+    "first_alert_origin": 2022,
+    "lead": 1.0
+   },
+   {
+    "country": "FR",
+    "first_event": 2024.0,
+    "first_alert_origin": 2022,
+    "lead": 2.0
+   },
+   {
+    "country": "HR",
+    "first_event": 2023.0,
+    "first_alert_origin": 2022,
+    "lead": 1.0
+   },
+   {
+    "country": "HU",
+    "first_event": 2023.0,
+    "first_alert_origin": 2022,
+    "lead": 1.0
+   },
+   {
+    "country": "IE",
+    "first_event": 2023.0,
+    "first_alert_origin": 2023,
+    "lead": 0.0
+   },
+   {
+    "country": "IS",
+    "first_event": 2024.0,
+    "first_alert_origin": 2024,
+    "lead": 0.0
+   },
+   {
+    "country": "IT",
+    "first_event": 2023.0,
+    "first_alert_origin": 2022,
+    "lead": 1.0
+   },
+   {
+    "country": "LT",
+    "first_event": 2023.0,
+    "first_alert_origin": 2022,
+    "lead": 1.0
+   },
+   {
+    "country": "LU",
+    "first_event": 2023.0,
+    "first_alert_origin": 2022,
+    "lead": 1.0
+   },
+   {
+    "country": "LV",
+    "first_event": 2023.0,
+    "first_alert_origin": 2022,
+    "lead": 1.0
+   },
+   {
+    "country": "MT",
+    "first_event": 2023.0,
+    "first_alert_origin": 2022,
+    "lead": 1.0
+   },
+   {
+    "country": "PL",
+    "first_event": 2023.0,
+    "first_alert_origin": 2022,
+    "lead": 1.0
+   },
+   {
+    "country": "PT",
+    "first_event": 2023.0,
+    "first_alert_origin": 2022,
+    "lead": 1.0
+   },
+   {
+    "country": "RO",
+    "first_event": 2023.0,
+    "first_alert_origin": 2022,
+    "lead": 1.0
+   },
+   {
+    "country": "SI",
+    "first_event": 2023.0,
+    "first_alert_origin": 2022,
+    "lead": 1.0
+   },
+   {
+    "country": "SK",
+    "first_event": 2023.0,
+    "first_alert_origin": 2022,
+    "lead": 1.0
+   }
+  ]
+ },
+ "spectrum_R2": {
+  "internal": {
+   "n": 135,
+   "n_events": 78,
+   "brier_P": 0.011861078943996026,
+   "brier_B1": 0.010244964640569034,
+   "auroc_P": 1.0,
+   "auroc_B1": 1.0,
+   "cal_slope_P": 205.97755302082268,
+   "citl_P": 0.10027155136443326,
+   "cal_slope_B1": 61.53629311919321,
+   "citl_B1": -0.21403830281187414,
+   "brier_P_ci": [
+    0.0008964276090628001,
+    0.03055887257980618
+   ],
+   "brier_B1_ci": [
+    0.0015359674711192758,
+    0.023588593987740294
+   ],
+   "auroc_P_ci": [
+    1.0,
+    1.0
+   ],
+   "auroc_B1_ci": [
+    1.0,
+    1.0
+   ],
+   "auroc_diff_ci": [
+    0.0,
+    0.0
+   ],
+   "brier_diff_ci": [
+    -0.0024595691027085717,
+    0.008157698742795459
+   ]
+  },
+  "external": {
+   "n": 36,
+   "n_events": 12,
+   "brier_P": 0.00039434979494919566,
+   "brier_B1": 7.94244050987308e-05,
+   "auroc_P": 1.0,
+   "auroc_B1": 1.0,
+   "cal_slope_P": 6.521545690196847,
+   "citl_P": -1.095058014530137,
+   "cal_slope_B1": 5.848395219497387,
+   "citl_B1": -0.14283153152053069,
+   "brier_P_ci": [
+    1.3445318140622786e-05,
+    0.0010436061884613334
+   ],
+   "brier_B1_ci": [
+    3.7425112350187376e-06,
+    0.00015688052651089624
+   ],
+   "auroc_P_ci": [
+    1.0,
+    1.0
+   ],
+   "auroc_B1_ci": [
+    1.0,
+    1.0
+   ],
+   "auroc_diff_ci": [
+    0.0,
+    0.0
+   ],
+   "brier_diff_ci": [
+    -4.795958841912906e-05,
+    0.0008892414611695301
+   ]
+  },
+  "lead_time": [
+   {
+    "country": "BG",
+    "first_event": 2023.0,
+    "first_alert_origin": 2022,
+    "lead": 1.0
+   },
+   {
+    "country": "CY",
+    "first_event": 2023.0,
+    "first_alert_origin": 2022,
+    "lead": 1.0
+   },
+   {
+    "country": "CZ",
+    "first_event": 2023.0,
+    "first_alert_origin": 2022,
+    "lead": 1.0
+   },
+   {
+    "country": "EL",
+    "first_event": 2023.0,
+    "first_alert_origin": 2022,
+    "lead": 1.0
+   },
+   {
+    "country": "ES",
+    "first_event": 2023.0,
+    "first_alert_origin": 2022,
+    "lead": 1.0
+   },
+   {
+    "country": "HR",
+    "first_event": 2023.0,
+    "first_alert_origin": 2022,
+    "lead": 1.0
+   },
+   {
+    "country": "HU",
+    "first_event": 2023.0,
+    "first_alert_origin": 2022,
+    "lead": 1.0
+   },
+   {
+    "country": "IT",
+    "first_event": 2023.0,
+    "first_alert_origin": 2022,
+    "lead": 1.0
+   },
+   {
+    "country": "LT",
+    "first_event": 2023.0,
+    "first_alert_origin": 2022,
+    "lead": 1.0
+   },
+   {
+    "country": "LV",
+    "first_event": 2023.0,
+    "first_alert_origin": 2022,
+    "lead": 1.0
+   },
+   {
+    "country": "MT",
+    "first_event": 2023.0,
+    "first_alert_origin": 2022,
+    "lead": 1.0
+   },
+   {
+    "country": "PL",
+    "first_event": 2023.0,
+    "first_alert_origin": 2022,
+    "lead": 1.0
+   },
+   {
+    "country": "PT",
+    "first_event": 2023.0,
+    "first_alert_origin": 2022,
+    "lead": 1.0
+   },
+   {
+    "country": "RO",
+    "first_event": 2023.0,
+    "first_alert_origin": 2022,
+    "lead": 1.0
+   },
+   {
+    "country": "SK",
+    "first_event": 2023.0,
+    "first_alert_origin": 2022,
+    "lead": 1.0
+   }
+  ]
+ },
+ "runtime_s": 258.7035434246063
+}
