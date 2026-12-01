@@ -129,4 +129,4 @@ Missing (not reported) pathogen-drug cells: component treated as unknown, contri
 RECORD/STROBE checklist (observational, routinely collected surveillance data) completed as supplementary file; forecasting reported following general forecast-evaluation good practice (proper scoring rules, explicit origins/horizons).
 
 ## Deviations
-(none yet)
+- 2026-12-01 (procedural clarification, stricter than v1; no analysis changed): descriptive analyses A1-A4 are computed for all years only in the release run, after the forecasting pipeline is frozen. Until then, development code runs only on internal countries and years <= 2022, so that no 2023-2025 coverage value or external-country value is seen during development. Split result: external = BE, DE, ES, FI, IS, IT (data/splits).
