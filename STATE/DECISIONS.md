@@ -18,3 +18,7 @@ Note: CID raw median 41.5 d is an artefact (42% of intervals <14 d); sensitivity
 ## 2026-12-01T16:57:25Z D-004 Target journal changed: Frontiers in Microbiology -> Frontiers in Public Health
 Evidence: Frontiers in Microbiology, section Antimicrobials, Resistance and Chemotherapy, scope page (accessed 2026-12-01): "Computational predictions alone, without experimental validation, are not considered" and it discourages "routine antimicrobial susceptibility or epidemiological prevalence studies that do not yield new biological insight" and "economic impact analysis". Part A.1 (computational only) and B2 (no mechanistic/genetic work) make FMICRO a scope failure (hard filter 5).
 Frontiers in Public Health, Infectious Diseases: Epidemiology and Prevention section, explicitly welcomes population-level surveillance, intervention evaluation, One Health AMR and statistical/ML surveillance methods. Next-best D.4 score (3.80), measured median 69 d (<=90 d filter met; >60 d preference not met -> flagged).
+
+## 2026-12-01T17:05:26Z D-005 Research direction: C11 national syndromic coverage of empiric BSI regimens
+Alternatives scored in literature/candidates.md (15 directions). C11 highest total (22.0). C12 (forecast benchmark) and C1 (EU targets) rejected as crowded and overlapping siblings (fyp_2 does EU targets; fyp_1 does release revisions). C2 folded into C11 as estimation engine.
+Constraint adopted: no release-vintage analysis (fyp_1 territory); no causal consumption->resistance modelling or target attainment (fyp_2 territory).
