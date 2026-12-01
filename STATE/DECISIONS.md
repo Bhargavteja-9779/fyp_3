@@ -25,3 +25,8 @@ Constraint adopted: no release-vintage analysis (fyp_1 territory); no causal con
 
 ## 2026-12-01T17:20:35Z D-006 Bug fix in P (development, quick mode)
 Hypothesis: P's quick-mode CRPS (~15 pp vs ~2.5 pp for baselines) was an implementation error. Diagnosis: reconstruction at the origin matched observed L exactly; pooled statistics for pathogen-mix components were computed on raw counts instead of log-ratios vs E. coli, inflating innovation sd. Fix: compute pooled drift/sd on log-ratios. Evaluated on development quick subset only (6 internal countries, origins 2018-2019). No test data involved.
+
+## 2026-12-01T17:42:27Z D-007 After release run 1: degenerate H1, S1 bug, forecasting null
+Findings: (a) all-pathogen 3GC coverage < 90% in all 416 country-years (intrinsic resistance), so H1 is degenerate (kappa 0) and A6 not estimable; (b) S1 implementation error for R-only groups (MRSA, HLG); (c) P not better than ARIMA (internal diff -0.05, CI -0.38 to 0.25) or persistence (+0.15) on locked test; worse than ARIMA externally.
+E.6.5 upgrade options considered: U1 fix S1 (bug); U2 spectrum-restricted coverage as exploratory amendment (clinically meaningful threshold use); U3 present pre-registered S8 (independence overstates combination coverage beyond bounds in 95% of country-years) as a main methodological result (it was pre-registered); U4 report forecasting null with persistence/ARIMA as recommended simple tools; U5 country-level list of where acquired resistance pushes spectrum coverage below 90%. Rejected: re-tuning P on test results (would be test-set fitting); adding new models after test (fishing).
+Chosen: U1, U2 (one extra logged test access, frozen configs), U3, U4, U5. Documented in PREREGISTRATION Deviations D1, D2 before computing.

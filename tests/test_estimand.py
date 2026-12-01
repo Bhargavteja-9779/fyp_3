@@ -80,3 +80,19 @@ def test_independence_can_violate_combined_indicator():
     r, _, _ = coverage_draws(cell(rows), cnt, np.random.default_rng(0), nd=2000)
     ri, _, _ = coverage_draws(cell(rows), cnt, np.random.default_rng(0), nd=2000, opt=Options(independence=True))
     assert np.median(ri["R2"][0]) > np.median(r["R2"][1])
+
+
+def test_spectrum_restriction_r1():
+    # E. coli 10% R (weight 1/2), P. aeruginosa intrinsic (weight 1/2): all-pathogen 3GC coverage 0.45,
+    # spectrum-restricted coverage (P. aeruginosa outside 3GC spectrum) 0.90
+    rows = [["ECO", "3GC", 100000, 10000, 0, 90000], ["PAE", "CARB", 100000, 1000, 0, 99000]]
+    cnt = {"ECO": 100000, "PAE": 100000}
+    a, _, _ = coverage_draws(cell(rows), cnt, np.random.default_rng(0), nd=2000)
+    b, _, _ = coverage_draws(cell(rows), cnt, np.random.default_rng(0), nd=2000, opt=Options(spectrum=True))
+    assert abs(np.median(a["R1"][0]) - 0.45) < 0.005 and abs(np.median(b["R1"][0]) - 0.90) < 0.005
+
+
+def test_s1_mrsa_falls_back_to_R():
+    rows = [["SAU", "MRSA", 1000, 100, np.nan, np.nan]]
+    r, _, _ = coverage_draws(cell(rows), {"SAU": 1000}, np.random.default_rng(0), nd=2000, opt=Options(i_as_resistant=True))
+    assert abs(np.median(r["R1"][0]) - 0.9) < 0.01

@@ -9,6 +9,11 @@ import pandas as pd
 
 PATHOGENS = ["ECO", "KPN", "PAE", "ACI", "SAU", "SPN", "EFA", "EFM"]
 REGIMENS = ["R1", "R2", "R3", "R4", "R5", "R6"]
+# D2 (exploratory, post hoc; PREREGISTRATION Deviations): intended spectrum of each regimen
+_GN6 = {"ECO", "KPN", "PAE", "ACI", "SAU", "SPN"}
+SPECTRUM = {"R1": {"ECO", "KPN", "SAU", "SPN"}, "R2": _GN6, "R3": _GN6,
+            "R4": {"ECO", "KPN", "SAU", "SPN", "EFA", "EFM"}, "R5": set(PATHOGENS),
+            "R6": set(PATHOGENS)}  # R6 not restricted (not part of D2)
 
 
 @dataclass
@@ -19,6 +24,7 @@ class Options:
     sau_van: float = 1.0              # S4 (0.99)
     independence: bool = False        # S8 reference: P(both R) = a*b (point)
     fixed_weights: dict = field(default=None)  # S5: pathogen -> mean count, overrides weights
+    spectrum: bool = False            # D2 (exploratory): renormalise weights over the regimen's spectrum
 
 
 def _beta(rng, r, n, nd):
@@ -35,8 +41,9 @@ def resistance_draws(cell: pd.DataFrame, rng, nd: int, opt: Options) -> dict:
             continue
         if opt.i_as_resistant and row.group != "COMB":
             if pd.isna(row.S):
-                continue  # S1 not evaluable for this cell -> treated as missing
-            r = n - float(row.S)
+                r = float(row.R)  # D1: groups without I/S reporting (MRSA, HLG) keep R
+            else:
+                r = n - float(row.S)
         else:
             r = float(row.R)
         if pd.isna(r):
@@ -172,9 +179,11 @@ def coverage_from_components(rd: dict, w: dict, present: list, nd: int, opt: Opt
     res, comp = {}, {}
     for reg in regimens:
         L, U = np.zeros(nd), np.zeros(nd)
-        for p in present:
+        use = [p for p in present if (not opt.spectrum) or p in SPECTRUM[reg]]
+        tot = sum(w[p] for p in use) if opt.spectrum else 1.0
+        for p in use:
             lo, hi = pathogen_q(p, reg, rd, nd, opt)
-            L += w[p] * lo; U += w[p] * hi
+            L += w[p] * lo / tot; U += w[p] * hi / tot
             comp[(reg, p)] = (lo, hi)
         res[reg] = (L, U)
     return res, comp

@@ -172,12 +172,18 @@ def main():
     ap.add_argument("--no-resume", dest="resume", action="store_false")
     ap.add_argument("--release", action="store_true")
     ap.add_argument("--reason", default="")
+    ap.add_argument("--amendment", default="", help="D2: exploratory release run 2 (PREREGISTRATION Deviations)")
     a = ap.parse_args()
     if a.release:
         if not a.reason.strip():
             sys.exit("Refusing locked-test evaluation: --release requires a non-empty --reason.")
         if a.mode != "full":
             sys.exit("Release runs must use --mode full.")
+        if a.amendment == "D2":
+            log_test_access(a.reason, "release run 2 (exploratory D1/D2): locked test + external countries")
+            from release2 import release2  # noqa: E402
+            release2(a.reason)
+            return
         log_test_access(a.reason, "locked temporal test + external countries")
         from release import release_run  # noqa: E402  (separate module, written before first release)
         release_run(a.reason)
