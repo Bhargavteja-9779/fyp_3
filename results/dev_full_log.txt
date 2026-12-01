@@ -11,3 +11,16 @@ B6 {'n_estimators': 200, 'learning_rate': 0.02, 'num_leaves': 8, 'min_child_samp
 B6 {'n_estimators': 200, 'learning_rate': 0.02, 'num_leaves': 4, 'min_child_samples': 20, 'reg_lambda': 1.0} {'R1': np.float64(2.976), 'R2': np.float64(2.88), 'R3': np.float64(3.039)}
 B6 {'n_estimators': 100, 'learning_rate': 0.02, 'num_leaves': 8, 'min_child_samples': 5, 'reg_lambda': 0.0} {'R1': np.float64(3.373), 'R2': np.float64(3.165), 'R3': np.float64(3.498)}
 B6 {'n_estimators': 100, 'learning_rate': 0.02, 'num_leaves': 16, 'min_child_samples': 10, 'reg_lambda': 1.0} {'R1': np.float64(3.467), 'R2': np.float64(3.262), 'R3': np.float64(3.576)}
+B6 {'n_estimators': 400, 'learning_rate': 0.02, 'num_leaves': 16, 'min_child_samples': 10, 'reg_lambda': 5.0} {'R1': np.float64(2.444), 'R2': np.float64(2.613), 'R3': np.float64(2.594)}
+B6 {'n_estimators': 200, 'learning_rate': 0.05, 'num_leaves': 8, 'min_child_samples': 20, 'reg_lambda': 1.0} {'R1': np.float64(2.645), 'R2': np.float64(2.792), 'R3': np.float64(2.892)}
+B6 {'n_estimators': 400, 'learning_rate': 0.1, 'num_leaves': 8, 'min_child_samples': 10, 'reg_lambda': 1.0} {'R1': np.float64(2.614), 'R2': np.float64(2.792), 'R3': np.float64(2.799)}
+B6 {'n_estimators': 100, 'learning_rate': 0.1, 'num_leaves': 8, 'min_child_samples': 10, 'reg_lambda': 1.0} {'R1': np.float64(2.461), 'R2': np.float64(2.621), 'R3': np.float64(2.627)}
+B6 {'n_estimators': 400, 'learning_rate': 0.1, 'num_leaves': 4, 'min_child_samples': 20, 'reg_lambda': 5.0} {'R1': np.float64(2.822), 'R2': np.float64(2.98), 'R3': np.float64(2.94)}
+B6 {'n_estimators': 400, 'learning_rate': 0.05, 'num_leaves': 8, 'min_child_samples': 10, 'reg_lambda': 0.0} {'R1': np.float64(2.525), 'R2': np.float64(2.739), 'R3': np.float64(2.73)}
+B6 {'n_estimators': 400, 'learning_rate': 0.02, 'num_leaves': 8, 'min_child_samples': 20, 'reg_lambda': 5.0} {'R1': np.float64(2.646), 'R2': np.float64(2.76), 'R3': np.float64(2.906)}
+B6 {'n_estimators': 400, 'learning_rate': 0.1, 'num_leaves': 16, 'min_child_samples': 20, 'reg_lambda': 0.0} {'R1': np.float64(2.832), 'R2': np.float64(2.996), 'R3': np.float64(2.986)}
+B6 {'n_estimators': 100, 'learning_rate': 0.02, 'num_leaves': 4, 'min_child_samples': 5, 'reg_lambda': 5.0} {'R1': np.float64(3.578), 'R2': np.float64(3.389), 'R3': np.float64(3.739)}
+B6 {'n_estimators': 100, 'learning_rate': 0.02, 'num_leaves': 4, 'min_child_samples': 5, 'reg_lambda': 5.0} {'R1': np.float64(3.578), 'R2': np.float64(3.389), 'R3': np.float64(3.739)}
+B6 {'n_estimators': 400, 'learning_rate': 0.05, 'num_leaves': 16, 'min_child_samples': 10, 'reg_lambda': 5.0} {'R1': np.float64(2.507), 'R2': np.float64(2.721), 'R3': np.float64(2.721)}
+B6 {'n_estimators': 400, 'learning_rate': 0.02, 'num_leaves': 4, 'min_child_samples': 20, 'reg_lambda': 1.0} {'R1': np.float64(2.642), 'R2': np.float64(2.747), 'R3': np.float64(2.877)}
+B6 {'n_estimators': 200, 'learning_rate': 0.02, 'num_leaves': 8, 'min_child_samples': 5, 'reg_lambda': 5.0} {'R1': np.float64(2.768), 'R2': np.float64(2.711), 'R3': np.float64(2.749)}
