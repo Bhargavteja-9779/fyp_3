@@ -1,0 +1,2 @@
+time_utc,commit,method_version,what,reason
+2026-12-01T17:36:44.023685+00:00,752098c,prereg-v1,locked temporal test + external countries,"pre-registered release run 1 (frozen configs from dev_selected_configs.json, commit 752098c)"
