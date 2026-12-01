@@ -4,3 +4,4 @@
 - 2026-12-01T16:25:43Z Siblings fyp_1, fyp_2 read: both at P0 journal selection, no topic chosen.
 - 2026-12-01T16:25:43Z C.1 bootstrap: MASTER_PROMPT.md, CLAUDE.md, STATE/, verify_state.py.
 - 2026-12-01T16:45:27Z P0.1-0.2: 36 candidates; PubMed history dates sampled (60/journal, 32 measurable); 4 journals lack PubMed dates (Europe PMC fallback running); scope counts computed.
+- 2026-12-01T16:54:32Z P0.3-0.4: verification, D.4 scoring, selected Frontiers in Microbiology (tag journal-selected).

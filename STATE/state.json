@@ -1,15 +1,17 @@
 {
-  "phase": "P0_journal",
-  "step": "0.3_verification",
+  "phase": "P1_guidelines",
+  "step": "1_author_guidelines",
   "status": "in_progress",
   "completed_steps": [
     "C.1",
     "0.1",
-    "0.2"
+    "0.2",
+    "0.3",
+    "0.4"
   ],
-  "next_action": "Write journal_verification.md, journal_comparison.md (scored), selected_journal.md; tag journal-selected",
-  "target_journal": null,
-  "publisher": null,
+  "next_action": "Extract Frontiers in Microbiology official author guidelines via web-fetch agent -> journal_selection/author_guidelines.md",
+  "target_journal": "Frontiers in Microbiology",
+  "publisher": "Frontiers Media SA",
   "topic": null,
   "datasets": [],
   "review_round": 0,
@@ -25,5 +27,5 @@
   "session_seq": 1,
   "working_branch": "claude/festive-bohr-cjiqao",
   "last_commit": null,
-  "updated_utc": "2026-12-01T16:45:27Z"
+  "updated_utc": "2026-12-01T16:54:32Z"
 }
