@@ -13,3 +13,4 @@
 - 2026-12-01T17:33:22Z P6.1: full dev run done; selected configs frozen (results/dev_selected_configs.json). Dev R1 CRPS: P 2.06, best baseline B5 2.23.
 - 2026-12-01T17:46:22Z J.2b: real_reviewer_patterns.md (33 articles, ~87 reports). Leclerc 2020 found as close prior art; novelty map revised.
 - 2026-12-01T22:18:04Z P7.1: manuscript-v1 drafted (3650 words main text), 45 verified refs, style_lint 0 issues, check_numbers 0 untraced.
+- 2026-12-01T22:19:10Z E.6 gate v1 PASS (ours 35 vs ref median 26/p75 29; novelty 3 = p75). Tag topic-frozen.
