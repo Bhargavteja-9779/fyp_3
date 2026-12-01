@@ -3,3 +3,4 @@
 - 2026-12-01T16:25:43Z Network: Default env blocked literature/data hosts; created personal env "fyp_3" with 20 hosts and switched session network.
 - 2026-12-01T16:25:43Z Siblings fyp_1, fyp_2 read: both at P0 journal selection, no topic chosen.
 - 2026-12-01T16:25:43Z C.1 bootstrap: MASTER_PROMPT.md, CLAUDE.md, STATE/, verify_state.py.
+- 2026-12-01T16:45:27Z P0.1-0.2: 36 candidates; PubMed history dates sampled (60/journal, 32 measurable); 4 journals lack PubMed dates (Europe PMC fallback running); scope counts computed.

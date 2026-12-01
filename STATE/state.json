@@ -1,12 +1,29 @@
 {
-  "phase": "P0_journal", "step": "0.1_candidates",
-  "status": "in_progress", "completed_steps": ["C.1"],
-  "next_action": "STEP 0: list >=15 non-MDPI journal candidates; sample received/accepted dates (>=40 articles each, last 12 months) from PubMed/Europe PMC history dates",
-  "target_journal": null, "publisher": null, "topic": null, "datasets": [],
-  "review_round": 0, "open_fatal": 0, "open_major": 0, "open_moderate": 0,
-  "novelty_iteration": 0, "benchmark_score": null, "benchmark_gate_passed": false,
-  "consecutive_minor_only_rounds": 0, "stall_counter": 0,
+  "phase": "P0_journal",
+  "step": "0.3_verification",
+  "status": "in_progress",
+  "completed_steps": [
+    "C.1",
+    "0.1",
+    "0.2"
+  ],
+  "next_action": "Write journal_verification.md, journal_comparison.md (scored), selected_journal.md; tag journal-selected",
+  "target_journal": null,
+  "publisher": null,
+  "topic": null,
+  "datasets": [],
+  "review_round": 0,
+  "open_fatal": 0,
+  "open_major": 0,
+  "open_moderate": 0,
+  "novelty_iteration": 0,
+  "benchmark_score": null,
+  "benchmark_gate_passed": false,
+  "consecutive_minor_only_rounds": 0,
+  "stall_counter": 0,
   "human_blockers": [],
-  "session_seq": 1, "working_branch": "claude/festive-bohr-cjiqao",
-  "last_commit": null, "updated_utc": "2026-12-01T16:25:43Z"
+  "session_seq": 1,
+  "working_branch": "claude/festive-bohr-cjiqao",
+  "last_commit": null,
+  "updated_utc": "2026-12-01T16:45:27Z"
 }
