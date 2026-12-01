@@ -1,0 +1,13 @@
+Analysis,discordance,discordance_lo,discordance_hi,kappa,kappa_lo,kappa_hi,n_country_years,n_flagged_either,n_discordant,n_cov_only,n_res_only
+pre-registered: primary_R1_cov90_ECO10,0.339,0.211,0.492,0.0,-0.0,0.0,416,416,141,141,0
+pre-registered: R1_cov90_ECO20,0.776,0.64,0.901,-0.0,-0.0,0.0,416,416,323,323,0
+pre-registered: R1_cov90_ECOorKPN10,0.18,0.075,0.305,0.0,-0.0,0.0,416,416,75,75,0
+pre-registered: R1_cov80_ECO10,0.237,0.13,0.367,0.468,0.211,0.68,416,359,85,84,1
+pre-registered: R1_cov95_ECO10,0.339,0.211,0.492,0.0,-0.0,0.0,416,416,141,141,0
+pre-registered: R3_cov90_KPNcarb10,0.767,0.631,0.89,0.034,0.006,0.089,411,387,297,297,0
+exploratory D2: R1s_cov90_ECO10,0.154,0.083,0.256,0.753,0.604,0.86,416,298,46,23,23
+exploratory D2: R1s_cov90_ECO20,0.662,0.487,0.828,0.257,0.118,0.442,416,275,182,182,0
+exploratory D2: R1s_cov90_ECOorKPN10,0.204,0.098,0.331,0.576,0.353,0.755,416,343,70,2,68
+exploratory D2: R1s_cov80_ECO10,0.417,0.248,0.611,0.477,0.293,0.658,416,278,116,3,113
+exploratory D2: R1s_cov95_ECO10,0.284,0.174,0.422,0.28,0.122,0.423,416,384,109,109,0
+exploratory D2: R3s_cov90_KPNcarb10,0.43,0.245,0.623,0.626,0.434,0.805,411,149,64,59,5

@@ -112,7 +112,7 @@ def fig_agreement(flag_csv, t_eco):
                    edgecolor="white", linewidth=0.5)
     ax.axvline(10, color=INK2, lw=0.8, ls="--"); ax.axhline(90, color=INK2, lw=0.8, ls="--")
     ax.set_xlabel("3GC-resistant E. coli (% of invasive isolates)")
-    ax.set_ylabel("3GC coverage lower bound (%)")
+    ax.set_ylabel("3GC coverage lower bound (%)" if "A4s" not in str(flag_csv) else "Spectrum-restricted 3GC coverage, lower bound (%)")
     ax.legend(fontsize=6.5, loc="lower left")
     save(fig, "Fig5_rule_agreement")
 
@@ -137,14 +137,30 @@ def fig_forecast(summ, byh, stats):
 def fig_decision(stats):
     fig, axes = plt.subplots(1, 2, figsize=(7.0, 3.0), sharey=True)
     for ax, s in zip(axes, ["internal", "external"]):
-        nb = stats["A6"][s]["net_benefit"]
+        nb = stats["A6s"][s]["net_benefit"]
+        pers = stats["A6s_persistence_rule"][s]["net_benefit"]
         pts = sorted(float(k) for k in nb)
         ax.plot(pts, [nb[str(p)]["model"] for p in pts], color=CAT[0], lw=2, marker="o", ms=4, label="Forecast-based alert")
+        ax.plot(pts, [pers[str(p)]["model"] for p in pts], color=CAT[6], lw=1.2, marker="s", ms=3,
+                label="Last observed value < 90%")
         ax.plot(pts, [nb[str(p)]["treat_all"] for p in pts], color=CAT[1], lw=1.2, label="Alert all")
         ax.plot(pts, [0 for _ in pts], color=INK2, lw=1, ls="--", label="Alert none")
         ax.set_xlabel("Threshold probability"); ax.set_title(s.capitalize(), loc="left", fontsize=8)
     axes[0].set_ylabel("Net benefit"); axes[1].legend(fontsize=6.5)
     save(fig, "Fig7_decision_curve")
+
+
+def fig_independence(s8_csv, base_csv):
+    a = pd.read_csv(base_csv); b = pd.read_csv(s8_csv)
+    m = a[a.regimen == "R2"].merge(b[b.regimen == "R2"][["country", "year", "L"]], on=["country", "year"], suffixes=("", "_ind"))
+    m = m.sort_values("U").reset_index(drop=True)
+    fig, ax = plt.subplots(figsize=(6.8, 3.2))
+    x = np.arange(len(m))
+    ax.fill_between(x, m.L * 100, m.U * 100, color=CAT[0], alpha=0.35, lw=0, label="Identified bounds [L, U]")
+    ax.scatter(x, m.L_ind * 100, s=3, color=CAT[7], label="Independence assumption", zorder=3)
+    ax.set_xlabel("Country-years, ordered by upper bound"); ax.set_ylabel("3GC + aminoglycoside coverage (%)")
+    ax.legend(fontsize=7, loc="lower right"); ax.set_xticks([])
+    save(fig, "Fig8_independence_vs_bounds")
 
 
 def fig_flow(inc):
@@ -172,9 +188,17 @@ def main():
     from amrproj.data import load_tidy
     t = load_tidy(); e = t[(t.pathogen == "ECO") & (t.group == "3GC")]
     e = e.assign(eco3gc=e.R / e.N)[["country", "year", "eco3gc"]]
-    fig_agreement(SRC / "A4_flags_primary_R1_cov90_ECO10.csv", e)
+    R2D = SRC.parent / "release2"
+    if R2D.exists():
+        fig_agreement(R2D / "A4s_flags_R1s_cov90_ECO10.csv", e)
+        S2 = json.loads((R2D / "statistics.json").read_text())
+        fig_decision(S2)
+        fig_independence(SRC / "S_S8_independence.csv", SRC / "A1_coverage_country_year.csv")
+        global OUT
+        o = OUT; OUT = OUT / "supplementary"; OUT.mkdir(exist_ok=True)
+        fig_agreement(SRC / "A4_flags_primary_R1_cov90_ECO10.csv", e)
+        OUT = o
     fig_forecast(pd.read_csv(SRC / "A5_forecast_summary.csv"), pd.read_csv(SRC / "A5_forecast_by_horizon.csv"), STATS)
-    fig_decision(STATS)
     print("figures written to", OUT)
 
 
