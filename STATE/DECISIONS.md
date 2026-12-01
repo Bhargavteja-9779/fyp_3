@@ -22,3 +22,6 @@ Frontiers in Public Health, Infectious Diseases: Epidemiology and Prevention sec
 ## 2026-12-01T17:05:26Z D-005 Research direction: C11 national syndromic coverage of empiric BSI regimens
 Alternatives scored in literature/candidates.md (15 directions). C11 highest total (22.0). C12 (forecast benchmark) and C1 (EU targets) rejected as crowded and overlapping siblings (fyp_2 does EU targets; fyp_1 does release revisions). C2 folded into C11 as estimation engine.
 Constraint adopted: no release-vintage analysis (fyp_1 territory); no causal consumption->resistance modelling or target attainment (fyp_2 territory).
+
+## 2026-12-01T17:20:35Z D-006 Bug fix in P (development, quick mode)
+Hypothesis: P's quick-mode CRPS (~15 pp vs ~2.5 pp for baselines) was an implementation error. Diagnosis: reconstruction at the origin matched observed L exactly; pooled statistics for pathogen-mix components were computed on raw counts instead of log-ratios vs E. coli, inflating innovation sd. Fix: compute pooled drift/sd on log-ratios. Evaluated on development quick subset only (6 internal countries, origins 2018-2019). No test data involved.

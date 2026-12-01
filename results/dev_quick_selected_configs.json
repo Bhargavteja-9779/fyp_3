@@ -1,0 +1,21 @@
+{
+  "B3": {
+    "window": 4
+  },
+  "P": {
+    "damping": 0.7,
+    "shrink_mult": 4.0,
+    "window": 4
+  },
+  "B4": {},
+  "B6": {
+    "learning_rate": 0.05,
+    "min_child_samples": 5,
+    "n_estimators": 200,
+    "num_leaves": 4,
+    "reg_lambda": 1.0
+  },
+  "B2": {},
+  "B5": {},
+  "B1": {}
+}

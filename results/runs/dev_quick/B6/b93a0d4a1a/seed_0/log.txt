@@ -1,0 +1,1 @@
+B6 {'n_estimators': 200, 'learning_rate': 0.05, 'num_leaves': 8, 'min_child_samples': 20, 'reg_lambda': 1.0} cases=108

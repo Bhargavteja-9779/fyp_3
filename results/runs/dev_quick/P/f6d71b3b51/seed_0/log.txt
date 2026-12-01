@@ -1,0 +1,1 @@
+P {'window': 4, 'damping': 0.7, 'shrink_mult': 4.0} cases=108
