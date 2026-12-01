@@ -14,7 +14,7 @@ OPENERS_BANNED = [r"^Notably\b", r"^In conclusion,"]
 
 
 def main(path):
-    txt = Path(path).read_text()
+    txt = Path(path).read_text().split("## References")[0]
     body = re.sub(r"```.*?```", "", txt, flags=re.S)
     issues = []
     for b in BANNED:

@@ -145,6 +145,31 @@ def main():
         put(f"A6s.{s}.pers_brier", f"{pr['brier']:.3f}"); put(f"A6s.{s}.pers_auroc", f"{pr['auroc']:.2f}")
         put(f"A6s.{s}.nb02", f"{e['net_benefit']['0.2']['model']:.3f}"); put(f"A6s.{s}.pers_nb02", f"{pr['net_benefit']['0.2']['model']:.3f}")
         put(f"A6s.{s}.all_nb02", f"{e['net_benefit']['0.2']['treat_all']:.3f}")
+    # drivers of coverage-only discordance (spectrum-restricted, D2)
+    import sys
+    sys.path.insert(0, str(ROOT / "src"))
+    from amrproj.data import load_tidy
+    t = load_tidy()
+    fl = pd.read_csv(R2D / "A4s_flags_R1s_cov90_ECO10.csv")
+    d = fl[fl.cov_flag & ~fl.res_flag][["country", "year"]]
+    pv = t[t.group.isin(["3GC", "MRSA"])].assign(p=lambda x: x.R / x.N).pivot_table(index=["country", "year"], columns="pathogen", values="p")
+    d = d.join(pv, on=["country", "year"])
+    put("A4s.covonly_kpn_or_mrsa_gt20", str(int(((d.KPN > 0.2) | (d.SAU > 0.2)).sum())))
+    s5 = ss[(ss.variant == "S5_fixed_mix") & (ss.regimen == "R1")].iloc[0]
+    put("S5.R1.median_diff", f1(s5.median_diff_L_pp)); put("S5.R1.max_diff", f1(s5.max_abs_diff_L_pp))
+    s3 = ss[(ss.variant == "S3_EFA_carb") & (ss.regimen == "R3")].iloc[0]
+    put("S3.R3.median_diff", f1(s3.median_diff_L_pp))
+    rules = pd.DataFrame([
+        ["E. coli", "1 - R(3GC)", "1 - R(AG)", "1 - R(carbapenem)", "intrinsic R"],
+        ["K. pneumoniae", "1 - R(3GC)", "1 - R(AG)", "1 - R(carbapenem)", "intrinsic R"],
+        ["P. aeruginosa", "intrinsic R", "1 - R(AG)", "1 - R(carbapenem)", "intrinsic R"],
+        ["Acinetobacter spp.", "not covered (S2: unknown)", "1 - R(AG)", "1 - R(carbapenem)", "intrinsic R"],
+        ["S. aureus", "1 - R(MRSA)", "not counted", "1 - R(MRSA)", "covered (S4: 0.99)"],
+        ["S. pneumoniae", "[1 - R(penicillin), 1]", "not counted", "[1 - R(penicillin), 1]", "covered"],
+        ["E. faecalis", "intrinsic R", "not counted", "not covered (S3: 1 - R(aminopenicillin))", "1 - R(vancomycin)"],
+        ["E. faecium", "intrinsic R", "not counted", "not covered", "1 - R(vancomycin)"]],
+        columns=["Pathogen", "3GC", "Aminoglycoside", "Carbapenem", "Vancomycin"])
+    write(rules, "Table1_rules", "Table 1. Probability that an isolate is covered by each agent (primary analysis). R(x): proportion resistant to x reported by EARS-Net; intrinsic R: not covered (EUCAST expert rules); combinations: Frechet bounds tightened by the combined-resistance indicator where available.")
     log = pd.read_csv(ROOT / "results" / "test_access_log.csv")
     put("n_test_access", str(len(log)))
     put("RQ4.best_dev", S1["RQ4_success"]["best_dev_baseline"])

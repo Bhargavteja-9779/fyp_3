@@ -1,6 +1,6 @@
 {
   "phase": "P7_figures_manuscript",
-  "step": "7.0_tables_figures",
+  "step": "7.2_title_gate",
   "status": "in_progress",
   "completed_steps": [
     "C.1",
@@ -18,9 +18,10 @@
     "5.3",
     "4.3",
     "6.1",
-    "6.2"
+    "6.2",
+    "7.1"
   ],
-  "next_action": "make_tables.py (+results/numbers.json), extend make_figures (spectrum panel, S8 independence-vs-bounds figure), then manuscript draft (FPH template), then E.6 gate scoring by fresh subagent",
+  "next_action": "H.2 title candidates -> DECISIONS; E.6 gate: fresh subagent scores manuscript (benchmark/our_scores.csv) + benchmark_compare.py; then review rounds R0-R13",
   "target_journal": "Frontiers in Public Health",
   "publisher": "Frontiers Media SA",
   "topic": "National syndromic coverage of empiric antibiotic regimens for bloodstream infection in 30 European countries (population-level WISCA from EARS-Net), with partial-identification bounds for combination regimens, temporal trends and validated early warning of coverage falling below decision thresholds",
@@ -42,6 +43,6 @@
   "session_seq": 1,
   "working_branch": "claude/festive-bohr-cjiqao",
   "last_commit": null,
-  "updated_utc": "2026-12-01T17:45:46Z",
+  "updated_utc": "2026-12-01T22:18:04Z",
   "method": "Beta-binomial hierarchical estimation of pathogen-drug resistance; regimen coverage = sum over pathogens of share x P(susceptible to >=1 regimen agent); Frechet bounds tightened by EARS-Net combined-resistance indicators; temporal hold-out and leave-country-out validation; probabilistic forecasts of threshold crossing vs pathogen-specific resistance thresholds"
 }

@@ -20,11 +20,14 @@ def main(path):
         return 1
     vals = json.loads((ROOT / "results" / "numbers.json").read_text())
     rendered = {str(v) for v in vals.values()}
-    allow = set(ALLOW.read_text().split()) if ALLOW.exists() else set()
+    allow = set(w for line in ALLOW.read_text().splitlines() if not line.startswith("#") for w in line.split()) if ALLOW.exists() else set()
     # strip reference list and DOIs
-    body = txt.split("## References")[0]
+    body = txt.split("## References")[0].split("## Tables")[0]
     body = re.sub(r"10\.\d{4,9}/\S+", "", body)
-    nums = re.findall(r"(?<![\w.])-?\d+(?:\.\d+)?", body)
+    body = re.sub(r"^#+ [\d.]+ ", "# ", body, flags=re.M)                 # section numbers
+    body = re.sub(r"\((\d+(?:[-,]\d+)*)\)", "", body)                    # numbered citations
+    body = re.sub(r"\b(Figure|Figures|Table|Tables|Section|Sections|S|R|B|D)\s?\d+(?:\.\d+)?(?:-\d+(?:\.\d+)?)?", "", body)
+    nums = re.findall(r"(?<![\w.])-?\d{1,3}(?:,\d{3})+(?![\d])|(?<![\w.])-?\d+(?:\.\d+)?", body)
     bad = sorted({n for n in nums if n not in rendered and n not in allow and n.lstrip("-") not in allow})
     for b in bad:
         print("UNTRACED number:", b)
