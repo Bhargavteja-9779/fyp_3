@@ -1,6 +1,6 @@
-# How well do empiric antibiotic regimens cover bloodstream infection pathogens in Europe? National syndromic coverage with partial identification, 31 countries, 2012-2025
+# Bounding empiric antibiotic coverage of bloodstream infection pathogens from national surveillance data in 31 European countries, 2012-2025
 
-Running title: National syndromic antibiotic coverage in Europe
+Running title: Bounded empiric antibiotic coverage in Europe
 
 Authors: [AUTHOR NAMES]; Affiliations: [AFFILIATIONS]; Corresponding author: [NAME, EMAIL]
 

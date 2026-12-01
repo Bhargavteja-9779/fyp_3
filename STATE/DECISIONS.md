@@ -33,3 +33,13 @@ Chosen: U1, U2 (one extra logged test access, frozen configs), U3, U4, U5. Docum
 
 ## 2026-12-01T17:46:22Z D-008 Prior art found late: Leclerc et al. 2020 (Wellcome Open Res)
 National syndromic composite index from open datasets incl. ECDC Atlas. Consequence: novelty claim 1 (national syndromic coverage from surveillance) withdrawn as "first"; contribution reframed around (i) partial identification + demonstration that independence violates data-implied bounds (pre-registered S8), (ii) 14-year trends with mix/resistance decomposition, (iii) agreement with threshold rules (incl. degenerate pre-registered H1 and exploratory spectrum-restricted analysis), (iv) validated forecasting/early warning (null for P vs simple baselines). Searches missed it because it uses "composite resistance index" wording; added to matrix (55 rows). R2 novelty reviewer must search wording variants.
+
+
+## 2026-12-01 D-009 Title (H.2)
+25 candidates scored 1-5 on: states finding/question, non-specialist clarity, search terms, specificity, no hype, length/no acronyms (scores in this entry's generating script, kept in STATE/titles.tsv). Top 5:
+- 27/30 What share of bloodstream infection pathogens do empiric antibiotic regimens cover? A surveillance study of 31 European countries (18 words)
+- 27/30 Empiric antibiotic coverage of bloodstream infections in Europe declined in half of countries, 2012-2025 (14 words)
+- 27/30 Empiric antibiotic coverage of bloodstream infection pathogens in Europe, 2012-2025: estimates with bounds from national surveillance (16 words)
+- 27/30 Empiric antibiotic coverage for bloodstream infection in 31 European countries: bounded estimates from aggregate surveillance, 2012-2025 (16 words)
+- 27/30 Bounding empiric antibiotic coverage of bloodstream infection pathogens from national surveillance data in 31 European countries, 2012-2025 (17 words)
+Chosen: "Bounding empiric antibiotic coverage of bloodstream infection pathogens from national surveillance data in 31 European countries, 2012-2025" (states the method-finding without claiming more than shown; the decline-led title overstates since coverage rose in some countries). Running title: "Bounded empiric antibiotic coverage in Europe".
