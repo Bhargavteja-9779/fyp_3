@@ -1,0 +1,464 @@
+{
+  "reason": "rehearsal (dev data only)",
+  "A4": {
+    "primary_R1_cov90_ECO10": {
+      "discordance": 0.32567049808429116,
+      "discordance_lo": 0.17254563894523325,
+      "discordance_hi": 0.48659003831417624,
+      "kappa": 0.0,
+      "kappa_lo": -3.9079850466805515e-16,
+      "kappa_hi": 3.7415923746920153e-16,
+      "n_country_years": 261,
+      "n_flagged_either": 261,
+      "n_discordant": 85,
+      "n_cov_only": 85,
+      "n_res_only": 0
+    },
+    "R1_cov90_ECO20": {
+      "discordance": 0.789272030651341,
+      "discordance_lo": 0.6352261586452762,
+      "discordance_hi": 0.9242952783650454,
+      "kappa": 0.0,
+      "kappa_lo": -7.921591310838955e-17,
+      "kappa_hi": 8.141635513917814e-17,
+      "n_country_years": 261,
+      "n_flagged_either": 261,
+      "n_discordant": 206,
+      "n_cov_only": 206,
+      "n_res_only": 0
+    },
+    "R1_cov90_ECOorKPN10": {
+      "discordance": 0.1685823754789272,
+      "discordance_lo": 0.05363984674329502,
+      "discordance_hi": 0.3065134099616858,
+      "kappa": 0.0,
+      "kappa_lo": -6.106226635438363e-16,
+      "kappa_hi": 5.530167518887571e-16,
+      "n_country_years": 261,
+      "n_flagged_either": 261,
+      "n_discordant": 44,
+      "n_cov_only": 44,
+      "n_res_only": 0
+    },
+    "R1_cov80_ECO10": {
+      "discordance": 0.2413793103448276,
+      "discordance_lo": 0.11474868202498736,
+      "discordance_hi": 0.39173776990723025,
+      "kappa": 0.411214953271028,
+      "kappa_lo": 0.0829942199336322,
+      "kappa_hi": 0.690095428886392,
+      "n_country_years": 261,
+      "n_flagged_either": 232,
+      "n_discordant": 56,
+      "n_cov_only": 56,
+      "n_res_only": 0
+    },
+    "R1_cov95_ECO10": {
+      "discordance": 0.32567049808429116,
+      "discordance_lo": 0.17254563894523325,
+      "discordance_hi": 0.48659003831417624,
+      "kappa": 0.0,
+      "kappa_lo": -3.9079850466805515e-16,
+      "kappa_hi": 3.7415923746920153e-16,
+      "n_country_years": 261,
+      "n_flagged_either": 261,
+      "n_discordant": 85,
+      "n_cov_only": 85,
+      "n_res_only": 0
+    },
+    "R3_cov90_KPNcarb10": {
+      "discordance": 0.796,
+      "discordance_lo": 0.6577661188988071,
+      "discordance_hi": 0.9132231404958677,
+      "kappa": 0.021145474077005674,
+      "kappa_lo": 0.0022527723464909393,
+      "kappa_hi": 0.05494505494505489,
+      "n_country_years": 261,
+      "n_flagged_either": 250,
+      "n_discordant": 199,
+      "n_cov_only": 199,
+      "n_res_only": 0
+    }
+  },
+  "H1": {
+    "discordance": 0.32567049808429116,
+    "ci": [
+      0.17254563894523325,
+      0.48659003831417624
+    ],
+    "supported": true,
+    "failed": false
+  },
+  "A5": {
+    "internal": {
+      "B1": {
+        "diff": -0.188772405061259,
+        "lo": -0.369796183513883,
+        "hi": -0.028240824584569658,
+        "p": 0.021,
+        "n": 120,
+        "n_countries": 20,
+        "p_holm": 0.06
+      },
+      "B2": {
+        "diff": -0.3400237619946117,
+        "lo": -0.7631542089234638,
+        "hi": 0.025569722505928826,
+        "p": 0.069,
+        "n": 120,
+        "n_countries": 20,
+        "p_holm": 0.069
+      },
+      "B3": {
+        "diff": -0.4608520761127097,
+        "lo": -0.9344187481828511,
+        "hi": -0.11067887036923094,
+        "p": 0.008,
+        "n": 120,
+        "n_countries": 20,
+        "p_holm": 0.032
+      },
+      "B4": {
+        "diff": -0.4267346163358752,
+        "lo": -0.7646705880441851,
+        "hi": -0.12980510227671702,
+        "p": 0.004,
+        "n": 120,
+        "n_countries": 20,
+        "p_holm": 0.02
+      },
+      "B5": {
+        "diff": -0.4862543209712628,
+        "lo": -0.9611511401569789,
+        "hi": -0.07976072574502333,
+        "p": 0.02,
+        "n": 120,
+        "n_countries": 20,
+        "p_holm": 0.06
+      },
+      "B6": {
+        "diff": -0.4878818145699218,
+        "lo": -0.795119697940196,
+        "hi": -0.2421156789563398,
+        "p": 0.0005,
+        "n": 120,
+        "n_countries": 20,
+        "p_holm": 0.003
+      }
+    },
+    "internal_ablations": {
+      "P_nopool": {
+        "diff": -0.017327293531394398,
+        "lo": -0.08107887610815495,
+        "hi": 0.02811392542693757,
+        "p": 0.616,
+        "n": 120,
+        "n_countries": 20
+      },
+      "P_fullpool": {
+        "diff": 0.011440069367086176,
+        "lo": -0.010094687977123748,
+        "hi": 0.035681126899063054,
+        "p": 0.35,
+        "n": 120,
+        "n_countries": 20
+      },
+      "P_nodamp": {
+        "diff": 0.01769717523585051,
+        "lo": -0.025667593393020983,
+        "hi": 0.055870143405752526,
+        "p": 0.409,
+        "n": 120,
+        "n_countries": 20
+      },
+      "P_nomeas": {
+        "diff": 0.015212075695119353,
+        "lo": -0.0009149384147162193,
+        "hi": 0.035104718827350036,
+        "p": 0.073,
+        "n": 120,
+        "n_countries": 20
+      },
+      "P_direct": {
+        "diff": 0.26613857303815464,
+        "lo": 0.08428384796053585,
+        "hi": 0.45466906313377625,
+        "p": 0.004,
+        "n": 120,
+        "n_countries": 20
+      },
+      "P_hist2012": {
+        "diff": 0.14105277506696237,
+        "lo": 0.01784172447672656,
+        "hi": 0.26583563477475125,
+        "p": 0.026,
+        "n": 120,
+        "n_countries": 20
+      }
+    },
+    "external": {
+      "B1": {
+        "diff": -0.14876046661675468,
+        "lo": -0.3406407667910866,
+        "hi": 0.030107765900440953,
+        "p": 0.087,
+        "n": 18,
+        "n_countries": 3,
+        "p_holm": 0.348
+      },
+      "B2": {
+        "diff": 0.5352131199736866,
+        "lo": 0.006896619904870597,
+        "hi": 1.3356937958575046,
+        "p": 0.0005,
+        "n": 18,
+        "n_countries": 3,
+        "p_holm": 0.003
+      },
+      "B3": {
+        "diff": -0.39296440874169175,
+        "lo": -0.7374400533933351,
+        "hi": -0.09087527824051517,
+        "p": 0.0005,
+        "n": 18,
+        "n_countries": 3,
+        "p_holm": 0.003
+      },
+      "B4": {
+        "diff": -0.2662072051113358,
+        "lo": -1.6007117331787015,
+        "hi": 0.6412863418823419,
+        "p": 0.616,
+        "n": 18,
+        "n_countries": 3,
+        "p_holm": 1.0
+      },
+      "B5": {
+        "diff": 0.3683508115200821,
+        "lo": -0.47948154560639544,
+        "hi": 1.5490629404113487,
+        "p": 0.501,
+        "n": 18,
+        "n_countries": 3,
+        "p_holm": 1.0
+      },
+      "B6": {
+        "diff": 0.0188485185209522,
+        "lo": -0.40159292112773887,
+        "hi": 0.3699679246559915,
+        "p": 0.765,
+        "n": 18,
+        "n_countries": 3,
+        "p_holm": 1.0
+      }
+    },
+    "external_ablations": {
+      "P_nopool": {
+        "diff": 0.046882787578588624,
+        "lo": -0.0009383615193721551,
+        "hi": 0.12716125298184341,
+        "p": 0.087,
+        "n": 18,
+        "n_countries": 3
+      },
+      "P_fullpool": {
+        "diff": -0.050730499039930085,
+        "lo": -0.13073335138201403,
+        "hi": 0.0006924223210372504,
+        "p": 0.087,
+        "n": 18,
+        "n_countries": 3
+      },
+      "P_nodamp": {
+        "diff": 0.10685580049697642,
+        "lo": 0.032990124237781936,
+        "hi": 0.23269412040150333,
+        "p": 0.0005,
+        "n": 18,
+        "n_countries": 3
+      },
+      "P_nomeas": {
+        "diff": 0.02620025818411784,
+        "lo": 0.01385384178783026,
+        "hi": 0.04597403406769288,
+        "p": 0.0005,
+        "n": 18,
+        "n_countries": 3
+      },
+      "P_direct": {
+        "diff": 0.2436855855148233,
+        "lo": -0.07351992074311595,
+        "hi": 0.48671997324908595,
+        "p": 0.087,
+        "n": 18,
+        "n_countries": 3
+      },
+      "P_hist2012": {
+        "diff": 0.1773126851684397,
+        "lo": -0.14287593102398483,
+        "hi": 0.36543551613937114,
+        "p": 0.087,
+        "n": 18,
+        "n_countries": 3
+      }
+    }
+  },
+  "RQ4_success": {
+    "best_dev_baseline": "B5",
+    "internal": {
+      "diff": -0.4862543209712628,
+      "lo": -0.9611511401569789,
+      "hi": -0.07976072574502333,
+      "p": 0.02,
+      "n": 120,
+      "n_countries": 20,
+      "p_holm": 0.06
+    },
+    "external": {
+      "diff": 0.3683508115200821,
+      "lo": -0.47948154560639544,
+      "hi": 1.5490629404113487,
+      "p": 0.501,
+      "n": 18,
+      "n_countries": 3,
+      "p_holm": 1.0
+    },
+    "success": false
+  },
+  "A6": {
+    "internal": {
+      "n": 120,
+      "n_events": 120,
+      "brier": 0.0,
+      "auroc": "not estimable (<10 events or non-events)",
+      "net_benefit": {
+        "0.1": {
+          "model": 1.0,
+          "treat_all": 1.0,
+          "treat_none": 0.0
+        },
+        "0.2": {
+          "model": 1.0,
+          "treat_all": 1.0,
+          "treat_none": 0.0
+        },
+        "0.3": {
+          "model": 1.0,
+          "treat_all": 1.0,
+          "treat_none": 0.0
+        },
+        "0.4": {
+          "model": 1.0,
+          "treat_all": 1.0,
+          "treat_none": 0.0
+        },
+        "0.5": {
+          "model": 1.0,
+          "treat_all": 1.0,
+          "treat_none": 0.0
+        }
+      }
+    },
+    "external": {
+      "n": 18,
+      "n_events": 18,
+      "brier": 0.0,
+      "auroc": "not estimable (<10 events or non-events)",
+      "net_benefit": {
+        "0.1": {
+          "model": 1.0,
+          "treat_all": 1.0,
+          "treat_none": 0.0
+        },
+        "0.2": {
+          "model": 1.0,
+          "treat_all": 1.0,
+          "treat_none": 0.0
+        },
+        "0.3": {
+          "model": 1.0,
+          "treat_all": 1.0,
+          "treat_none": 0.0
+        },
+        "0.4": {
+          "model": 1.0,
+          "treat_all": 1.0,
+          "treat_none": 0.0
+        },
+        "0.5": {
+          "model": 1.0,
+          "treat_all": 1.0,
+          "treat_none": 0.0
+        }
+      }
+    }
+  },
+  "A6_thr95": {
+    "internal": {
+      "n": 120,
+      "n_events": 120,
+      "brier": 0.0,
+      "auroc": "not estimable (<10 events or non-events)",
+      "net_benefit": {
+        "0.1": {
+          "model": 1.0,
+          "treat_all": 1.0,
+          "treat_none": 0.0
+        },
+        "0.2": {
+          "model": 1.0,
+          "treat_all": 1.0,
+          "treat_none": 0.0
+        },
+        "0.3": {
+          "model": 1.0,
+          "treat_all": 1.0,
+          "treat_none": 0.0
+        },
+        "0.4": {
+          "model": 1.0,
+          "treat_all": 1.0,
+          "treat_none": 0.0
+        },
+        "0.5": {
+          "model": 1.0,
+          "treat_all": 1.0,
+          "treat_none": 0.0
+        }
+      }
+    },
+    "external": {
+      "n": 18,
+      "n_events": 18,
+      "brier": 0.0,
+      "auroc": "not estimable (<10 events or non-events)",
+      "net_benefit": {
+        "0.1": {
+          "model": 1.0,
+          "treat_all": 1.0,
+          "treat_none": 0.0
+        },
+        "0.2": {
+          "model": 1.0,
+          "treat_all": 1.0,
+          "treat_none": 0.0
+        },
+        "0.3": {
+          "model": 1.0,
+          "treat_all": 1.0,
+          "treat_none": 0.0
+        },
+        "0.4": {
+          "model": 1.0,
+          "treat_all": 1.0,
+          "treat_none": 0.0
+        },
+        "0.5": {
+          "model": 1.0,
+          "treat_all": 1.0,
+          "treat_none": 0.0
+        }
+      }
+    }
+  }
+}

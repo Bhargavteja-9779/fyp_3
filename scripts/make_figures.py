@@ -65,8 +65,14 @@ def fig_eu_trend(eu):
         ax.fill_between(g.year, g.q1_L * 100, g.q3_L * 100, color=CAT[i], alpha=0.12, lw=0)
         if r == "R2":
             ax.plot(g.year, g.median_U * 100, color=CAT[i], lw=1, ls="--")
-        ax.annotate(REG_LABEL[r], (g.year.iloc[-1], g.median_L.iloc[-1] * 100), xytext=(4, 0),
-                    textcoords="offset points", fontsize=7, color=INK, va="center")
+    ends = sorted(((eu[(eu.regimen == r)].sort_values("year").median_L.iloc[-1] * 100, r)
+                   for r in ["R1", "R2", "R3", "R4", "R5"]))
+    placed = []
+    for yv, r in ends:  # nudge end labels apart (min gap 3 points)
+        yl = max(yv, placed[-1] + 3) if placed else yv
+        placed.append(yl)
+        ax.annotate(REG_LABEL[r], (eu.year.max(), yv), xytext=(eu.year.max() + 0.3, yl), fontsize=7, color=INK,
+                    va="center", arrowprops=dict(arrowstyle="-", color=GRID, lw=0.6))
     ax.set_ylabel("Coverage, lower bound (%)"); ax.set_xlabel("Year")
     ax.set_xlim(eu.year.min(), eu.year.max() + 4)
     ax.legend(loc="lower left", fontsize=6.5, ncol=2)
@@ -91,7 +97,7 @@ def fig_change(ch, kg):
     ax2.barh(y + 0.2, k.resistance_pp, height=0.38, color=CAT[6], label="Within-pathogen resistance")
     ax2.axvline(0, color=INK2, lw=0.8)
     ax2.set_xlabel("Decomposition of change (percentage points)")
-    ax2.legend(loc="lower right", fontsize=6.5)
+    ax2.legend(loc="lower center", bbox_to_anchor=(0.5, 1.0), fontsize=6.5, ncol=2)
     save(fig, "Fig4_change_and_decomposition")
 
 
