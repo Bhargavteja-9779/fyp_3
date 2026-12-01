@@ -65,3 +65,4 @@ P {'window': 8, 'damping': 0.85, 'shrink_mult': 0.5} {'R1': np.float64(2.14), 'R
 P {'window': 8, 'damping': 0.85, 'shrink_mult': 4.0} {'R1': np.float64(2.099), 'R2': np.float64(2.411), 'R3': np.float64(2.178)}
 P {'window': 8, 'damping': 1.0, 'shrink_mult': 2.0} {'R1': np.float64(2.143), 'R2': np.float64(2.446), 'R3': np.float64(2.159)}
 P {'window': 8, 'damping': 1.0, 'shrink_mult': 4.0} {'R1': np.float64(2.125), 'R2': np.float64(2.44), 'R3': np.float64(2.186)}
+P_nopool {'R1': np.float64(2.077), 'R2': np.float64(2.363), 'R3': np.float64(2.13)}

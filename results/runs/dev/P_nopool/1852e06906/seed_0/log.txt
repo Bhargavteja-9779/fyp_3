@@ -1,0 +1,1 @@
+P_nopool {'damping': 0.5, 'shrink_mult': 0.0, 'window': 8} cases=846
