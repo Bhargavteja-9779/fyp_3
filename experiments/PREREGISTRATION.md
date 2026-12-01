@@ -88,7 +88,7 @@ Baselines (direct models on the coverage series L; logit scale where relevant):
 - B6 gradient boosting (LightGBM) pooled across internal countries, features: last 3 values of L and of each component proportion and weight, horizon, year; quantile objective for 5%, 50%, 95% plus a Gaussian predictive distribution from the 5-95% range for scoring; tuning budget 30 random configurations, 10 seeds.
 Proposed:
 - P component-wise partially pooled forecaster: each component (each pathogen-drug resistance proportion and the pathogen-mix log-ratios) is modelled on the logit/log-ratio scale as a local linear trend with damped drift, where the drift of each country is shrunk towards the internal-country mean drift for that component (empirical-Bayes normal-normal shrinkage), with binomial measurement error from the Jeffreys posterior; predictive draws of every component are recombined into L by the exact estimand code (section 6), so forecasts respect the identification bounds. Tuning budget: 30 configurations (shrinkage strength, damping, drift window) chosen by development CRPS.
-Ablations of P (A5b): no pooling (shrinkage 0); full pooling (common drift); no damping; no measurement-error layer; direct forecasting of L with the same pooled trend model (removes the component recomposition).
+Ablations of P (A5b): no pooling (shrinkage 0); full pooling (common drift); no damping; no measurement-error layer; direct forecasting of L with the same pooled trend model (removes the component recomposition); P with component history restricted to years >= 2012 (same history length as the direct baselines; added 2026-12-01 before any forecast was run, see Deviations).
 
 ### 8.4 Metrics
 Primary: CRPS of the predictive distribution of L (percentage points), averaged over country x origin x horizon, R1, internal locked test. Secondary: MAE of the median, 80% and 95% interval coverage, interval width, metrics by horizon and regimen, runtime.
@@ -130,3 +130,4 @@ RECORD/STROBE checklist (observational, routinely collected surveillance data) c
 
 ## Deviations
 - 2026-12-01 (procedural clarification, stricter than v1; no analysis changed): descriptive analyses A1-A4 are computed for all years only in the release run, after the forecasting pipeline is frozen. Until then, development code runs only on internal countries and years <= 2022, so that no 2023-2025 coverage value or external-country value is seen during development. Split result: external = BE, DE, ES, FI, IS, IT (data/splits).
+- 2026-12-01 (before any model was fitted): added ablation "P restricted to 2012+ history" so that any advantage of P cannot be attributed only to longer component histories (2005+) unavailable to direct baselines.

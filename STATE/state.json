@@ -12,7 +12,9 @@
     "2",
     "3",
     "5.1",
-    "5.2"
+    "5.2",
+    "4.1",
+    "4.2"
   ],
   "next_action": "refactor estimand to accept component draws; build dev-only pipeline (internal countries, years<=2022): coverage table, baselines B1-B6, proposed P, CRPS; run_all.py with --release lock",
   "target_journal": "Frontiers in Public Health",
@@ -36,6 +38,6 @@
   "session_seq": 1,
   "working_branch": "claude/festive-bohr-cjiqao",
   "last_commit": null,
-  "updated_utc": "2026-12-01T17:16:05Z",
+  "updated_utc": "2026-12-01T17:17:09Z",
   "method": "Beta-binomial hierarchical estimation of pathogen-drug resistance; regimen coverage = sum over pathogens of share x P(susceptible to >=1 regimen agent); Frechet bounds tightened by EARS-Net combined-resistance indicators; temporal hold-out and leave-country-out validation; probabilistic forecasts of threshold crossing vs pathogen-specific resistance thresholds"
 }

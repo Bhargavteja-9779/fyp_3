@@ -164,21 +164,29 @@ def weight_draws(counts: dict, rng, nd: int):
     return out
 
 
-def coverage_draws(cell: pd.DataFrame, counts: dict, rng, nd: int = 4000, opt: Options = None,
-                   regimens=REGIMENS):
-    """Returns {regimen: (L_draws, U_draws)} plus per-pathogen q intervals and weights."""
+def coverage_from_components(rd: dict, w: dict, present: list, nd: int, opt: Options = None,
+                             regimens=REGIMENS):
+    """rd: {(pathogen, group): resistance draws}; w: {pathogen: weight draws}; present: pathogens with
+    weight > 0. Returns {regimen: (L, U)} and per-pathogen intervals."""
     opt = opt or Options()
-    rd = resistance_draws(cell, rng, nd, opt)
-    cnt = opt.fixed_weights if opt.fixed_weights is not None else counts
-    w = weight_draws(cnt, rng, nd)
     res, comp = {}, {}
     for reg in regimens:
         L, U = np.zeros(nd), np.zeros(nd)
-        for p in PATHOGENS:
-            if counts.get(p, 0) <= 0 and opt.fixed_weights is None:
-                continue
+        for p in present:
             lo, hi = pathogen_q(p, reg, rd, nd, opt)
             L += w[p] * lo; U += w[p] * hi
             comp[(reg, p)] = (lo, hi)
         res[reg] = (L, U)
+    return res, comp
+
+
+def coverage_draws(cell: pd.DataFrame, counts: dict, rng, nd: int = 4000, opt: Options = None,
+                   regimens=REGIMENS):
+    """Returns {regimen: (L_draws, U_draws)}, per-pathogen q intervals and weight draws."""
+    opt = opt or Options()
+    rd = resistance_draws(cell, rng, nd, opt)
+    cnt = opt.fixed_weights if opt.fixed_weights is not None else counts
+    w = weight_draws(cnt, rng, nd)
+    present = [p for p in PATHOGENS if (cnt.get(p, 0) > 0)]
+    res, comp = coverage_from_components(rd, w, present, nd, opt, regimens)
     return res, comp, w
