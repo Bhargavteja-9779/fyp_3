@@ -66,3 +66,22 @@ P {'window': 8, 'damping': 0.85, 'shrink_mult': 4.0} {'R1': np.float64(2.099), '
 P {'window': 8, 'damping': 1.0, 'shrink_mult': 2.0} {'R1': np.float64(2.143), 'R2': np.float64(2.446), 'R3': np.float64(2.159)}
 P {'window': 8, 'damping': 1.0, 'shrink_mult': 4.0} {'R1': np.float64(2.125), 'R2': np.float64(2.44), 'R3': np.float64(2.186)}
 P_nopool {'R1': np.float64(2.077), 'R2': np.float64(2.363), 'R3': np.float64(2.13)}
+P_fullpool {'R1': np.float64(2.064), 'R2': np.float64(2.363), 'R3': np.float64(2.168)}
+P_nodamp {'R1': np.float64(2.125), 'R2': np.float64(2.44), 'R3': np.float64(2.186)}
+P_nomeas {'R1': np.float64(2.07), 'R2': np.float64(2.379), 'R3': np.float64(2.176)}
+P_direct {'R1': np.float64(2.204), 'R2': np.float64(2.491), 'R3': np.float64(2.497)}
+P_hist2012 {'R1': np.float64(2.1), 'R2': np.float64(2.399), 'R3': np.float64(2.254)}
+     model                                                                                                      cfg     crps      mae    cov95
+         P                                                        {"damping": 0.5, "shrink_mult": 4.0, "window": 8} 2.062885 2.777911 0.914894
+P_fullpool                                     {"damping": 0.5, "full_pool": true, "shrink_mult": 4.0, "window": 8} 2.064178 2.797750 0.914894
+  P_nomeas                                   {"damping": 0.5, "meas_error": false, "shrink_mult": 4.0, "window": 8} 2.070333 2.784978 0.918440
+  P_nopool                                                        {"damping": 0.5, "shrink_mult": 0.0, "window": 8} 2.076558 2.818282 0.918440
+P_hist2012                                      {"damping": 0.5, "min_year": 2012, "shrink_mult": 4.0, "window": 8} 2.099806 2.751774 0.826241
+  P_nodamp                                                        {"damping": 1.0, "shrink_mult": 4.0, "window": 8} 2.125079 2.894398 0.914894
+  P_direct                                        {"damping": 0.5, "direct": true, "shrink_mult": 4.0, "window": 8} 2.203994 2.852533 0.804965
+        B5                                                                                                       {} 2.226860 2.838175 0.723404
+        B6 {"learning_rate": 0.05, "min_child_samples": 5, "n_estimators": 200, "num_leaves": 4, "reg_lambda": 0.0} 2.369621 3.159306 0.936170
+        B2                                                                                                       {} 2.393194 2.735454 0.851064
+        B1                                                                                                       {} 2.476250 2.842098 0.847518
+        B4                                                                                                       {} 2.515160 3.137611 0.567376
+        B3                                                                                            {"window": 6} 2.760083 3.430056 0.882979

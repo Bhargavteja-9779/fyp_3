@@ -10,3 +10,4 @@
 - 2026-12-01T17:14:24Z P5.2: PREREGISTRATION.md written before any outcome computed (tag prereg-v1).
 - 2026-12-01T17:16:05Z P5.3: data loader, estimand (Frechet bounds) + 9 unit tests, splits (external BE DE ES FI IS IT).
 - 2026-12-01T17:26:43Z E.6.2: 22 FPH reference papers scored from full text (median total 26/55, p75 29); none on regimen coverage.
+- 2026-12-01T17:33:22Z P6.1: full dev run done; selected configs frozen (results/dev_selected_configs.json). Dev R1 CRPS: P 2.06, best baseline B5 2.23.

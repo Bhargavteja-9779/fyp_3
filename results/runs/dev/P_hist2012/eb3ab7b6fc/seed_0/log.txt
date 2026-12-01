@@ -1,0 +1,1 @@
+P_hist2012 {'damping': 0.5, 'shrink_mult': 4.0, 'window': 8, 'min_year': 2012} cases=846

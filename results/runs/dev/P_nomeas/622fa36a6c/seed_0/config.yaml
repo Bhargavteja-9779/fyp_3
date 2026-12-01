@@ -1,0 +1,5 @@
+damping: 0.5
+meas_error: false
+model: P_nomeas
+shrink_mult: 4.0
+window: 8

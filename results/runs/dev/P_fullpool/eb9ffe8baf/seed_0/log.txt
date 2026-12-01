@@ -1,0 +1,1 @@
+P_fullpool {'damping': 0.5, 'shrink_mult': 4.0, 'window': 8, 'full_pool': True} cases=846

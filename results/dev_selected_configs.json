@@ -1,0 +1,55 @@
+{
+  "P": {
+    "damping": 0.5,
+    "shrink_mult": 4.0,
+    "window": 8
+  },
+  "P_fullpool": {
+    "damping": 0.5,
+    "full_pool": true,
+    "shrink_mult": 4.0,
+    "window": 8
+  },
+  "P_nomeas": {
+    "damping": 0.5,
+    "meas_error": false,
+    "shrink_mult": 4.0,
+    "window": 8
+  },
+  "P_nopool": {
+    "damping": 0.5,
+    "shrink_mult": 0.0,
+    "window": 8
+  },
+  "P_hist2012": {
+    "damping": 0.5,
+    "min_year": 2012,
+    "shrink_mult": 4.0,
+    "window": 8
+  },
+  "P_nodamp": {
+    "damping": 1.0,
+    "shrink_mult": 4.0,
+    "window": 8
+  },
+  "P_direct": {
+    "damping": 0.5,
+    "direct": true,
+    "shrink_mult": 4.0,
+    "window": 8
+  },
+  "B5": {},
+  "B6": {
+    "learning_rate": 0.05,
+    "min_child_samples": 5,
+    "n_estimators": 200,
+    "num_leaves": 4,
+    "reg_lambda": 0.0
+  },
+  "B2": {},
+  "B1": {},
+  "B4": {},
+  "B3": {
+    "window": 6
+  }
+}
