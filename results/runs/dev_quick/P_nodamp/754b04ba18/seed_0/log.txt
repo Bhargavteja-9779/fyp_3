@@ -1,0 +1,1 @@
+P_nodamp {'damping': 1.0, 'shrink_mult': 4.0, 'window': 4} cases=108

@@ -1,4 +1,14 @@
 {
+  "P_nopool": {
+    "damping": 0.7,
+    "shrink_mult": 0.0,
+    "window": 4
+  },
+  "P_nodamp": {
+    "damping": 1.0,
+    "shrink_mult": 4.0,
+    "window": 4
+  },
   "B3": {
     "window": 4
   },
@@ -7,7 +17,25 @@
     "shrink_mult": 4.0,
     "window": 4
   },
+  "P_nomeas": {
+    "damping": 0.7,
+    "meas_error": false,
+    "shrink_mult": 4.0,
+    "window": 4
+  },
+  "P_fullpool": {
+    "damping": 0.7,
+    "full_pool": true,
+    "shrink_mult": 4.0,
+    "window": 4
+  },
   "B4": {},
+  "P_hist2012": {
+    "damping": 0.7,
+    "min_year": 2012,
+    "shrink_mult": 4.0,
+    "window": 4
+  },
   "B6": {
     "learning_rate": 0.05,
     "min_child_samples": 5,
@@ -17,5 +45,11 @@
   },
   "B2": {},
   "B5": {},
+  "P_direct": {
+    "damping": 0.7,
+    "direct": true,
+    "shrink_mult": 4.0,
+    "window": 4
+  },
   "B1": {}
 }

@@ -1,0 +1,4 @@
+damping: 1.0
+model: P_nodamp
+shrink_mult: 4.0
+window: 4

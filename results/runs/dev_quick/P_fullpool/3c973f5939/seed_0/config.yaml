@@ -1,0 +1,5 @@
+damping: 0.7
+full_pool: true
+model: P_fullpool
+shrink_mult: 4.0
+window: 4

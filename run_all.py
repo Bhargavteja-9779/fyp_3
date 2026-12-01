@@ -124,6 +124,23 @@ def development(mode, resume=True):
             summary.append(dict(model=model, cfg=json.dumps(cfg, sort_keys=True), cfg_hash=chash(cfg), regimen=reg,
                                 n=len(g), crps=g.crps.mean(), mae=g.ae.mean(), cov95=g.cov95.mean()))
         print(model, cfg, {r: round(g.crps.mean(), 3) for r, g in df.groupby("regimen")}, flush=True)
+    # ablations of the tuned P configuration (PREREGISTRATION 8.3, A5b)
+    bestP = min(((json.loads(x["cfg"]), x["crps"]) for x in summary if x["model"] == "P" and x["regimen"] == "R1"),
+                key=lambda z: z[1])[0]
+    ablations = {"P_nopool": dict(bestP, shrink_mult=0.0), "P_fullpool": dict(bestP, full_pool=True),
+                 "P_nodamp": dict(bestP, damping=1.0), "P_nomeas": dict(bestP, meas_error=False),
+                 "P_direct": dict(bestP, direct=True), "P_hist2012": dict(bestP, min_year=2012)}
+    for name, cfg in ablations.items():
+        if resume and done(exp, name, cfg):
+            df = load_run(exp, name, cfg)
+        else:
+            t0 = time.time()
+            df = ev.run_P(name, PConfig(**cfg), panel, series, case_list, countries)
+            save_run(exp, name, cfg, df, t0, f"{name} {cfg} cases={len(df)}")
+        for reg, g in df.groupby("regimen"):
+            summary.append(dict(model=name, cfg=json.dumps(cfg, sort_keys=True), cfg_hash=chash(cfg), regimen=reg,
+                                n=len(g), crps=g.crps.mean(), mae=g.ae.mean(), cov95=g.cov95.mean()))
+        print(name, {r: round(g.crps.mean(), 3) for r, g in df.groupby("regimen")}, flush=True)
     S = pd.DataFrame(summary)
     S.to_csv(ROOT / "results" / f"{exp}_summary.csv", index=False)
     # tuned selection on R1 development CRPS

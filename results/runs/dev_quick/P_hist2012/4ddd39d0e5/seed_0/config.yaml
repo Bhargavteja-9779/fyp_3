@@ -1,0 +1,5 @@
+damping: 0.7
+min_year: 2012
+model: P_hist2012
+shrink_mult: 4.0
+window: 4
