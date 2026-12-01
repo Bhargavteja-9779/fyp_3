@@ -1,0 +1,7 @@
+[project]
+name = "amrproj"
+version = "1.0.0"
+requires-python = ">=3.11"
+description = "Bounded national syndromic antibiotic coverage from EARS-Net surveillance"
+[tool.setuptools.packages.find]
+where = ["src"]

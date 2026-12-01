@@ -1,25 +1,10 @@
-Table 5. Sensitivity analyses: change in coverage lower bound versus primary analysis (percentage points); share_outside_bounds (%) only for S8.
+Table 5. Sensitivity analyses: change in the lower bound of coverage versus the primary analysis, percentage points (pp), median across country-years (maximum absolute change). S6/S7 (exclusions) are reported in the text. The original S1 implementation treated R-only groups (MRSA, high-level gentamicin) as missing and is superseded (deviation D1; results/release/S_summary.csv).
 
-| variant                   | regimen   |   median_diff_L_pp |   max_abs_diff_L_pp |   share_outside_bounds | note                                                                           |
-|:--------------------------|:----------|-------------------:|--------------------:|-----------------------:|:-------------------------------------------------------------------------------|
-| S1_I_as_R                 | R1        |             -18.71 |               32.69 |                  nan   | implementation error (MRSA/HLG treated as missing); superseded by S1 corrected |
-| S1_I_as_R                 | R2        |             -18.41 |               32.32 |                  nan   | implementation error (MRSA/HLG treated as missing); superseded by S1 corrected |
-| S1_I_as_R                 | R3        |             -19.9  |               33.44 |                  nan   | implementation error (MRSA/HLG treated as missing); superseded by S1 corrected |
-| S2_ACI_3GC_unknown        | R1        |               0    |                0    |                  nan   | nan                                                                            |
-| S2_ACI_3GC_unknown        | R2        |               0    |                0    |                  nan   | nan                                                                            |
-| S2_ACI_3GC_unknown        | R3        |               0    |                0    |                  nan   | nan                                                                            |
-| S3_EFA_carb               | R1        |               0    |                0    |                  nan   | nan                                                                            |
-| S3_EFA_carb               | R2        |               0    |                0    |                  nan   | nan                                                                            |
-| S3_EFA_carb               | R3        |               6.77 |               14.06 |                  nan   | nan                                                                            |
-| S4_SAU_van099             | R1        |               0    |                0    |                  nan   | nan                                                                            |
-| S4_SAU_van099             | R2        |               0    |                0    |                  nan   | nan                                                                            |
-| S4_SAU_van099             | R3        |               0    |                0    |                  nan   | nan                                                                            |
-| S5_fixed_mix              | R1        |              -0.21 |                9.83 |                  nan   | nan                                                                            |
-| S5_fixed_mix              | R2        |              -0.18 |                8.92 |                  nan   | nan                                                                            |
-| S5_fixed_mix              | R3        |              -0.23 |               10.49 |                  nan   | nan                                                                            |
-| S8_independence           | R1        |               0    |                0    |                    0   | nan                                                                            |
-| S8_independence           | R2        |               5.1  |               10.83 |                   95.4 | nan                                                                            |
-| S8_independence           | R3        |               0    |                0    |                    0   | nan                                                                            |
-| S1_I_as_R (corrected, D1) | R1        |              -0.74 |                5.42 |                  nan   | nan                                                                            |
-| S1_I_as_R (corrected, D1) | R2        |              -0.57 |                3.91 |                  nan   | nan                                                                            |
-| S1_I_as_R (corrected, D1) | R3        |              -1.17 |               11.35 |                  nan   | nan                                                                            |
+| Sensitivity analysis                                    | 3GC: median (max abs) change, pp   | 3GC + aminoglycoside: median (max abs) change, pp   | Carbapenem: median (max abs) change, pp   |
+|:--------------------------------------------------------|:-----------------------------------|:----------------------------------------------------|:------------------------------------------|
+| S1 I counted as not covered (corrected, D1)             | -0.7 (5.4)                         | -0.6 (3.9)                                          | -1.2 (11.4)                               |
+| S2 Acinetobacter 3GC coverage unknown                   | 0.0 (0.0)                          | 0.0 (0.0)                                           | 0.0 (0.0)                                 |
+| S3 carbapenem covers ampicillin-susceptible E. faecalis | 0.0 (0.0)                          | 0.0 (0.0)                                           | 6.8 (14.1)                                |
+| S4 S. aureus vancomycin coverage 99%                    | 0.0 (0.0)                          | 0.0 (0.0)                                           | 0.0 (0.0)                                 |
+| S5 pathogen mix fixed at country average                | -0.2 (9.8)                         | -0.2 (8.9)                                          | -0.2 (10.5)                               |
+| S8 independence of joint resistance (reference)         | 0.0 (0.0)                          | 5.1 (10.8)                                          | 0.0 (0.0)                                 |

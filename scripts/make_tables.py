@@ -75,15 +75,22 @@ def main():
     s8b = ss[(ss.variant == "S8_independence") & (ss.regimen == "R6")].iloc[0]
     put("S8.R6.median_diff", f1(s8b.median_diff_L_pp))
     # sensitivity table
-    sens = ss[ss.regimen.isin(["R1", "R2", "R3"])].copy()
     s1c = S2["S1_corrected"]
-    sens.loc[sens.variant == "S1_I_as_R", "note"] = "implementation error (MRSA/HLG treated as missing); superseded by S1 corrected"
-    extra = pd.DataFrame([dict(variant="S1_I_as_R (corrected, D1)", regimen=r, median_diff_L_pp=s1c[r]["median_diff_pp"],
-                               max_abs_diff_L_pp=s1c[r]["max_abs_diff_pp"]) for r in ["R1", "R2", "R3"]])
-    sens = pd.concat([sens, extra])
-    sens["median_diff_L_pp"] = sens.median_diff_L_pp.round(2); sens["max_abs_diff_L_pp"] = sens.max_abs_diff_L_pp.round(2)
-    sens["share_outside_bounds"] = (sens.share_outside_bounds * 100).round(1)
-    write(sens, "Table5_sensitivity", "Table 5. Sensitivity analyses: change in coverage lower bound versus primary analysis (percentage points); share_outside_bounds (%) only for S8.")
+    VN = {"S1c": "S1 I counted as not covered (corrected, D1)", "S2_ACI_3GC_unknown": "S2 Acinetobacter 3GC coverage unknown",
+          "S3_EFA_carb": "S3 carbapenem covers ampicillin-susceptible E. faecalis", "S4_SAU_van099": "S4 S. aureus vancomycin coverage 99%",
+          "S5_fixed_mix": "S5 pathogen mix fixed at country average", "S8_independence": "S8 independence of joint resistance (reference)"}
+    trows = []
+    for v, lab in VN.items():
+        rr = {"Sensitivity analysis": lab}
+        for r in ["R1", "R2", "R3"]:
+            if v == "S1c":
+                md, mx = s1c[r]["median_diff_pp"], s1c[r]["max_abs_diff_pp"]
+            else:
+                x = ss[(ss.variant == v) & (ss.regimen == r)].iloc[0]; md, mx = x.median_diff_L_pp, x.max_abs_diff_L_pp
+            rr[f"{REG[r]}: median (max abs) change, pp"] = f"{md:.1f} ({mx:.1f})"
+        trows.append(rr)
+    write(pd.DataFrame(trows), "Table5_sensitivity",
+          "Table 5. Sensitivity analyses: change in the lower bound of coverage versus the primary analysis, percentage points (pp), median across country-years (maximum absolute change). S6/S7 (exclusions) are reported in the text. The original S1 implementation treated R-only groups (MRSA, high-level gentamicin) as missing and is superseded (deviation D1; results/release/S_summary.csv).")
     for r in ["R1", "R2", "R3"]:
         put(f"S1c.{r}.median_diff", f1(s1c[r]["median_diff_pp"]))
     disc = ss[ss.regimen == "A4_discordance"].set_index("variant").median_diff_L_pp
@@ -99,12 +106,28 @@ def main():
     put("A3.mix_abs_median", f1(kg.mix_pp.abs().median())); put("A3.res_abs_median", f1(kg.resistance_pp.abs().median()))
     put("A3.mix_dominant", str(int((kg.mix_pp.abs() > kg.resistance_pp.abs()).sum())))
     # A4 (pre-registered + D2)
+    LAB = {"primary_R1_cov90_ECO10": ("Pre-registered (primary)", "3GC all-pathogen L < 90%", "E. coli 3GC-R > 10%"),
+           "R1_cov90_ECO20": ("Pre-registered", "3GC all-pathogen L < 90%", "E. coli 3GC-R > 20%"),
+           "R1_cov90_ECOorKPN10": ("Pre-registered", "3GC all-pathogen L < 90%", "E. coli or K. pneumoniae 3GC-R > 10%"),
+           "R1_cov80_ECO10": ("Pre-registered", "3GC all-pathogen L < 80%", "E. coli 3GC-R > 10%"),
+           "R1_cov95_ECO10": ("Pre-registered", "3GC all-pathogen L < 95%", "E. coli 3GC-R > 10%"),
+           "R3_cov90_KPNcarb10": ("Pre-registered", "Carbapenem all-pathogen L < 90%", "K. pneumoniae carbapenem-R > 10%"),
+           "R1s_cov90_ECO10": ("Exploratory (D2)", "3GC spectrum L < 90%", "E. coli 3GC-R > 10%"),
+           "R1s_cov90_ECO20": ("Exploratory (D2)", "3GC spectrum L < 90%", "E. coli 3GC-R > 20%"),
+           "R1s_cov90_ECOorKPN10": ("Exploratory (D2)", "3GC spectrum L < 90%", "E. coli or K. pneumoniae 3GC-R > 10%"),
+           "R1s_cov80_ECO10": ("Exploratory (D2)", "3GC spectrum L < 80%", "E. coli 3GC-R > 10%"),
+           "R1s_cov95_ECO10": ("Exploratory (D2)", "3GC spectrum L < 95%", "E. coli 3GC-R > 10%"),
+           "R3s_cov90_KPNcarb10": ("Exploratory (D2)", "Carbapenem spectrum L < 90%", "K. pneumoniae carbapenem-R > 10%")}
     rows = []
-    for name, d in S1["A4"].items():
-        rows.append(dict(Analysis=f"pre-registered: {name}", **{k: (round(v, 3) if isinstance(v, float) else v) for k, v in d.items()}))
-    for name, d in S2["A4s"].items():
-        rows.append(dict(Analysis=f"exploratory D2: {name}", **{k: (round(v, 3) if isinstance(v, float) else v) for k, v in d.items()}))
-    write(pd.DataFrame(rows), "Table3_rule_agreement", "Table 3. Agreement between coverage-based and single-pathogen threshold rules. Discordance = country-years flagged by exactly one rule / flagged by either; 95% CI by country-cluster bootstrap (2,000 resamples).")
+    for src in (S1["A4"], S2["A4s"]):
+        for name, d in src.items():
+            a, b, c = LAB[name]
+            rows.append({"Analysis": a, "Coverage rule": b, "Resistance rule": c, "Country-years": d["n_country_years"],
+                         "Flagged by either": d["n_flagged_either"], "Coverage rule only": d["n_cov_only"],
+                         "Resistance rule only": d["n_res_only"],
+                         "Discordance, % (95% CI)": f"{100*d['discordance']:.1f} ({100*d['discordance_lo']:.1f}-{100*d['discordance_hi']:.1f})",
+                         "Kappa (95% CI)": f"{d['kappa']:.2f} ({d['kappa_lo']:.2f} to {d['kappa_hi']:.2f})"})
+    write(pd.DataFrame(rows), "Table3_rule_agreement", "Table 3. Agreement between coverage-based and single-pathogen threshold rules. Discordance: country-years flagged by exactly one rule among those flagged by either; 95% CI from a country-cluster bootstrap (2,000 resamples). All-pathogen 3GC rules flag every country-year, so kappa is 0 by construction.")
     h = S1["A4"]["primary_R1_cov90_ECO10"]
     put("H1.disc", pct(h["discordance"])); put("H1.lo", pct(h["discordance_lo"])); put("H1.hi", pct(h["discordance_hi"]))
     put("H1.kappa", f"{h['kappa']:.2f}"); put("H1.n_either", str(h["n_flagged_either"]))
@@ -170,6 +193,11 @@ def main():
         ["E. faecium", "intrinsic R", "not counted", "not covered", "1 - R(vancomycin)"]],
         columns=["Pathogen", "3GC", "Aminoglycoside", "Carbapenem", "Vancomycin"])
     write(rules, "Table1_rules", "Table 1. Probability that an isolate is covered by each agent (primary analysis). R(x): proportion resistant to x reported by EARS-Net; intrinsic R: not covered (EUCAST expert rules); combinations: Frechet bounds tightened by the combined-resistance indicator where available.")
+    d3 = json.loads((ROOT / "results/extra/D3_ascertainment.json").read_text())
+    put("D3.rho_asc", f"{d3['spearman_mix_vs_ascertainment']:.2f}"); put("D3.p_asc", f"{d3['p_asc']:.2f}")
+    put("D3.rho_ent", f"{d3['spearman_mix_vs_enterococcal_change']:.2f}"); put("D3.p_ent", f"{d3['p_ent']:.3f}")
+    put("D3.share_increase", pct(d3["share_countries_increase"])); put("D3.fold", f"{np.exp(d3['median_log_ratio']):.1f}")
+    put("D3.n", str(d3["n"]))
     log = pd.read_csv(ROOT / "results" / "test_access_log.csv")
     put("n_test_access", str(len(log)))
     put("RQ4.best_dev", S1["RQ4_success"]["best_dev_baseline"])

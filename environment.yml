@@ -1,0 +1,6 @@
+name: amr3
+channels: [conda-forge]
+dependencies:
+  - python=3.13
+  - pip
+  - pip: ["-r requirements.txt"]
