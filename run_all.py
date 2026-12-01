@@ -179,6 +179,11 @@ def main():
             sys.exit("Refusing locked-test evaluation: --release requires a non-empty --reason.")
         if a.mode != "full":
             sys.exit("Release runs must use --mode full.")
+        if a.amendment == "D4":
+            log_test_access(a.reason, "release run 3 (D4): pre-registered A6 completion + probabilistic persistence control")
+            from release3 import release3  # noqa: E402
+            release3(a.reason)
+            return
         if a.amendment == "D2":
             log_test_access(a.reason, "release run 2 (exploratory D1/D2): locked test + external countries")
             from release2 import release2  # noqa: E402
