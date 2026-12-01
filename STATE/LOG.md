@@ -7,3 +7,4 @@
 - 2026-12-01T16:54:32Z P0.3-0.4: verification, D.4 scoring, selected Frontiers in Microbiology (tag journal-selected).
 - 2026-12-01T16:57:25Z P1: FMICRO scope excludes computational-only work -> switched target to Frontiers in Public Health; author_guidelines.md written from official pages.
 - 2026-12-01T17:05:26Z P2-P3: logged searches (search_log.csv), 15 candidates scored, kill test; chose C11; siblings rechecked (no overlap).
+- 2026-12-01T17:14:24Z P5.2: PREREGISTRATION.md written before any outcome computed (tag prereg-v1).
