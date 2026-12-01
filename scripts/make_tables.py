@@ -207,6 +207,64 @@ def main():
         put(f"DEV.{m}.crps", f"{d1.loc[m, 'crps']:.2f}")
     ext = (ROOT / "data/splits/external_countries.txt").read_text().split()
     put("external_list", ", ".join(ext))
+    # ---- revision 1 / 2 / release 3
+    V1 = json.loads((ROOT / "results/revision1/statistics.json").read_text())
+    a3 = V1["A3_corrected"]
+    put("A3.n", str(a3["n"])); put("A3.mix_dominant", str(a3["mix_dominant"]))
+    put("A3.mix_abs_median", f1(a3["mix_abs_median"])); put("A3.res_abs_median", f1(a3["res_abs_median"]))
+    put("A3.mix_ui_excl0", str(a3["mix_ui_excl0"])); put("A3.res_ui_excl0", str(a3["res_ui_excl0"]))
+    s8c = V1["S8_corrected"]
+    put("S8.R2.share_outside", pct(s8c["share_above_U_median"])); put("S8.R2.share_above_U975", pct(s8c["share_above_U975"]))
+    put("S8.R2.excess_median", f1(s8c["excess_over_U_median_pp"])); put("S8.R2.excess_max", f1(s8c["excess_over_U_max_pp"]))
+    put("S8.R2.minusL_median", f1(s8c["independence_minus_L_median_pp"]))
+    put("empty_sets", str(V1["empty_identified_sets_point"]["n_empty"])); put("empty_cells", str(V1["empty_identified_sets_point"]["n_cells"]))
+    cc = V1["combined_conservative"]
+    put("cons.ECO", pct(cc["ECO"]["share_m_cons_gt_indep"])); put("cons.KPN", pct(cc["KPN"]["share_m_cons_gt_indep"]))
+    put("cons.Nratio", f"{min(cc['ECO']['median_N_ratio'], cc['KPN']['median_N_ratio']):.3f}")
+    od = V1["A2_overdispersion"]
+    put("A2od.phi", f1(od["phi_median"])); put("A2od.decline", str(od["decline"])); put("A2od.rise", str(od["rise"]))
+    for r, d in V1["A2_all_regimens"].items():
+        put(f"A2all.{r}.decline", str(d["decline"])); put(f"A2all.{r}.rise", str(d["rise"])); put(f"A2all.{r}.median", f1(d["median"]))
+    for r in ("R1", "R3", "R5"):
+        for per, v in V1["S1_by_period"][r].items():
+            put(f"S1p.{r}.{per}", f1(v))
+    pis = V1["PAE_carb_I_share"]
+    put("PAE_I.2019", pct(pis["2019"])); put("PAE_I.2020", pct(pis["2020"])); put("PAE_I.2025", pct(pis["2025"]))
+    put("S9.median", f1(V1["S9_AG_not_alone"]["median_loss_pp"])); put("S9.max", f1(V1["S9_AG_not_alone"]["max_loss_pp"]))
+    put("missing_cells", str(V1["missing_cells"]))
+    for k, v in V1["subgroup_region_R1_median_L"].items():
+        put(f"region.{k.split()[0]}", pct(v))
+    for k, v in V1["subgroup_size_tertile_R1_median_L"].items():
+        put(f"size.{k}", pct(v))
+    for r, v in V1["A1_median_of_country_medians"].items():
+        put(f"A1c.{r}", pct(v))
+    sd = V1["A4s_discordant_straddling_90"]
+    put("A4s.straddle", str(sd["n_ui_straddles"])); put("A4s.disc_countries", str(sd["n_countries"]))
+    V2 = json.loads((ROOT / "results/revision2/statistics.json").read_text())
+    put("U2.tight", f1(V2["U2"]["R2"]["median_tight_pp"])); put("U2.untight", f1(V2["U2"]["R2"]["median_untight_pp"]))
+    put("U2.untight_gt10", pct(V2["U2"]["R2"]["share_untight_gt10"])); put("U2.tight_gt10", pct(V2["U2"]["R2"]["share_tight_gt10"]))
+    put("U2.R6", f1(V2["U2"]["R6"]["median_tight_pp"]))
+    for p_ in ("ECO", "KPN"):
+        u = V2["U5"][p_]
+        put(f"U5.{p_}.ratio", f1(u["median_ratio"])); put(f"U5.{p_}.q1", f1(u["q1"])); put(f"U5.{p_}.q3", f1(u["q3"]))
+        put(f"U5.{p_}.lo_gt1", pct(u["share_lo_gt1"]))
+    for k, v in V2["U3"].items():
+        put(f"U3.{k}", str(v))
+    V3 = json.loads((ROOT / "results/release3/statistics.json").read_text())
+    for est in ("spectrum_R1", "spectrum_R2"):
+        for sname in ("internal", "external"):
+            d = V3[est][sname]
+            for k in ("brier_P", "brier_B1", "auroc_P", "auroc_B1", "cal_slope_P", "citl_P", "n_events", "n"):
+                if k in d:
+                    put(f"D4.{est}.{sname}.{k}", f"{d[k]:.3f}" if isinstance(d[k], float) else str(d[k]))
+            for k in ("brier_diff_ci", "auroc_diff_ci", "auroc_P_ci", "brier_P_ci"):
+                if k in d:
+                    put(f"D4.{est}.{sname}.{k}", f"{d[k][0]:.3f} to {d[k][1]:.3f}")
+    lt = [x for x in V3["spectrum_R1"]["lead_time"] if x["lead"] is not None]
+    put("D4.lead.n_countries", str(len(V3["spectrum_R1"]["lead_time"]))); put("D4.lead.n_alerted", str(len(lt)))
+    put("D4.lead.median", f1(float(np.median([x["lead"] for x in lt]))) if lt else "NA")
+    put("ABL.P_hist2012.internal", f"{S1['A5']['internal_ablations']['P_hist2012']['diff']:.2f}")
+    put("A5.internal.B1.pholm_txt", f"{S1['A5']['internal']['B1']['p_holm']:.3f}")
     (ROOT / "results" / "numbers.json").write_text(json.dumps(N, indent=1, sort_keys=True))
     print(len(N), "numbers;", "tables written")
 
