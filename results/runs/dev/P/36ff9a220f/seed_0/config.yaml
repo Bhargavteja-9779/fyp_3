@@ -1,0 +1,4 @@
+damping: 1.0
+model: P
+shrink_mult: 1.0
+window: 4
