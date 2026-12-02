@@ -6,3 +6,5 @@
 | experiments-v1 | 441ff5b | 2026-12-01 |
 | manuscript-v1 | 7679ec7 | 2026-12-01 |
 | topic-frozen | 8d1c5bd | 2026-12-01 |
+| review-R03 | 55d6cb6 | 2026-12-02 |
+| novelty-v2 | 55d6cb6 | 2026-12-02 |
