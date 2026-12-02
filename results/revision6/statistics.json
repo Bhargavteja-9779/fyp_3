@@ -1,0 +1,134 @@
+{
+ "decomposition_variants": {
+  "all_2012_14_vs_2023_25": {
+   "n": 28,
+   "mix_dominant": 19,
+   "mix_abs_median": 2.325315954676621,
+   "res_abs_median": 1.400307633500585,
+   "total_median": -1.458746078965736,
+   "n_decline": 17
+  },
+  "spectrum_2012_14_vs_2023_25": {
+   "n": 28,
+   "mix_dominant": 4,
+   "mix_abs_median": 0.47951711854396784,
+   "res_abs_median": 1.7445106532749706,
+   "total_median": -0.5675678659337658,
+   "n_decline": 15
+  },
+  "all_2012_15_vs_2022_25": {
+   "n": 28,
+   "mix_dominant": 14,
+   "mix_abs_median": 2.0841519897845346,
+   "res_abs_median": 1.401880058220534,
+   "total_median": -1.2195058964734047,
+   "n_decline": 17
+  },
+  "all_2016_18_vs_2023_25": {
+   "n": 28,
+   "mix_dominant": 11,
+   "mix_abs_median": 0.8725318757985562,
+   "res_abs_median": 1.16806161297303,
+   "total_median": -0.5129567759841518,
+   "n_decline": 17
+  },
+  "all_2012_14_vs_2017_19_preCOVID": {
+   "n": 29,
+   "mix_dominant": 21,
+   "mix_abs_median": 1.5839569899228472,
+   "res_abs_median": 1.014611820529578,
+   "total_median": 0.2203590182755668,
+   "n_decline": 13
+  },
+  "spectrum_2012_14_vs_2017_19_preCOVID": {
+   "n": 29,
+   "mix_dominant": 0,
+   "mix_abs_median": 0.2646507752315619,
+   "res_abs_median": 1.3249519886055672,
+   "total_median": 0.09408981704193958,
+   "n_decline": 14
+  }
+ },
+ "trend_constant_countries": {
+  "n_countries": 28,
+  "med_2012": 0.6972410562597521,
+  "med_2025": 0.6714503735234063,
+  "all_med_2012": 0.6972410562597521,
+  "all_med_2025": 0.6608111563131154
+ },
+ "spectrum_agreement_thresholds": {
+  "0.85": {
+   "kappa": 0.6351803558653158,
+   "kappa_lo": 0.45482837765044326,
+   "kappa_hi": 0.7980024804904389,
+   "discordance": 0.2724014336917563,
+   "n_either": 279
+  },
+  "0.9": {
+   "kappa": 0.7532430689877497,
+   "kappa_lo": 0.608524901669137,
+   "kappa_hi": 0.8589499045357911,
+   "discordance": 0.15436241610738255,
+   "n_either": 298
+  },
+  "0.95": {
+   "kappa": 0.2796136248093541,
+   "kappa_lo": 0.11887478872834892,
+   "kappa_hi": 0.4155996966305631,
+   "discordance": 0.2838541666666667,
+   "n_either": 384
+  }
+ },
+ "independence_excess": {
+  "n": 416,
+  "median_of_medians": 1.9919729333972152,
+  "share_lo_gt0": 0.8870192307692307,
+  "share_median_gt0": 0.9543269230769231,
+  "max_median": 8.189118543643781
+ },
+ "common_base_2025": {
+  "R1": {
+   "n_ge90": 1,
+   "median": 0.7552264564101023
+  },
+  "R2": {
+   "n_ge90": 15,
+   "median": 0.8931850834410004
+  },
+  "R3": {
+   "n_ge90": 20,
+   "median": 0.9571839922220996
+  },
+  "R4": {
+   "n_ge90": 3,
+   "median": 0.7869570830279444
+  },
+  "R5": {
+   "n_ge90": 24,
+   "median": 0.9831042835337525
+  },
+  "n_countries": 30,
+  "n_none_ge90": 6
+ },
+ "S12_SPN_nonwildtype": {
+  "R1": {
+   "median_diff_pp": -0.2252265388507091,
+   "max_abs_pp": 2.1582132355505212
+  },
+  "R3": {
+   "median_diff_pp": -0.22360134102267226,
+   "max_abs_pp": 2.1521968600418884
+  }
+ },
+ "S12_n_cells_with_nwt": 551,
+ "S13_MSSA_not_3GC": {
+  "R1": {
+   "median_L": 0.51013427643235,
+   "median_diff_pp": -17.87530406212629
+  },
+  "R2": {
+   "median_L": 0.5887563554095704,
+   "median_diff_pp": -17.922237770404088
+  }
+ }
+}

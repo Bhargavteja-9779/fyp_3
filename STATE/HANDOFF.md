@@ -10,15 +10,12 @@ amr_3 -> Frontiers in Public Health. Bounded national syndromic coverage of empi
 - E.6 gate v1 PASS (35 vs p75 29) but novelty only = p75.
 - Reviews done: R00 (desk: incomplete statements), R01 (clinical, Major), R02 (novelty, Major: missed Ciccolini 2015 JAC 10.1093/jac/dku336, Hughes 2016 BMJ Open 10.1136/bmjopen-2016-012040, de Kraker 2013 CMI 10.1111/1469-0691.12028, Jeffrey 2020 WOR 10.12688/wellcomeopenres.16153.1, Vihta 2024 Commun Med 10.1038/s43856-024-00606-8, Chang 2015 10.1128/mmbr.00039-14, Lehtinen 2019 10.1371/journal.ppat.1007763, Christoff 2010 10.1086/650446, Tandogdu 2019 10.1371/journal.pone.0214710, Hashiguchi 2019, Alvarez-Uria 2018), R03 (stats, Major: Kitagawa bug, S8 misreport, etc.). Issues in REVIEW/issues.csv (all open).
 
-## Update 2026-12-02
-- Novelty iteration 1 done (D-010): U1 DRIAMS-B isolate-level check (scripts/driams_check.py; data at /tmp only, re-download Zenodo 5640517 DRIAMS_B.tar.gz, extract DRIAMS-B/id/2018/2018_clean.csv), U2 tightening value, U3 2025 decision table, U5 dependence ratio (revision2.py), plus revision1.py corrections and release run 3 (D4).
-- Manuscript v2 rendered; style_lint 0, check_numbers 0 untraced, 55/55 refs verified and cited; abstract 265 words single paragraph.
-- Responses REVIEW/response_R00..R03.md written. Running: independent verifier (updates REVIEW/issues.csv statuses, writes REVIEW/verification_R00-R03.md) and E.6 re-score (benchmark/our_scores.csv OURS_v2).
+## Update 2026-12-02 (after R04-R07)
+Reviews R04 (code), R05 (data), R06 (deployment), R07 (competitor) done; all Major revision; issues in REVIEW/issues.csv (open). Robust core = bounds + independence error (revision6: excess median 2.0 pp, lower MC limit > 0 in 89% of country-years). NOT robust: mix>resistance (spectrum 4/28; window-dependent), 15/29 decline (post-2019 step), rule agreement (threshold-dependent), 2025 regimen ranking (common base: 3GC >=90% in 1/30), population counts.
+D-012 decision + deviation D7 recorded; revision6.py done (results/revision6).
 
-## Next three actions
-1. Commit verifier and re-score outputs; run scripts/benchmark_compare.py 2; fix any issues left open; tag review-R03 and novelty-v1 (record in STATE/tags.md).
-2. Review rounds R04 (code auditor), R05 (data/generalisation), R06 (deployment), R07 (competing researcher), R08 (reproduction from README), R09 (writing), R10 (AE), R11 (rejector), R12 (integrity/biosafety), R13 (busy reader) with fresh subagents using REVIEW/REVIEWER_BRIEF.md; then J.5 cycles.
-3. Final packaging (K): Word manuscript with template/line numbers, cover letter, rejection_risk.md, final_audit.md.
-
-## HUMAN BLOCKERS
-- none blocking; author-only items in manuscript/AUTHOR_VERIFICATION_CHECKLIST.md.
+## FIX BATCH TO DO (in order)
+1. R04-1: fix baseline sd fallback (forecast._pooled_error_sd: no 0.5 fallback; use h-step change sd), re-score dev B1-B3 as experiment "dev_fix" (no test access), redetermine best dev baseline, re-evaluate success criterion from archived test predictions (no new forecasts needed for B1-B3? they need re-scoring with new sd -> logged re-analysis), disclose.
+2. Bugs: R04-6 (revision5 avg share over years with share>0), R04-10 (df-corrected overdispersion), R04-14 (region key collision, Cyprus), R04-17 (Kitagawa 4000 draws, per-cy seeds), R04-12 (straddle with L sampling interval), R04-15 (draw-level clamp freq), R04-16 (captions from variables), R04-8 (Fig 7 from release3 predictions), R04-5 (lead time not estimable for new crossings).
+3. Manuscript restructure (D-012): abstract/results/discussion centred on bounds + independence (pp error with MC interval; drop 9,600 count & per-100k from main text), decomposition reported with spectrum + window variants, trends with pre-COVID window + constant countries, agreement at 85/90/95, 2025 common-base table, forecasting condensed + persistence recommended + "persistence nominally better" wording, model P documented honestly (equations, grids, selected config ~ full pooling) in supplement, GBM feature deviation, S12/S13 (MSSA rule drives levels: -17.9 pp), DRIAMS wording (500 per species; lower bound vs independence; overlap), R06-4 three-state categories, R06-13 implementation paragraph, R05 Atlas penicillin NWT mention, R05-11 within-network external.
+4. Responses R04-R07, verifier, gate re-score; then R08-R13.
