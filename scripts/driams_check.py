@@ -7,7 +7,7 @@ import numpy as np, pandas as pd
 ROOT = Path(__file__).resolve().parents[1]
 d = pd.read_csv(sys.argv[1], low_memory=False)
 R = lambda s: s.eq("R")  # noqa: E731  (I counted as covered, as in the primary analysis)
-rng = np.random.default_rng(20261201); out = {"source": "DRIAMS-B 2018 (Zenodo 5640517, CC0)"}; rows = []
+rng = np.random.default_rng(20261201); out = {"source": f"DRIAMS{(sys.argv[2] if len(sys.argv) > 2 else '_B')} 2018 (Zenodo 5640517, CC0)"}; rows = []
 for sp, key in (("Escherichia coli", "ECO"), ("Klebsiella pneumoniae", "KPN")):
     g = d[d.species == sp]
     both = g[g.Ceftriaxone.notna() & g.Gentamicin.notna()].reset_index(drop=True)
@@ -34,7 +34,8 @@ for sp, key in (("Escherichia coli", "ECO"), ("Klebsiella pneumoniae", "KPN")):
                          err_ind=abs(q_ind - q_true) * 100, err_mid=abs((q_lo + q_hi) / 2 - q_true) * 100,
                          ind_above_U=q_ind > q_hi + 1e-12))
 r = pd.DataFrame(rows)
-odir = ROOT / "results" / "revision2"; r.to_csv(odir / "U1_driams_replicates.csv", index=False)
+tag = sys.argv[2] if len(sys.argv) > 2 else ""
+odir = ROOT / "results" / "revision2"; r.to_csv(odir / f"U1_driams{tag}_replicates.csv", index=False)
 for key, g in r.groupby("species"):
     out[key].update(inside_pct=float(g.inside.mean() * 100), width_tight_median=float(g.width_tight.median()),
                     width_untight_median=float(g.width_untight.median()), err_ind_mean=float(g.err_ind.mean()),
@@ -42,5 +43,5 @@ for key, g in r.groupby("species"):
 out["pooled"] = dict(err_ind_mean=float(r.err_ind.mean()), err_mid_mean=float(r.err_mid.mean()),
                      width_tight_median=float(r.width_tight.median()), width_untight_median=float(r.width_untight.median()),
                      inside_pct=float(r.inside.mean() * 100), n_units=int(len(r)))
-(odir / "U1_driams.json").write_text(json.dumps(out, indent=1, default=float))
+(odir / f"U1_driams{tag}.json").write_text(json.dumps(out, indent=1, default=float))
 print(json.dumps(out, indent=1, default=float))

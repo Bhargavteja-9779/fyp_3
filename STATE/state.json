@@ -22,7 +22,7 @@
     "7.1",
     "7.2"
   ],
-  "next_action": "collect R04-R07 reviews (running), fix, verifier; then R08-R13; then J.5 cycles",
+  "next_action": "resume verifier (R04-R07 + R00-8), gate v5 re-score; then rounds R08-R13",
   "target_journal": "Frontiers in Public Health",
   "publisher": "Frontiers Media SA",
   "topic": "National syndromic coverage of empiric antibiotic regimens for bloodstream infection in 30 European countries (population-level WISCA from EARS-Net), with partial-identification bounds for combination regimens, temporal trends and validated early warning of coverage falling below decision thresholds",
@@ -35,15 +35,15 @@
   "open_fatal": 0,
   "open_major": 0,
   "open_moderate": 1,
-  "novelty_iteration": 2,
+  "novelty_iteration": 3,
   "benchmark_score": 40,
   "benchmark_gate_passed": true,
   "consecutive_minor_only_rounds": 0,
   "stall_counter": 0,
   "human_blockers": [],
-  "session_seq": 2,
+  "session_seq": 3,
   "working_branch": "claude/festive-bohr-cjiqao",
   "last_commit": null,
-  "updated_utc": "2026-12-02T03:50:30Z",
+  "updated_utc": "2026-12-02T18:28:36Z",
   "method": "Beta-binomial hierarchical estimation of pathogen-drug resistance; regimen coverage = sum over pathogens of share x P(susceptible to >=1 regimen agent); Frechet bounds tightened by EARS-Net combined-resistance indicators; temporal hold-out and leave-country-out validation; probabilistic forecasts of threshold crossing vs pathogen-specific resistance thresholds"
 }

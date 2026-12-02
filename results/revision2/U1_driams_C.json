@@ -1,0 +1,43 @@
+{
+ "source": "DRIAMS_C 2018 (Zenodo 5640517, CC0)",
+ "ECO": {
+  "n_species": 927,
+  "n_both": 900,
+  "n_all3": 879,
+  "a": 0.16444444444444445,
+  "b": 0.10333333333333333,
+  "joint": 0.04888888888888889,
+  "ratio_joint_indep": 2.8770706190061026,
+  "mar_diff_pp": 0.6801098906558167,
+  "inside_pct": 84.39999999999999,
+  "width_tight_median": 6.944135229849513,
+  "width_untight_median": 9.999999999999998,
+  "err_ind_mean": 3.0694400000000033,
+  "err_mid_mean": 1.9549638284335196,
+  "ind_above_U_pct": 85.39999999999999
+ },
+ "KPN": {
+  "n_species": 366,
+  "n_both": 366,
+  "n_all3": 366,
+  "a": 0.15027322404371585,
+  "b": 0.060109289617486336,
+  "joint": 0.060109289617486336,
+  "ratio_joint_indep": 6.654545454545455,
+  "mar_diff_pp": 0.0,
+  "inside_pct": 100.0,
+  "width_tight_median": 1.9999999999999907,
+  "width_untight_median": 6.000000000000005,
+  "err_ind_mean": 5.0559600000000025,
+  "err_mid_mean": 0.8459999999999999,
+  "ind_above_U_pct": 98.8
+ },
+ "pooled": {
+  "err_ind_mean": 4.062700000000003,
+  "err_mid_mean": 1.40048191421676,
+  "width_tight_median": 3.0000000000000027,
+  "width_untight_median": 7.9999999999999964,
+  "inside_pct": 92.2,
+  "n_units": 1000
+ }
+}

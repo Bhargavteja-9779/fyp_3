@@ -17,3 +17,4 @@
 - 2026-12-02T03:25:42Z D5 DRIAMS check (midpoint MAE 1.3 vs independence 3.0 pp; joint/indep 2.8 E. coli); manuscript v2 rendered (all checks pass); Fig4 uses corrected A3; RGB TIFFs.
 - 2026-12-02T03:39:17Z E.6 gate v3: ours 40 (significance 3, reproducibility 5).
 - 2026-12-02T03:50:30Z R00-R03 cycle: 44 closed, 4 limitation, 7 author-only, 1 open (R00-8, re-rendered, awaiting verifier). R04-R07 running.
+- 2026-12-02T18:28:36Z D9(b) DRIAMS-C: tightened bound over-tightens in 15.6% of E. coli sub-samples by <=0.38 pp (independence 2.0 pp); manuscript updated.
