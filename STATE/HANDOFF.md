@@ -1,4 +1,4 @@
-# HANDOFF (updated 2026-12-01T22:33:42Z)
+# HANDOFF (updated, superseded below;  2026-12-01T22:33:42Z)
 
 ## Project
 amr_3 -> Frontiers in Public Health. Bounded national syndromic coverage of empiric BSI regimens from EARS-Net 2012-2025 (416 country-years, 31 countries). Manuscript: manuscript/manuscript.md (placeholders) -> scripts/render_manuscript.py -> manuscript_rendered.md. Numbers only from results/numbers.json (scripts/make_tables.py). Tags local only (STATE/tags.md).
@@ -10,10 +10,15 @@ amr_3 -> Frontiers in Public Health. Bounded national syndromic coverage of empi
 - E.6 gate v1 PASS (35 vs p75 29) but novelty only = p75.
 - Reviews done: R00 (desk: incomplete statements), R01 (clinical, Major), R02 (novelty, Major: missed Ciccolini 2015 JAC 10.1093/jac/dku336, Hughes 2016 BMJ Open 10.1136/bmjopen-2016-012040, de Kraker 2013 CMI 10.1111/1469-0691.12028, Jeffrey 2020 WOR 10.12688/wellcomeopenres.16153.1, Vihta 2024 Commun Med 10.1038/s43856-024-00606-8, Chang 2015 10.1128/mmbr.00039-14, Lehtinen 2019 10.1371/journal.ppat.1007763, Christoff 2010 10.1086/650446, Tandogdu 2019 10.1371/journal.pone.0214710, Hashiguchi 2019, Alvarez-Uria 2018), R03 (stats, Major: Kitagawa bug, S8 misreport, etc.). Issues in REVIEW/issues.csv (all open).
 
+## Update 2026-12-02
+- Novelty iteration 1 done (D-010): U1 DRIAMS-B isolate-level check (scripts/driams_check.py; data at /tmp only, re-download Zenodo 5640517 DRIAMS_B.tar.gz, extract DRIAMS-B/id/2018/2018_clean.csv), U2 tightening value, U3 2025 decision table, U5 dependence ratio (revision2.py), plus revision1.py corrections and release run 3 (D4).
+- Manuscript v2 rendered; style_lint 0, check_numbers 0 untraced, 55/55 refs verified and cited; abstract 265 words single paragraph.
+- Responses REVIEW/response_R00..R03.md written. Running: independent verifier (updates REVIEW/issues.csv statuses, writes REVIEW/verification_R00-R03.md) and E.6 re-score (benchmark/our_scores.csv OURS_v2).
+
 ## Next three actions
-1. E.6.5 novelty iteration (J.5 rule: MAJOR novelty -> E.6.5): >=5 upgrades in DECISIONS, prior-art check, prereg amendment, implement. Best candidate: validate Frechet bounds and independence error on open isolate-level phenotypic AST data (e.g. DRIAMS on Dryad; would need host datadryad.org) - B2-safe (phenotype only).
-2. Revise manuscript for all R00-R03 issues (reframe contribution narrowly; cite missed prior art; correct S8, A3, S1 claims; abstract single paragraph; AI Methods paragraph; Word tables; RGB TIFF), write REVIEW/response_R00-R03.md, verifier subagent closes issues.
-3. Continue rounds R04-R13, then cycles until J.5 exit.
+1. Commit verifier and re-score outputs; run scripts/benchmark_compare.py 2; fix any issues left open; tag review-R03 and novelty-v1 (record in STATE/tags.md).
+2. Review rounds R04 (code auditor), R05 (data/generalisation), R06 (deployment), R07 (competing researcher), R08 (reproduction from README), R09 (writing), R10 (AE), R11 (rejector), R12 (integrity/biosafety), R13 (busy reader) with fresh subagents using REVIEW/REVIEWER_BRIEF.md; then J.5 cycles.
+3. Final packaging (K): Word manuscript with template/line numbers, cover letter, rejection_risk.md, final_audit.md.
 
 ## HUMAN BLOCKERS
-- none blocking work; author-only items listed in manuscript/AUTHOR_VERIFICATION_CHECKLIST.md (names, funding, COI, repository DOI, ethics waiver, JCR check).
+- none blocking; author-only items in manuscript/AUTHOR_VERIFICATION_CHECKLIST.md.
