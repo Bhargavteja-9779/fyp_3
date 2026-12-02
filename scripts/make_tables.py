@@ -165,7 +165,10 @@ def main():
                     put(f"{key}.{s}.{m}.diff", f"{d['diff']:.2f}"); put(f"{key}.{s}.{m}.lo", f"{d['lo']:.2f}")
                     put(f"{key}.{s}.{m}.hi", f"{d['hi']:.2f}"); put(f"{key}.{s}.{m}.pholm", f"{d['p_holm']:.3f}")
             put(f"{'A5' if tag.startswith('pre') else 'A5s'}.{s}.n", str(int(x.n)))
-    write(pd.DataFrame(rows), "Table4_forecasting", "Table 4. Forecast performance for the lower bound of 3GC coverage (R1), horizons 1-3 years pooled. Negative differences favour P. CIs by country-cluster bootstrap (2,000 resamples); Holm correction over six comparisons for the pre-registered internal test only; (floor) = smallest attainable value 6/2,000. External (6 countries) and exploratory D2 rows are descriptive; exact sign-flip p for P vs ARIMA externally is reported in the text.")
+    T4 = pd.DataFrame(rows)
+    (ROOT / "supplementary" / "TableS8_forecasting_spectrum.md").write_text("Supplementary Table S8. Forecast performance for spectrum-restricted 3GC coverage (exploratory, deviation D2), descriptive.\n\n" + T4[~T4.Target.str.startswith("pre")].drop(columns=["Target"]).to_markdown(index=False) + "\n")
+    rows = T4[T4.Target.str.startswith("pre")].drop(columns=["Target"]).to_dict(orient="records")
+    write(pd.DataFrame(rows), "Table4_forecasting", "Table 4. Forecast performance for the lower bound of 3GC coverage (R1), horizons 1-3 years pooled. Negative differences favour P. CIs by country-cluster bootstrap (2,000 resamples); Holm correction over six comparisons for the pre-registered internal test only; (floor) = smallest attainable value 6/2,000. External rows (6 countries) are descriptive; exact sign-flip p for P vs ARIMA externally is reported in the text; exploratory spectrum-restricted results are in Supplementary Table S8.")
     abl = S1["A5"]["internal_ablations"]
     for a, d in abl.items():
         put(f"ABL.{a}", f"{d['diff']:.2f}"); put(f"ABL.{a}.lo", f"{d['lo']:.2f}"); put(f"ABL.{a}.hi", f"{d['hi']:.2f}")
