@@ -269,6 +269,17 @@ def main():
     (ROOT / "supplementary" / "TableS3_driams_check.md").write_text("Supplementary Table S3. Isolate-level check of the bounds on DRIAMS-B (2018), 500 random sub-samples of 100 isolates per species (exploratory, deviation D5). Pathogen-level coverage of ceftriaxone plus gentamicin; I counted as covered.\n\n" + pd.DataFrame(rr).to_markdown(index=False) + "\n")
     d25 = pd.read_csv(ROOT / "results/revision2/U3_decision_2025.csv")
     (ROOT / "supplementary" / "TableS2_decision_2025.md").write_text("Supplementary Table S2. Spectrum-restricted lower bounds of coverage in 2025 by country (exploratory), 3GC-resistant E. coli (%), and the 3GC decision under each rule.\n\n" + d25.to_markdown(index=False) + "\n")
+    W3 = json.loads((ROOT / "results/revision3/statistics.json").read_text())
+    for k, v in W3["U6"].items():
+        put(f"U6.{k}.median", f1(v["median_per100k"])); put(f"U6.{k}.q1", f1(v["q1"])); put(f"U6.{k}.q3", f1(v["q3"]))
+        put(f"U6.{k}.total2025", f"{int(round(v['total_2025'], -2)):,}")
+    mi = W3["U6_independence_misclassified"]
+    put("U6.mis2025", f"{int(round(mi['total_2025'], -2)):,}"); put("U6.mis_all", f"{int(round(mi['total_2012_2025'], -3)):,}")
+    put("U6.iso2025", f"{int(round(mi['isolates_2025'], -3)):,}")
+    u7 = W3["U7"]
+    put("U7.n_near_2025", str(u7["n_near_2025"])); put("U7.n_2025", str(u7["n_2025"]))
+    put("U7.margin_2012", f1(u7["median_margin_2012"])); put("U7.margin_2025", f1(u7["median_margin_2025"]))
+    put("U7.share_2012", pct(u7["share_2012"]))
     V3 = json.loads((ROOT / "results/release3/statistics.json").read_text())
     for est in ("spectrum_R1", "spectrum_R2"):
         for sname in ("internal", "external"):
