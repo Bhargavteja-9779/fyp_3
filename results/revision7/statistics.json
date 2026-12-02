@@ -1,0 +1,63 @@
+{
+ "all": {
+  "80": {
+   "n_ind_meets": 254,
+   "n_false_meet_medianU": 46,
+   "n_false_meet_U975": 31,
+   "n_countries_false_meet": 10
+  },
+  "85": {
+   "n_ind_meets": 163,
+   "n_false_meet_medianU": 37,
+   "n_false_meet_U975": 15,
+   "n_countries_false_meet": 12
+  },
+  "90": {
+   "n_ind_meets": 22,
+   "n_false_meet_medianU": 15,
+   "n_false_meet_U975": 7,
+   "n_countries_false_meet": 5
+  },
+  "n": 416,
+  "rank_flip": 118,
+  "false_meet_2025_90": [],
+  "false_meet_2025_85": [
+   "CZ",
+   "DE",
+   "MT"
+  ]
+ },
+ "spectrum": {
+  "80": {
+   "n_ind_meets": 338,
+   "n_false_meet_medianU": 36,
+   "n_false_meet_U975": 25,
+   "n_countries_false_meet": 7
+  },
+  "85": {
+   "n_ind_meets": 297,
+   "n_false_meet_medianU": 37,
+   "n_false_meet_U975": 18,
+   "n_countries_false_meet": 9
+  },
+  "90": {
+   "n_ind_meets": 246,
+   "n_false_meet_medianU": 34,
+   "n_false_meet_U975": 25,
+   "n_countries_false_meet": 6
+  },
+  "n": 416,
+  "rank_flip": 118,
+  "false_meet_2025_90": [
+   "LV",
+   "MT",
+   "PT"
+  ],
+  "false_meet_2025_85": [
+   "HU",
+   "IT",
+   "PL",
+   "SK"
+  ]
+ }
+}

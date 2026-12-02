@@ -399,6 +399,15 @@ def main():
     put("LEAD.n_new", str(len(rs["lead_new_crossings"]))); put("LEAD.n_alerted", str(sum(1 for x in rs["lead_new_crossings"] if x["lead"])))
     put("NB.int.P", f"{rs['internal']['net_benefit']['0.2']['pP']:.3f}"); put("NB.int.B1", f"{rs['internal']['net_benefit']['0.2']['pB1']:.3f}")
     od = V1["A2_overdispersion"]; put("A2od.mult", f"{od['ci_multiplier']:.2f}")
+    V7 = json.loads((ROOT / "results/revision7/statistics.json").read_text())
+    for lab in ("all", "spectrum"):
+        for k in ("80", "85", "90"):
+            d = V7[lab][k]
+            put(f"DC.{lab}.{k}.meets", str(d["n_ind_meets"])); put(f"DC.{lab}.{k}.false", str(d["n_false_meet_medianU"]))
+            put(f"DC.{lab}.{k}.false975", str(d["n_false_meet_U975"])); put(f"DC.{lab}.{k}.countries", str(d["n_countries_false_meet"]))
+        put(f"DC.{lab}.rank_flip", str(V7[lab]["rank_flip"])); put(f"DC.{lab}.rank_flip_pct", pct(V7[lab]["rank_flip"] / V7[lab]["n"]))
+    put("DC.spectrum.2025_90", ", ".join(V7["spectrum"]["false_meet_2025_90"]))
+    put("DC.spectrum.90.false_pct", pct(V7["spectrum"]["90"]["n_false_meet_medianU"] / V7["spectrum"]["90"]["n_ind_meets"]))
     (ROOT / "results" / "numbers.json").write_text(json.dumps(N, indent=1, sort_keys=True))
     print(len(N), "numbers;", "tables written")
 
