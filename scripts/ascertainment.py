@@ -14,7 +14,7 @@ pop = json.loads((ROOT / "data/raw/worldbank_pop.json").read_text())[1]
 P = {(r["countryiso3code"], int(r["date"])): r["value"] for r in pop if r["value"]}
 t = load_tidy(); inc = inclusion(t); cnt = pathogen_counts(t)
 cnt = cnt[inc.reindex(cnt.index).included.fillna(False).astype(bool)]
-kg = pd.read_csv(ROOT / "results/release/A3_decomposition_R1.csv").set_index("country")
+kg = pd.read_csv(ROOT / "results/revision1/A3_decomposition_R1_corrected.csv").set_index("country")  # R03-1/R03-10 fix
 rows = []
 for c in kg.index:
     def win(y0, y1):
@@ -30,7 +30,11 @@ d = pd.DataFrame(rows)
 out = ROOT / "results/extra"; out.mkdir(parents=True, exist_ok=True)
 d.to_csv(out / "D3_ascertainment.csv", index=False)
 r_asc = spearmanr(d.log_ratio, d.mix_pp); r_ent = spearmanr(d.enterococcal_share_change_pp, d.mix_pp)
+def fisher_ci(r, n):
+    z = np.arctanh(r); se = 1.06 / np.sqrt(n - 3)  # Spearman variance approximation (Fieller et al. 1957)
+    return [float(np.tanh(z - 1.96 * se)), float(np.tanh(z + 1.96 * se))]
 res = dict(n=len(d), spearman_mix_vs_ascertainment=r_asc.statistic, p_asc=r_asc.pvalue,
+           ci_asc=fisher_ci(r_asc.statistic, len(d)), ci_ent=fisher_ci(r_ent.statistic, len(d)),
            spearman_mix_vs_enterococcal_change=r_ent.statistic, p_ent=r_ent.pvalue,
            median_log_ratio=float(d.log_ratio.median()), share_countries_increase=float((d.log_ratio > 0).mean()))
 (out / "D3_ascertainment.json").write_text(json.dumps(res, indent=1))

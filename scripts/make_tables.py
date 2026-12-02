@@ -48,11 +48,12 @@ def main():
     rows = []
     for r in REG:
         a = obs[obs.regimen == r]; b = sp[sp.regimen == r]
+        cm = a.groupby("country").L.median(); cmb = b.groupby("country").L.median()
         rows.append({"Regimen": REG[r],
-                     "All eight pathogens: median L % (IQR)": f"{pct(a.L.median())} ({pct(a.L.quantile(.25))}-{pct(a.L.quantile(.75))})",
+                     "All eight pathogens: median of country medians, L % (IQR across countries)": f"{pct(cm.median())} ({pct(cm.quantile(.25))}-{pct(cm.quantile(.75))})",
                      "Median bound width (pp)": pct(a.width.median()),
                      "Country-years with width > 10 pp (%)": pct((a.width > 0.10).mean()),
-                     "Spectrum-restricted: median L % (IQR)": f"{pct(b.L.median())} ({pct(b.L.quantile(.25))}-{pct(b.L.quantile(.75))})" if r != "R6" else "not defined",
+                     "Spectrum-restricted: median of country medians, L % (IQR)": f"{pct(cmb.median())} ({pct(cmb.quantile(.25))}-{pct(cmb.quantile(.75))})" if r != "R6" else "not defined",
                      "Spectrum-restricted L < 90% (% of country-years)": pct((b.L < .9).mean()) if r != "R6" else "-"})
         put(f"A1.{r}.median", pct(a.L.median())); put(f"A1.{r}.q1", pct(a.L.quantile(.25))); put(f"A1.{r}.q3", pct(a.L.quantile(.75)))
         put(f"A1.{r}.min", pct(a.L.min())); put(f"A1.{r}.max", pct(a.L.max()))
@@ -61,7 +62,7 @@ def main():
     put("A1.incomplete_n", str(int(obs[obs.regimen == "R1"].incomplete_mix.sum())))
     put("A1.R1.below90_n", str(int((obs[obs.regimen == "R1"].L < .9).sum())))
     write(pd.DataFrame(rows), "Table2_coverage_summary",
-          "Table 2. Lower bound (L) of national syndromic coverage, 416 included country-years, 2012-2025. IQR across country-years; pp = percentage points; spectrum-restricted = exploratory amendment D2.")
+          "Table 2. Lower bound (L) of in vitro coverage of the eight EARS-Net pathogens, 416 included country-years, 31 countries, 2012-2025. Countries are the summary unit (median across countries of each country's median; IQR across countries); bound widths and shares are across country-years; pp = percentage points; spectrum-restricted = exploratory deviation D2.")
     eu = pd.read_csv(R1D / "A1_eu_median_by_year.csv")
     for r in REG:
         for y in (2012, 2025):
@@ -83,14 +84,20 @@ def main():
     trows = []
     for v, lab in VN.items():
         rr = {"Sensitivity analysis": lab}
-        for r in ["R1", "R2", "R3"]:
+        for r in ["R1", "R2", "R3", "R4", "R5", "R6"]:
             if v == "S1c":
                 md, mx = s1c[r]["median_diff_pp"], s1c[r]["max_abs_diff_pp"]
             else:
                 x = ss[(ss.variant == v) & (ss.regimen == r)].iloc[0]; md, mx = x.median_diff_L_pp, x.max_abs_diff_L_pp
-            rr[f"{REG[r]}: median (max abs) change, pp"] = f"{md:.1f} ({mx:.1f})"
+            rr[f"{r}: median (max abs) change in L, pp"] = f"{md:.1f} ({mx:.1f})"
         trows.append(rr)
-    write(pd.DataFrame(trows), "Table5_sensitivity",
+    V4 = json.loads((ROOT / "results/revision4/statistics.json").read_text())
+    for v in ("S_S2_ACI_3GC_unknown", "S_S4_SAU_van099"):
+        lab = VN[v[2:]]
+        for rr in trows:
+            if rr["Sensitivity analysis"] == lab:
+                rr["Change in U (R1), median (max abs), pp"] = f"{V4['S2_S4_L_and_U'][v]['R1']['dU']:.1f} ({V4['S2_S4_L_and_U'][v]['R1']['dU_max']:.1f})"
+    write(pd.DataFrame(trows).fillna("L only"), "Table5_sensitivity",
           "Table 5. Sensitivity analyses: change in the lower bound of coverage versus the primary analysis, percentage points (pp), median across country-years (maximum absolute change). S6/S7 (exclusions) are reported in the text. The original S1 implementation treated R-only groups (MRSA, high-level gentamicin) as missing and is superseded (deviation D1; results/release/S_summary.csv).")
     for r in ["R1", "R2", "R3"]:
         put(f"S1c.{r}.median_diff", f1(s1c[r]["median_diff_pp"]))
@@ -127,7 +134,8 @@ def main():
                          "Flagged by either": d["n_flagged_either"], "Coverage rule only": d["n_cov_only"],
                          "Resistance rule only": d["n_res_only"],
                          "Discordance, % (95% CI)": f"{100*d['discordance']:.1f} ({100*d['discordance_lo']:.1f}-{100*d['discordance_hi']:.1f})",
-                         "Kappa (95% CI)": f"{d['kappa']:.2f} ({d['kappa_lo']:.2f} to {d['kappa_hi']:.2f})"})
+                         "Kappa (95% CI)": ("0 (not informative: one rule flags all)" if d["n_flagged_either"] == d["n_country_years"] and abs(d["kappa"]) < 1e-9
+                                            else f"{d['kappa']:.2f} ({d['kappa_lo']:.2f} to {d['kappa_hi']:.2f})").replace("-0.00", "0.00")})
     write(pd.DataFrame(rows), "Table3_rule_agreement", "Table 3. Agreement between coverage-based and single-pathogen threshold rules. Discordance: country-years flagged by exactly one rule among those flagged by either; 95% CI from a country-cluster bootstrap (2,000 resamples). All-pathogen 3GC rules flag every country-year, so kappa is 0 by construction.")
     h = S1["A4"]["primary_R1_cov90_ECO10"]
     put("H1.disc", pct(h["discordance"])); put("H1.lo", pct(h["discordance_lo"])); put("H1.hi", pct(h["discordance_hi"]))
@@ -149,14 +157,15 @@ def main():
                 rows.append({"Target": tag, "Test set": s, "Model": MOD[m], "n": int(x.n), "CRPS (pp)": round(x.crps, 2),
                              "MAE (pp)": round(x.mae, 2), "95% PI coverage": round(x.cov95, 2),
                              "P minus model, CRPS (95% CI)": "-" if d is None else f"{d['diff']:.2f} ({d['lo']:.2f} to {d['hi']:.2f})",
-                             "Holm p": "-" if d is None else f"{d['p_holm']:.3f}"})
+                             "Holm p": "-" if d is None else ("descriptive" if not tag.startswith("pre") or s == "external" else
+                                                              (f"{d['p_holm']:.3f}" + (" (floor)" if d["p_holm"] <= 0.0031 else "")))})
                 key = "A5" if tag.startswith("pre") else "A5s"
                 put(f"{key}.{s}.{m}.crps", f"{x.crps:.2f}"); put(f"{key}.{s}.{m}.cov95", pct(x.cov95))
                 if d is not None:
                     put(f"{key}.{s}.{m}.diff", f"{d['diff']:.2f}"); put(f"{key}.{s}.{m}.lo", f"{d['lo']:.2f}")
                     put(f"{key}.{s}.{m}.hi", f"{d['hi']:.2f}"); put(f"{key}.{s}.{m}.pholm", f"{d['p_holm']:.3f}")
             put(f"{'A5' if tag.startswith('pre') else 'A5s'}.{s}.n", str(int(x.n)))
-    write(pd.DataFrame(rows), "Table4_forecasting", "Table 4. Forecast performance for the lower bound of 3GC coverage (R1), horizons 1-3 years pooled. Negative differences favour P. CIs by country-cluster bootstrap; Holm correction over six comparisons.")
+    write(pd.DataFrame(rows), "Table4_forecasting", "Table 4. Forecast performance for the lower bound of 3GC coverage (R1), horizons 1-3 years pooled. Negative differences favour P. CIs by country-cluster bootstrap (2,000 resamples); Holm correction over six comparisons for the pre-registered internal test only; (floor) = smallest attainable value 6/2,000. External (6 countries) and exploratory D2 rows are descriptive; exact sign-flip p for P vs ARIMA externally is reported in the text.")
     abl = S1["A5"]["internal_ablations"]
     for a, d in abl.items():
         put(f"ABL.{a}", f"{d['diff']:.2f}"); put(f"ABL.{a}.lo", f"{d['lo']:.2f}"); put(f"ABL.{a}.hi", f"{d['hi']:.2f}")
@@ -295,6 +304,48 @@ def main():
     put("D4.lead.median", f1(float(np.median([x["lead"] for x in lt]))) if lt else "NA")
     put("ABL.P_hist2012.internal", f"{S1['A5']['internal_ablations']['P_hist2012']['diff']:.2f}")
     put("A5.internal.B1.pholm_txt", f"{S1['A5']['internal']['B1']['p_holm']:.3f}")
+    # ---- revision 4 + corrected D3
+    V4 = json.loads((ROOT / "results/revision4/statistics.json").read_text())
+    d3 = json.loads((ROOT / "results/extra/D3_ascertainment.json").read_text())
+    put("D3.rho_asc", f"{d3['spearman_mix_vs_ascertainment']:.2f}"); put("D3.p_asc", f"{d3['p_asc']:.3f}")
+    put("D3.ci_asc", f"{d3['ci_asc'][0]:.2f} to {d3['ci_asc'][1]:.2f}"); put("D3.rho_ent", f"{d3['spearman_mix_vs_enterococcal_change']:.2f}")
+    put("D3.ci_ent", f"{d3['ci_ent'][0]:.2f} to {d3['ci_ent'][1]:.2f}"); put("D3.p_ent", "<0.001" if d3["p_ent"] < 0.001 else f"{d3['p_ent']:.3f}")
+    lp = V4["mix_largest_abs_pathogen_counts"]
+    for k in ("ECO", "SAU", "KPN", "SPN"):
+        put(f"MIXP.{k}", str(lp.get(k, 0)))
+    put("noSPN.mix_dominant", str(V4["no_SPN"]["mix_dominant"])); put("noSPN.n", str(V4["no_SPN"]["n"]))
+    put("mixres.rho", f"{V4['mix_res_spearman']['rho']:.2f}"); put("mixres.p", f"{V4['mix_res_spearman']['p']:.2f}")
+    put("S10.median", f1(V4["S10_AG_only_contribution_pp"]["median"])); put("S10.max", f1(V4["S10_AG_only_contribution_pp"]["max"]))
+    put("S11.median", f1(V4["S11_SPN_RplusI"]["R1"]["median"])); put("S11.max", f1(V4["S11_SPN_RplusI"]["R1"]["max"]))
+    ea = V4["ECO_AG_I_share"]; put("ECO_AG_I.2018", pct(ea["2018"])); put("ECO_AG_I.2020", pct(ea["2020"])); put("ECO_AG_I.2022", pct(ea["2022"]))
+    for r in ("R1", "R3"):
+        put(f"S6L.{r}", pct(V4["S6_median_L"][r])); put(f"S7L.{r}", pct(V4["S7_median_L"][r])); put(f"S0L.{r}", pct(V4["primary_median_L_country_years"][r]))
+    put("S2.U.median", f1(V4["S2_S4_L_and_U"]["S_S2_ACI_3GC_unknown"]["R1"]["dU"])); put("S2.U.max", f1(V4["S2_S4_L_and_U"]["S_S2_ACI_3GC_unknown"]["R1"]["dU_max"]))
+    sf = V4["external_signflip"]; put("SF.B5.p", f"{sf['B5']['p_exact']:.3f}"); put("SF.B1.p", f"{sf['B1']['p_exact']:.3f}")
+    tr = V4["transitions"]
+    for k in ("n_cases", "n_transitions", "n_new_crossings_below", "n_recoveries"):
+        put(f"TR.{k}", str(tr[k]))
+    put("TR.brier_P", f"{tr['brier_P']:.2f}"); put("TR.brier_B1", f"{tr['brier_B1']:.2f}"); put("TR.mean_pP", f"{tr['mean_pP_new_crossings']:.2f}")
+    put("A4s.ecoli_straddle", str(V4["A4s_ecoli_side_straddle"]))
+    for k in ("internal", "external"):
+        dd = V3["spectrum_R1"][k]
+        put(f"D4.{k}.citl_P", f"{dd['citl_P']:.2f}"); put(f"D4.{k}.slope_P", f"{dd['cal_slope_P']:.2f}")
+        put(f"D4.{k}.auroc_P_ci", f"{dd['auroc_P_ci'][0]:.3f} to {dd['auroc_P_ci'][1]:.3f}")
+    # supplementary tables
+    SUP = ROOT / "supplementary"
+    pd.read_csv(ROOT / "results/revision4/A2_all_regimens.csv").to_markdown(SUP / "TableS4_change_all_regimens.md", index=False)
+    pk = pd.read_csv(ROOT / "results/revision4/mix_by_pathogen.csv").round(2)
+    (SUP / "TableS5_mix_by_pathogen.md").write_text("Supplementary Table S5. Pathogen-level contributions to the mix component of the change in 3GC coverage (percentage points), 2012-2014 vs 2023-2025; P. aeruginosa, Acinetobacter and enterococci contribute 0 to the mix term because their 3GC coverage is 0 (their weight change acts through the other pathogens' shares). Greece excluded (no S. pneumoniae data before 2022).\n\n" + pk.to_markdown(index=False) + "\n")
+    obs.round(4).to_csv(SUP / "TableS6_coverage_country_year.csv", index=False)
+    ew = []
+    for est in ("spectrum_R1", "spectrum_R2"):
+        for k in ("internal", "external"):
+            dd = V3[est][k]
+            ew.append({"Target": est, "Set": k, "n": dd["n"], "events": dd["n_events"], "Brier P": round(dd["brier_P"], 3), "Brier persistence": round(dd["brier_B1"], 3),
+                       "Brier diff 95% CI": " to ".join(f"{x:.3f}" for x in dd.get("brier_diff_ci", [np.nan, np.nan])),
+                       "AUROC P": round(dd.get("auroc_P", np.nan), 3), "AUROC persistence": round(dd.get("auroc_B1", np.nan), 3),
+                       "Calibration-in-the-large P": round(dd.get("citl_P", np.nan), 2), "Calibration slope P": round(dd.get("cal_slope_P", np.nan), 2)})
+    (SUP / "TableS7_early_warning.md").write_text("Supplementary Table S7. Early-warning metrics (exploratory D2/D4) for spectrum-restricted coverage below 90%; P versus probabilistic persistence; probabilities smoothed (k+0.5)/(n+1); CIs by country-cluster bootstrap. All-pathogen targets: not estimable (all test cases below 90%). Calibration slopes far from 1 for R2 reflect near-perfect separation.\n\n" + pd.DataFrame(ew).to_markdown(index=False) + "\n")
     (ROOT / "results" / "numbers.json").write_text(json.dumps(N, indent=1, sort_keys=True))
     print(len(N), "numbers;", "tables written")
 

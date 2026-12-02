@@ -1,9 +1,17 @@
 {
  "n": 28,
- "spearman_mix_vs_ascertainment": -0.25725232621784344,
- "p_asc": 0.18631457588744652,
- "spearman_mix_vs_enterococcal_change": -0.5478927203065133,
- "p_ent": 0.0025434837569282024,
+ "spearman_mix_vs_ascertainment": -0.33114395183360695,
+ "p_asc": 0.08519514609738488,
+ "ci_asc": [
+  -0.6408604756669268,
+  0.07128632593589915
+ ],
+ "ci_ent": [
+  -0.8609541610644973,
+  -0.43494590865636185
+ ],
+ "spearman_mix_vs_enterococcal_change": -0.7071702244116037,
+ "p_ent": 2.5820132652201063e-05,
  "median_log_ratio": 0.5255285318275517,
  "share_countries_increase": 0.9642857142857143
 }
