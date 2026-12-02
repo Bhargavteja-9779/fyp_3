@@ -16,3 +16,4 @@
 - 2026-12-01T22:19:10Z E.6 gate v1 PASS (ours 35 vs ref median 26/p75 29; novelty 3 = p75). Tag topic-frozen.
 - 2026-12-02T03:25:42Z D5 DRIAMS check (midpoint MAE 1.3 vs independence 3.0 pp; joint/indep 2.8 E. coli); manuscript v2 rendered (all checks pass); Fig4 uses corrected A3; RGB TIFFs.
 - 2026-12-02T03:39:17Z E.6 gate v3: ours 40 (significance 3, reproducibility 5).
+- 2026-12-02T03:50:30Z R00-R03 cycle: 44 closed, 4 limitation, 7 author-only, 1 open (R00-8, re-rendered, awaiting verifier). R04-R07 running.

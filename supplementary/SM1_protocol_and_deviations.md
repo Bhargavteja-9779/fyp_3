@@ -12,8 +12,8 @@ The protocol below was committed to the project repository before any coverage v
 | A3 Kitagawa decomposition | 3.3; Fig 4; Table S5 | Done; implementation bug (excluded country-years) fixed in review; Greece not computable |
 | A4 secondary thresholds and R3 rule | Table 3 | Done |
 | A5 forecasting B1-B6, P, ablations; success criterion | 3.5; Table 4; Fig 6 | Done; success criterion not met |
-| A5 secondary regimens R2, R3 metrics | results/release/A5_forecast_summary.csv | Done; reported in results files, not in main text |
-| A6 early warning R1 (primary), thresholds 0.90/0.95, R2, lead time | 3.5; Table S7 | All-pathogen: not estimable (all events); R2 and lead time completed in D4; spectrum versions exploratory |
+| A5 secondary regimens R2, R3 metrics | Supplementary Table S9(a) | Done |
+| A6 early warning R1 (primary), thresholds 0.90/0.95, R2, lead time | 3.5; Table S7 | All-pathogen: not estimable at 0.90 and 0.95 (all events; 3.5); R2 and lead time completed in D4 (3.5, Table S7); spectrum versions exploratory |
 | S1-S8 sensitivity analyses | 3.6; Table 5 | Done; S1 implementation corrected (D1); S9-S11 added in review |
 | Subgroups: region, size tertile | 3.1 | Done (reported in review revision) |
 | Missing-cell count | 3.1 | Done (20 cells) |

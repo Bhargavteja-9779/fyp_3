@@ -126,6 +126,8 @@ def supplement():
     doc.add_heading("Supplementary Figure S1", level=1)
     doc.add_paragraph("All-pathogen 3GC coverage (pre-registered estimand) against 3GC-resistant E. coli; every country-year lies below 90%, so the coverage rule flags all of them.")
     doc.add_picture(str(ROOT / "figures/supplementary/FigS1_rule_agreement_all_pathogen.png"), width=Inches(5.5))
+    for dp in doc.paragraphs[-1]._p.iter(qn("wp:docPr")):
+        dp.set("descr", "Scatter plot of all-pathogen third-generation cephalosporin coverage against the proportion of 3GC-resistant E. coli by country-year; all points lie below 90% coverage."); dp.set("title", "Figure S1")
     out = M / "Supplementary_Material.docx"; doc.save(out); print("written", out, "lines:", L)
 
 
