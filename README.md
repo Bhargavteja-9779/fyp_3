@@ -13,7 +13,7 @@ single-pathogen threshold rules and evaluates forecasts on a locked 2023-2025 te
 python3 -m pip install -r requirements.txt   # Python 3.13 tested; CPU only
 python3 scripts/get_data.py                  # downloads EARS-Net (ECDC Atlas dataset 2080) + World Bank; verifies SHA-256
 python3 -m pytest -q tests                   # unit, leakage and determinism tests
-python3 run_all.py --mode quick              # ~1 min smoke run of every code path (development data only)
+python3 run_all.py --mode quick --no-resume  # ~30 s smoke run of every code path (development data only); with the default --resume, cached runs are reloaded instead
 python3 run_all.py --mode full               # development run (~1-2 h on 4 CPUs), tunes and freezes configs
 python3 scripts/make_tables.py && python3 scripts/make_figures.py results/release figures
 python3 scripts/render_manuscript.py         # fills manuscript numbers from results/numbers.json

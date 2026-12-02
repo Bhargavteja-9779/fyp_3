@@ -16,3 +16,4 @@ Evidence is code-generated (tests in tests/, guards in run_all.py); re-run with 
 | Pretrained model contamination | none used | - |
 | Release vintages | single pinned release (dataset 2080); no mixing of vintages | scripts/get_data.py, data/checksums.json |
 | Selection of external countries | random with fixed seed among complete-inclusion countries, using availability flags only | scripts/make_splits.py, data/splits/README.md |
+| Analysis design informed by test results | D2 (spectrum restriction) and D4 (probabilistic persistence comparator) were designed after release run 1; review-time re-analyses of archived test predictions (sign-flip tests, per-country differences, transitions, decision curves) were added after the test results were known; all are labelled exploratory | experiments/PREREGISTRATION.md Deviations; results/test_access_log.csv |
