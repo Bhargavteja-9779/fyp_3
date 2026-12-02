@@ -14,3 +14,4 @@
 - 2026-12-01T17:46:22Z J.2b: real_reviewer_patterns.md (33 articles, ~87 reports). Leclerc 2020 found as close prior art; novelty map revised.
 - 2026-12-01T22:18:04Z P7.1: manuscript-v1 drafted (3650 words main text), 45 verified refs, style_lint 0 issues, check_numbers 0 untraced.
 - 2026-12-01T22:19:10Z E.6 gate v1 PASS (ours 35 vs ref median 26/p75 29; novelty 3 = p75). Tag topic-frozen.
+- 2026-12-02T03:25:42Z D5 DRIAMS check (midpoint MAE 1.3 vs independence 3.0 pp; joint/indep 2.8 E. coli); manuscript v2 rendered (all checks pass); Fig4 uses corrected A3; RGB TIFFs.

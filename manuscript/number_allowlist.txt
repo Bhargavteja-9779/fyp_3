@@ -1,4 +1,4 @@
-100,000 0 2000 2005 2012 2014 2016 2019 2022 2023 2024 2025 2026
+0.5 500 1,000 2018 2020 100,000 0 2000 2005 2012 2014 2016 2019 2022 2023 2024 2025 2026
 90 80 95 10 20 100 99 2.5 97.5 0.05 1 2 3 4 5 6 8 14 30 31
 4,000 2,000
 5.5
@@ -6,3 +6,4 @@
 # 2.5/97.5 percentiles, 0.05 alpha, 4,000 Monte Carlo draws, 2,000 bootstrap resamples, 30 tuning configurations,
 # 1-3 horizons, 6 external countries / baselines, 8 pathogens, 14 years, 100-isolate threshold (S7), 99% (S4),
 # 31 = number of countries (results/numbers.json n_countries); 5.5 = AI model version in the AI statement.
+# 0.5 = probability smoothing (k+0.5)/(n+1); 500 sub-samples and 1,000 predictive draws (D4/D5 protocol); 2018 = DRIAMS year; 2020 = EUCAST breakpoint change year

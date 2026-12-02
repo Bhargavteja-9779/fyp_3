@@ -37,7 +37,9 @@ plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 8, "axes.edgecol
 
 def save(fig, name):
     fig.savefig(OUT / f"{name}.png", bbox_inches="tight")
-    fig.savefig(OUT / f"{name}.tiff", bbox_inches="tight", pil_kwargs={"compression": "tiff_lzw"})
+    fig.savefig(OUT / f"{name}.png", bbox_inches="tight")
+    from PIL import Image  # R00-10: RGB TIFF without alpha for production
+    Image.open(OUT / f"{name}.png").convert("RGB").save(OUT / f"{name}.tiff", compression="tiff_lzw", dpi=(300, 300))
     plt.close(fig)
 
 
@@ -183,7 +185,8 @@ def main():
     fig_flow(pd.read_csv(SRC / "inclusion.csv"))
     fig_heatmap(obs)
     fig_eu_trend(pd.read_csv(SRC / "A1_eu_median_by_year.csv"))
-    fig_change(pd.read_csv(SRC / "A2_change_2012_14_vs_2023_25.csv"), pd.read_csv(SRC / "A3_decomposition_R1.csv"))
+    kg_path = SRC.parent / "revision1" / "A3_decomposition_R1_corrected.csv"  # R03-1 fix: included country-years only
+    fig_change(pd.read_csv(SRC / "A2_change_2012_14_vs_2023_25.csv"), pd.read_csv(kg_path if kg_path.exists() else SRC / "A3_decomposition_R1.csv"))
     sys.path.insert(0, str(ROOT / "src"))
     from amrproj.data import load_tidy
     t = load_tidy(); e = t[(t.pathogen == "ECO") & (t.group == "3GC")]
@@ -197,6 +200,9 @@ def main():
         global OUT
         o = OUT; OUT = OUT / "supplementary"; OUT.mkdir(exist_ok=True)
         fig_agreement(SRC / "A4_flags_primary_R1_cov90_ECO10.csv", e)
+        import shutil
+        for ext in ("png", "tiff"):
+            shutil.move(OUT / f"Fig5_rule_agreement.{ext}", OUT / f"FigS1_rule_agreement_all_pathogen.{ext}")
         OUT = o
     fig_forecast(pd.read_csv(SRC / "A5_forecast_summary.csv"), pd.read_csv(SRC / "A5_forecast_by_horizon.csv"), STATS)
     print("figures written to", OUT)

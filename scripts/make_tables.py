@@ -250,6 +250,24 @@ def main():
         put(f"U5.{p_}.lo_gt1", pct(u["share_lo_gt1"]))
     for k, v in V2["U3"].items():
         put(f"U3.{k}", str(v))
+    U1 = json.loads((ROOT / "results/revision2/U1_driams.json").read_text())
+    put("U1.n_eco", str(U1["ECO"]["n_both"])); put("U1.n_kpn", str(U1["KPN"]["n_both"])); put("U1.n_units", str(U1["pooled"]["n_units"]))
+    put("U1.ratio_eco", f1(U1["ECO"]["ratio_joint_indep"])); put("U1.ratio_kpn", f1(U1["KPN"]["ratio_joint_indep"]))
+    put("U1.width_tight", f1(U1["pooled"]["width_tight_median"])); put("U1.width_untight", f1(U1["pooled"]["width_untight_median"]))
+    put("U1.err_mid", f1(U1["pooled"]["err_mid_mean"])); put("U1.err_indep", f1(U1["pooled"]["err_ind_mean"]))
+    put("U1.ind_above_U_eco", f1(U1["ECO"]["ind_above_U_pct"])); put("U1.inside", f1(U1["pooled"]["inside_pct"]))
+    rr = []
+    for k, lab in (("ECO", "E. coli"), ("KPN", "K. pneumoniae")):
+        u = U1[k]
+        rr.append({"Species": lab, "Isolates tested (ceftriaxone and gentamicin)": u["n_both"], "Ceftriaxone R (%)": pct(u["a"]),
+                   "Gentamicin R (%)": pct(u["b"]), "Joint R (%)": pct(u["joint"]), "Joint / independence": f1(u["ratio_joint_indep"]),
+                   "Truth inside bounds (% of sub-samples)": f1(u["inside_pct"]), "Bound width, tightened / untightened (pp, median)": f"{u['width_tight_median']:.1f} / {u['width_untight_median']:.1f}",
+                   "Mean abs. error, midpoint / independence (pp)": f"{u['err_mid_mean']:.1f} / {u['err_ind_mean']:.1f}",
+                   "Independence above upper bound (% of sub-samples)": f1(u["ind_above_U_pct"])})
+    pd.DataFrame(rr).to_csv(TAB / "TableS3_driams_check.csv", index=False)
+    (ROOT / "supplementary" / "TableS3_driams_check.md").write_text("Supplementary Table S3. Isolate-level check of the bounds on DRIAMS-B (2018), 500 random sub-samples of 100 isolates per species (exploratory, deviation D5). Pathogen-level coverage of ceftriaxone plus gentamicin; I counted as covered.\n\n" + pd.DataFrame(rr).to_markdown(index=False) + "\n")
+    d25 = pd.read_csv(ROOT / "results/revision2/U3_decision_2025.csv")
+    (ROOT / "supplementary" / "TableS2_decision_2025.md").write_text("Supplementary Table S2. Spectrum-restricted lower bounds of coverage in 2025 by country (exploratory), 3GC-resistant E. coli (%), and the 3GC decision under each rule.\n\n" + d25.to_markdown(index=False) + "\n")
     V3 = json.loads((ROOT / "results/release3/statistics.json").read_text())
     for est in ("spectrum_R1", "spectrum_R2"):
         for sname in ("internal", "external"):

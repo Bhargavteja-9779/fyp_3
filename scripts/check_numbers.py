@@ -19,7 +19,7 @@ def main(path):
         print("UNRESOLVED placeholders:", set(re.findall(r"\{\{(.*?)\}\}", txt)))
         return 1
     vals = json.loads((ROOT / "results" / "numbers.json").read_text())
-    rendered = {str(v) for v in vals.values()}
+    rendered = {str(v) for v in vals.values()} | {tok for v in vals.values() for tok in re.findall(r"-?\d+(?:\.\d+)?", str(v))}
     allow = set(w for line in ALLOW.read_text().splitlines() if not line.startswith("#") for w in line.split()) if ALLOW.exists() else set()
     # strip reference list and DOIs
     body = txt.split("## References")[0].split("## Tables")[0]

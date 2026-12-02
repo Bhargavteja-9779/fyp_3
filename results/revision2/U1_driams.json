@@ -1,0 +1,43 @@
+{
+ "source": "DRIAMS-B 2018 (Zenodo 5640517, CC0)",
+ "ECO": {
+  "n_species": 838,
+  "n_both": 213,
+  "n_all3": 213,
+  "a": 0.2112676056338028,
+  "b": 0.11267605633802817,
+  "joint": 0.06572769953051644,
+  "ratio_joint_indep": 2.7611111111111115,
+  "mar_diff_pp": 0.0,
+  "inside_pct": 100.0,
+  "width_tight_median": 5.999999999999995,
+  "width_untight_median": 10.999999999999998,
+  "err_ind_mean": 4.172760000000002,
+  "err_mid_mean": 1.9419999999999988,
+  "ind_above_U_pct": 99.8
+ },
+ "KPN": {
+  "n_species": 189,
+  "n_both": 152,
+  "n_all3": 152,
+  "a": 0.1118421052631579,
+  "b": 0.019736842105263157,
+  "joint": 0.019736842105263157,
+  "ratio_joint_indep": 8.941176470588236,
+  "mar_diff_pp": 0.0,
+  "inside_pct": 100.0,
+  "width_tight_median": 1.0000000000000009,
+  "width_untight_median": 2.0000000000000018,
+  "err_ind_mean": 1.759420000000002,
+  "err_mid_mean": 0.6750000000000005,
+  "ind_above_U_pct": 63.800000000000004
+ },
+ "pooled": {
+  "err_ind_mean": 2.9660900000000026,
+  "err_mid_mean": 1.3084999999999996,
+  "width_tight_median": 2.0000000000000018,
+  "width_untight_median": 4.0000000000000036,
+  "inside_pct": 100.0,
+  "n_units": 1000
+ }
+}
