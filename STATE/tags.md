@@ -8,3 +8,4 @@
 | topic-frozen | 8d1c5bd | 2026-12-01 |
 | review-R03 | 55d6cb6 | 2026-12-02 |
 | novelty-v2 | 55d6cb6 | 2026-12-02 |
+| novelty-v3 | 4d55542 | 2026-12-02 |
