@@ -136,16 +136,15 @@ def fig_forecast(summ, byh, stats):
     save(fig, "Fig6_forecast_crps_by_horizon")
 
 
-def fig_decision(stats):
+def fig_decision(stats=None):
+    """R04-8: decision curves from release run 3 predictions (smoothed probabilities; P vs probabilistic persistence)."""
+    rs = json.loads((ROOT / "results/release3/rescore.json").read_text())
     fig, axes = plt.subplots(1, 2, figsize=(7.0, 3.0), sharey=True)
     for ax, s in zip(axes, ["internal", "external"]):
-        nb = stats["A6s"][s]["net_benefit"]
-        pers = stats["A6s_persistence_rule"][s]["net_benefit"]
-        pts = sorted(float(k) for k in nb)
-        ax.plot(pts, [nb[str(p)]["model"] for p in pts], color=CAT[0], lw=2, marker="o", ms=4, label="Forecast-based alert")
-        ax.plot(pts, [pers[str(p)]["model"] for p in pts], color=CAT[6], lw=1.2, marker="s", ms=3,
-                label="Last observed value < 90%")
-        ax.plot(pts, [nb[str(p)]["treat_all"] for p in pts], color=CAT[1], lw=1.2, label="Alert all")
+        nb = rs[s]["net_benefit"]; pts = sorted(float(k) for k in nb)
+        ax.plot(pts, [nb[str(p)]["pP"] for p in pts], color=CAT[0], lw=2, marker="o", ms=4, label="Model P")
+        ax.plot(pts, [nb[str(p)]["pB1"] for p in pts], color=CAT[6], lw=1.5, marker="s", ms=3, label="Probabilistic persistence")
+        ax.plot(pts, [nb[str(p)]["all"] for p in pts], color=CAT[1], lw=1.2, label="Alert all")
         ax.plot(pts, [0 for _ in pts], color=INK2, lw=1, ls="--", label="Alert none")
         ax.set_xlabel("Threshold probability"); ax.set_title(s.capitalize(), loc="left", fontsize=8)
     axes[0].set_ylabel("Net benefit"); axes[1].legend(fontsize=6.5)
@@ -195,7 +194,7 @@ def main():
     if R2D.exists():
         fig_agreement(R2D / "A4s_flags_R1s_cov90_ECO10.csv", e)
         S2 = json.loads((R2D / "statistics.json").read_text())
-        fig_decision(S2)
+        fig_decision()
         fig_independence(SRC / "S_S8_independence.csv", SRC / "A1_coverage_country_year.csv")
         global OUT
         o = OUT; OUT = OUT / "supplementary"; OUT.mkdir(exist_ok=True)

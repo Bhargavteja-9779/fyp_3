@@ -17,10 +17,11 @@ st = {}
 # ---- R03-1: Kitagawa on included country-years only, with Monte Carlo UIs
 incl = set(inc[inc.included].index)
 rng = np.random.default_rng(20261201)
-ND = 1000
+ND = 4000
 
 
 def qw_draws(c, y):
+    rng = np.random.default_rng([20261201, sum((i + 1) * ord(ch) for i, ch in enumerate(c)) % 100003, y])  # R04-17 per-cy seed
     g = t[(t.country == c) & (t.year == y)]
     r = {(a.pathogen, a.group): rng.beta(a.R + .5, a.N - a.R + .5, ND) for a in g.itertuples()}
     n = cnt.loc[(c, y)]; pres = [k for k in PATHOGENS if n[k] > 0]
@@ -96,14 +97,14 @@ for (c, p, g), d in t[t.group.isin(["3GC", "MRSA", "PEN"]) & t.year.between(2012
     phat = d.R / d.N; x = d.year.values
     fit = np.polyval(np.polyfit(x, phat, 2), x)
     var_b = np.clip(fit * (1 - fit), 1e-6, None) / d.N
-    disp.append(np.mean((phat - fit) ** 2 / var_b))
+    disp.append(np.sum((phat - fit) ** 2 / var_b) / (len(d) - 3))  # R04-10: df-corrected (quadratic fit, 3 parameters)
 phi = float(np.median(disp))
 ch = pd.read_csv(ROOT / "results/release/A2_change_2012_14_vs_2023_25.csv")
 c1 = ch[ch.regimen == "R1"].copy()
 half = (c1.diff_hi - c1.diff_lo) / 2 * np.sqrt(max(phi, 1))
 c1["lo_inf"], c1["hi_inf"] = c1.diff_pp - half, c1.diff_pp + half
 c1.to_csv(OUT / "A2_R1_overdispersion.csv", index=False)
-st["A2_overdispersion"] = dict(phi_median=phi, n=len(c1), decline=int((c1.hi_inf < 0).sum()), rise=int((c1.lo_inf > 0).sum()))
+st["A2_overdispersion"] = dict(phi_median=phi, ci_multiplier=float(np.sqrt(max(phi, 1))), n=len(c1), decline=int((c1.hi_inf < 0).sum()), rise=int((c1.lo_inf > 0).sum()))
 st["A2_all_regimens"] = {r: dict(n=len(g), decline=int((g.diff_hi < 0).sum()), rise=int((g.diff_lo > 0).sum()),
                                  median=float(g.diff_pp.median())) for r, g in ch.groupby("regimen")}
 
@@ -146,9 +147,16 @@ st["A1_countries_per_year"] = {int(k): int(v) for k, v in eu[eu.regimen == "R1"]
 # D2 threshold straddling (R03-4)
 fl = pd.read_csv(ROOT / "results/release2/A4s_flags_R1s_cov90_ECO10.csv")
 sp = pd.read_csv(ROOT / "results/release2/A1s_spectrum_coverage.csv")
-fl = fl.merge(sp[sp.regimen == "R1"][["country", "year", "L_lo", "U_hi"]], on=["country", "year"])
+import amrproj.estimand as E_
+from amrproj.forecast import stable_id as sid_
 disc = fl[fl.cov_flag ^ fl.res_flag]
-st["A4s_discordant_straddling_90"] = dict(n_discordant=len(disc), n_ui_straddles=int(((disc.L_lo < .9) & (disc.U_hi >= .9)).sum()),
+lint = []
+for c_, y_ in zip(disc.country, disc.year):  # R04-12: L's own sampling interval
+    cell = t[(t.country == c_) & (t.year == y_)]
+    r_, _, _ = E_.coverage_draws(cell, cnt.loc[(c_, y_)].to_dict(), np.random.default_rng([20261201, sid_(c_), y_]), 4000, E_.Options(spectrum=True), ("R1",))
+    lint.append((np.percentile(r_["R1"][0], 2.5), np.percentile(r_["R1"][0], 97.5)))
+disc = disc.assign(Llo=[a for a, b in lint], Lhi=[b for a, b in lint])
+st["A4s_discordant_straddling_90"] = dict(n_discordant=len(disc), n_ui_straddles=int(((disc.Llo < .9) & (disc.Lhi >= .9)).sum()),
                                           n_countries=int(disc.country.nunique()))
 (OUT / "statistics.json").write_text(json.dumps(st, indent=1, default=float))
 print(json.dumps(st, indent=1, default=float)[:3500])

@@ -19,7 +19,8 @@ st["stable_subset"] = dict(cut_log_ratio=float(cut), cut_fold=float(np.exp(cut))
 # R03-12: incomplete-mix bias bounds for R1: reassign the missing pathogen's average share with q=0 (worst) or q=1 (best)
 t = load_tidy(); cnt = pathogen_counts(t); inc = inclusion(t)
 base = pd.read_csv(ROOT / "results/release/A1_coverage_country_year.csv")
-avg = cnt[cnt.sum(axis=1) > 0].div(cnt.sum(axis=1), axis=0).groupby(level=0).mean()
+sh = cnt[cnt.sum(axis=1) > 0].div(cnt.sum(axis=1), axis=0)
+avg = sh.where(sh > 0).groupby(level=0).mean()  # R04-6: average over years in which the pathogen was reported
 rows = []
 for r in base[(base.regimen == "R1") & base.incomplete_mix].itertuples():
     n = cnt.loc[(r.country, r.year)]; miss = [p for p in n.index if n[p] == 0]

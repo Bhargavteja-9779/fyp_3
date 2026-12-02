@@ -62,7 +62,7 @@ def main():
     put("A1.incomplete_n", str(int(obs[obs.regimen == "R1"].incomplete_mix.sum())))
     put("A1.R1.below90_n", str(int((obs[obs.regimen == "R1"].L < .9).sum())))
     write(pd.DataFrame(rows), "Table2_coverage_summary",
-          "Table 2. Lower bound (L) of in vitro coverage of the eight EARS-Net pathogens, 416 included country-years, 31 countries, 2012-2025. Countries are the summary unit (median across countries of each country's median; IQR across countries); bound widths and shares are across country-years; pp = percentage points; spectrum-restricted = exploratory deviation D2.")
+          f"Table 2. Lower bound (L) of in vitro coverage of the eight EARS-Net pathogens, {N['n_cy']} included country-years, {N['n_countries']} countries, 2012-2025. Countries are the summary unit (median across countries of each country's median; IQR across countries); bound widths and shares are across country-years; pp = percentage points; spectrum-restricted = exploratory deviation D2.")
     eu = pd.read_csv(R1D / "A1_eu_median_by_year.csv")
     for r in REG:
         for y in (2012, 2025):
@@ -246,7 +246,7 @@ def main():
     put("S9.median", f1(V1["S9_AG_not_alone"]["median_loss_pp"])); put("S9.max", f1(V1["S9_AG_not_alone"]["max_loss_pp"]))
     put("missing_cells", str(V1["missing_cells"]))
     for k, v in V1["subgroup_region_R1_median_L"].items():
-        put(f"region.{k.split()[0]}", pct(v))
+        put("region." + ("CY" if k.startswith("Western Asia") else k), pct(v))  # R04-14
     for k, v in V1["subgroup_size_tertile_R1_median_L"].items():
         put(f"size.{k}", pct(v))
     for r, v in V1["A1_median_of_country_medians"].items():
@@ -372,6 +372,33 @@ def main():
         ["Candida species", "lower (not covered)", "lower", "lower", "lower"]],
         columns=["Omitted group", "3GC (R1)", "3GC + aminoglycoside (R2)", "Carbapenem (R3)", "Carbapenem + vancomycin (R5)"])
     (SUP / "TableS11_omitted_pathogens.md").write_text("Supplementary Table S11. Expected direction of change in coverage if pathogen groups absent from EARS-Net were included (qualitative, based on intrinsic activity spectra; typical shares are setting-dependent and not available from EARS-Net).\n\n" + om.to_markdown(index=False) + "\n")
+    # ---- revision 6, dev fix, rescore
+    V6 = json.loads((ROOT / "results/revision6/statistics.json").read_text())
+    dv = V6["decomposition_variants"]
+    for k, v in dv.items():
+        put(f"DV.{k}.mixdom", str(v["mix_dominant"])); put(f"DV.{k}.n", str(v["n"])); put(f"DV.{k}.ndecl", str(v["n_decline"]))
+        put(f"DV.{k}.total", f1(v["total_median"]))
+    tc = V6["trend_constant_countries"]; put("TC.n", str(tc["n_countries"])); put("TC.2012", pct(tc["med_2012"])); put("TC.2025", pct(tc["med_2025"]))
+    for th, v in V6["spectrum_agreement_thresholds"].items():
+        k = str(int(round(float(th) * 100)))
+        put(f"AGT.{k}.kappa", f"{v['kappa']:.2f}"); put(f"AGT.{k}.disc", pct(v["discordance"]))
+    ie = V6["independence_excess"]; put("IE.median", f1(ie["median_of_medians"])); put("IE.lo_gt0", pct(ie["share_lo_gt0"])); put("IE.max", f1(ie["max_median"]))
+    cb = V6["common_base_2025"]
+    for r in ["R1", "R2", "R3", "R4", "R5"]:
+        put(f"CB.{r}.n", str(cb[r]["n_ge90"])); put(f"CB.{r}.median", pct(cb[r]["median"]))
+    put("CB.n", str(cb["n_countries"])); put("CB.none", str(cb["n_none_ge90"]))
+    put("S12.median", f1(V6["S12_SPN_nonwildtype"]["R1"]["median_diff_pp"])); put("S12.max", f1(V6["S12_SPN_nonwildtype"]["R1"]["max_abs_pp"]))
+    put("S13.R1.L", pct(V6["S13_MSSA_not_3GC"]["R1"]["median_L"])); put("S13.R1.diff", f1(V6["S13_MSSA_not_3GC"]["R1"]["median_diff_pp"]))
+    cl = json.loads((ROOT / "results/revision6/clamp.json").read_text())
+    put("CLAMP.median", f"{cl['median_clamp_freq'] * 100:.2f}"); put("CLAMP.gt5", pct(cl["share_cells_gt5pct"]))
+    dfb = json.loads((ROOT / "results/dev_fix_best.json").read_text())
+    put("DEVFIX.best", MOD[dfb["best_dev_baseline"]]); put("DEVFIX.best_crps", f"{dfb['best_dev_crps']:.2f}")
+    bb = dfb["best_dev_baseline"]; dd = S1["A5"]["internal"][bb]
+    put("DEVFIX.diff", f"{dd['diff']:.2f}"); put("DEVFIX.lo", f"{dd['lo']:.2f}"); put("DEVFIX.hi", f"{dd['hi']:.2f}"); put("DEVFIX.pholm", f"{dd['p_holm']:.3f}")
+    rs = json.loads((ROOT / "results/release3/rescore.json").read_text())
+    put("LEAD.n_new", str(len(rs["lead_new_crossings"]))); put("LEAD.n_alerted", str(sum(1 for x in rs["lead_new_crossings"] if x["lead"])))
+    put("NB.int.P", f"{rs['internal']['net_benefit']['0.2']['pP']:.3f}"); put("NB.int.B1", f"{rs['internal']['net_benefit']['0.2']['pB1']:.3f}")
+    od = V1["A2_overdispersion"]; put("A2od.mult", f"{od['ci_multiplier']:.2f}")
     (ROOT / "results" / "numbers.json").write_text(json.dumps(N, indent=1, sort_keys=True))
     print(len(N), "numbers;", "tables written")
 

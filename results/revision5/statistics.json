@@ -4,13 +4,13 @@
   "cut_fold": 1.691352545836597,
   "n": 14,
   "mix_dominant": 9,
-  "mix_abs_median": 1.341900784358049,
-  "res_abs_median": 0.8987357106248197
+  "mix_abs_median": 1.3504863184453724,
+  "res_abs_median": 0.8882058573046814
  },
  "incomplete_mix": {
   "n": 30,
-  "median_share_missing_pp": 0.27494654905542365,
-  "max_shift_pp": 6.512605042016806
+  "median_share_missing_pp": 0.6720643258890722,
+  "max_shift_pp": 13.025210084033612
  },
  "S6S7_table": {
   "R1": {

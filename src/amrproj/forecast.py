@@ -93,19 +93,33 @@ def _hist(series: pd.Series, T: int) -> pd.Series:
     return s
 
 
-def _pooled_error_sd(all_series: dict, method, T: int, h: int, min_len=4) -> float:
-    """Empirical sd of h-step logit errors of `method` from rolling origins <= T-h over all series."""
-    errs = []
-    for s in all_series.values():
-        s = s[s.index <= T]
-        for o in s.index:
-            if o + h > T or (o + h) not in s.index:
-                continue
-            hist = s[s.index <= o]
-            if len(hist) < min_len:
-                continue
-            errs.append(logit(s[o + h]) - method(hist, h))
-    return float(np.std(errs)) if len(errs) >= 5 else 0.5
+def _pooled_error_sd(all_series: dict, method, T: int, h: int, min_len=4, fixed_fallback=False) -> float:
+    """Empirical sd of h-step logit errors of `method` from rolling origins <= T-h over all series.
+    R04-1 fix: if fewer than 5 errors with min_len history, relax to min_len=1; if still too few, use the sd of
+    observed h-step logit changes in the pool. fixed_fallback=True reproduces the original (0.5) behaviour."""
+    def collect(ml):
+        errs = []
+        for s in all_series.values():
+            s = s[s.index <= T]
+            for o in s.index:
+                if o + h > T or (o + h) not in s.index:
+                    continue
+                hist = s[s.index <= o]
+                if len(hist) < ml:
+                    continue
+                errs.append(logit(s[o + h]) - method(hist, h))
+        return errs
+    errs = collect(min_len)
+    if len(errs) >= 5:
+        return float(np.std(errs))
+    if fixed_fallback:
+        return 0.5
+    errs = collect(1)
+    if len(errs) >= 5:
+        return float(np.std(errs))
+    ch = [logit(s[o + h]) - logit(s[o]) for s in all_series.values() for o in s.index
+          if o + h <= T and (o + h) in s.index]
+    return float(np.std(ch)) if len(ch) >= 2 else 0.5
 
 
 def m_persist(hist, h):

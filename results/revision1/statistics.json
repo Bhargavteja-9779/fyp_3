@@ -2,12 +2,12 @@
  "A3_corrected": {
   "n": 28,
   "mix_dominant": 19,
-  "mix_abs_median": 2.3137297978808404,
-  "res_abs_median": 1.407595504483739,
+  "mix_abs_median": 2.311353661796412,
+  "res_abs_median": 1.3981517852961707,
   "mix_ui_excl0": 21,
-  "res_ui_excl0": 22,
+  "res_ui_excl0": 23,
   "countries_missing_vs_v1": [],
-  "max_abs_change_vs_v1": 10.436427457984564
+  "max_abs_change_vs_v1": 10.440461001533247
  },
  "S8_corrected": {
   "n": 416,
@@ -32,10 +32,11 @@
   }
  },
  "A2_overdispersion": {
-  "phi_median": 1.8883663274570321,
+  "phi_median": 2.403375325854405,
+  "ci_multiplier": 1.5502823374645036,
   "n": 29,
   "decline": 13,
-  "rise": 8
+  "rise": 7
  },
  "A2_all_regimens": {
   "R1": {
