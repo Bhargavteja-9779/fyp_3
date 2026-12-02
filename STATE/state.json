@@ -35,8 +35,8 @@
   "open_fatal": 0,
   "open_major": 19,
   "open_moderate": 0,
-  "novelty_iteration": 1,
-  "benchmark_score": 35,
+  "novelty_iteration": 2,
+  "benchmark_score": 40,
   "benchmark_gate_passed": true,
   "consecutive_minor_only_rounds": 0,
   "stall_counter": 0,
@@ -44,6 +44,6 @@
   "session_seq": 2,
   "working_branch": "claude/festive-bohr-cjiqao",
   "last_commit": null,
-  "updated_utc": "2026-12-02T03:25:42Z",
+  "updated_utc": "2026-12-02T03:39:17Z",
   "method": "Beta-binomial hierarchical estimation of pathogen-drug resistance; regimen coverage = sum over pathogens of share x P(susceptible to >=1 regimen agent); Frechet bounds tightened by EARS-Net combined-resistance indicators; temporal hold-out and leave-country-out validation; probabilistic forecasts of threshold crossing vs pathogen-specific resistance thresholds"
 }
