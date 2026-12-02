@@ -58,6 +58,7 @@ def main():
         put(f"A1.{r}.min", pct(a.L.min())); put(f"A1.{r}.max", pct(a.L.max()))
         put(f"A1.{r}.width_median", pct(a.width.median())); put(f"A1.{r}.width_gt10", pct((a.width > .1).mean()))
         put(f"A1s.{r}.median", pct(b.L.median())); put(f"A1s.{r}.below90", pct((b.L < .9).mean()))
+    put("A1.incomplete_n", str(int(obs[obs.regimen == "R1"].incomplete_mix.sum())))
     put("A1.R1.below90_n", str(int((obs[obs.regimen == "R1"].L < .9).sum())))
     write(pd.DataFrame(rows), "Table2_coverage_summary",
           "Table 2. Lower bound (L) of national syndromic coverage, 416 included country-years, 2012-2025. IQR across country-years; pp = percentage points; spectrum-restricted = exploratory amendment D2.")

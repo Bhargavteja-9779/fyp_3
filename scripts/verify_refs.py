@@ -19,9 +19,10 @@ def vancouver(m):
                      for x in w.get("authorships", [])]
         except Exception:
             pass
-    a = ", ".join(names[:6]) + (", et al." if len(names) > 6 else "")
+    names = [n for n in names if n.strip() and "*" not in n]
+    a = ", ".join(names[:6]) + (", et al" if len(names) > 6 else "")
     y = (m.get("published-print") or m.get("published-online") or m.get("issued"))["date-parts"][0][0]
-    j = (m.get("short-container-title") or m.get("container-title") or [""])[0]
+    j = (m.get("short-container-title") or m.get("container-title") or [""])[0].replace(".", "")
     t = m["title"][0].rstrip(".*").replace("*", "")
     vol, iss, pg = m.get("volume", ""), m.get("issue", ""), m.get("page", "")
     if m.get("type") == "book":
