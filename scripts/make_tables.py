@@ -349,6 +349,29 @@ def main():
                        "AUROC P": round(dd.get("auroc_P", np.nan), 3), "AUROC persistence": round(dd.get("auroc_B1", np.nan), 3),
                        "Calibration-in-the-large P": round(dd.get("citl_P", np.nan), 2), "Calibration slope P": round(dd.get("cal_slope_P", np.nan), 2)})
     (SUP / "TableS7_early_warning.md").write_text("Supplementary Table S7. Early-warning metrics (exploratory D2/D4) for spectrum-restricted coverage below 90%; P versus probabilistic persistence; probabilities smoothed (k+0.5)/(n+1); CIs by country-cluster bootstrap. All-pathogen targets: not estimable (all test cases below 90%). Calibration slopes far from 1 for R2 reflect near-perfect separation.\n\n" + pd.DataFrame(ew).to_markdown(index=False) + "\n")
+    # ---- revision 5
+    V5 = json.loads((ROOT / "results/revision5/statistics.json").read_text())
+    ss_ = V5["stable_subset"]; put("STAB.n", str(ss_["n"])); put("STAB.mix_dominant", str(ss_["mix_dominant"])); put("STAB.fold", f1(ss_["cut_fold"]))
+    im = V5["incomplete_mix"]; put("IM.n", str(im["n"])); put("IM.median", f"{im['median_share_missing_pp']:.2f}"); put("IM.max", f1(im["max_shift_pp"]))
+    s67 = V5["S6S7_table"]
+    put("S67.maxdiff", f1(max(abs(v[k] - v["primary"]) * 100 for v in s67.values() for k in ("S6", "S7"))))
+    pcb5 = V5["external_per_country"]["B5"]; put("EXT.n_worse_B5", str(sum(v > 0 for v in pcb5.values())))
+    SUP = ROOT / "supplementary"
+    f2 = pd.read_csv(ROOT / "results/revision5/forecast_R2_R3.csv")
+    pc = pd.read_csv(ROOT / "results/revision5/external_per_country_crps_diff.csv").rename(columns={"Unnamed: 0": "country", "B1": "P minus persistence", "B5": "P minus ARIMA"})
+    (SUP / "TableS9_forecast_secondary.md").write_text("Supplementary Table S9. (a) Forecast performance for 3GC plus aminoglycoside (R2) and carbapenem (R3) lower bounds, locked test, pre-registered secondary targets (CRPS, MAE and interval width in percentage points). (b) Per-country mean CRPS difference for R1 in the six external countries (positive = P worse).\n\n(a)\n\n" + f2.to_markdown(index=False) + "\n\n(b)\n\n" + pc.to_markdown(index=False) + "\n")
+    s67t = pd.DataFrame([{"Regimen": REG[r], "Primary (all country-years)": pct(v["primary"]), "S6 (complete mix)": pct(v["S6"]), "S7 (>= 100 isolates)": pct(v["S7"])} for r, v in s67.items()])
+    mbt = pd.read_csv(ROOT / "results/revision5/incomplete_mix_bounds.csv").round(4)
+    (SUP / "TableS10_S6_S7_incomplete_mix.md").write_text("Supplementary Table S10. (a) Median lower bound of coverage (%) across country-years, primary analysis and exclusions S6/S7. (b) Bounds for the bias from weight 0 for a missing pathogen in the 30 incomplete-mix country-years: the missing pathogen is given the country's average share with coverage 0 (worst) or 1 (best), R1.\n\n(a)\n\n" + s67t.to_markdown(index=False) + "\n\n(b)\n\n" + mbt.to_markdown(index=False) + "\n")
+    om = pd.DataFrame([
+        ["Enterobacter, Citrobacter, Serratia (AmpC producers)", "lower (intrinsic/derepressed AmpC)", "small", "small", "lower"],
+        ["Proteus and other Enterobacterales", "mostly higher", "higher", "higher", "higher"],
+        ["Beta-haemolytic and viridans streptococci", "higher", "unchanged (not counted)", "higher", "higher"],
+        ["Coagulase-negative staphylococci", "lower (frequent meticillin resistance)", "unchanged", "lower", "higher (vancomycin)"],
+        ["Anaerobes", "lower", "lower", "higher", "higher"],
+        ["Candida species", "lower (not covered)", "lower", "lower", "lower"]],
+        columns=["Omitted group", "3GC (R1)", "3GC + aminoglycoside (R2)", "Carbapenem (R3)", "Carbapenem + vancomycin (R5)"])
+    (SUP / "TableS11_omitted_pathogens.md").write_text("Supplementary Table S11. Expected direction of change in coverage if pathogen groups absent from EARS-Net were included (qualitative, based on intrinsic activity spectra; typical shares are setting-dependent and not available from EARS-Net).\n\n" + om.to_markdown(index=False) + "\n")
     (ROOT / "results" / "numbers.json").write_text(json.dumps(N, indent=1, sort_keys=True))
     print(len(N), "numbers;", "tables written")
 

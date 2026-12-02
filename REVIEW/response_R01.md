@@ -20,3 +20,8 @@ Changes are in commit a4a3689 and later (see git log). Status column is the auth
 | R01-14 | Changing country set stated in Methods and Figure 3 legend. | 2.1; Fig 3 | fixed |
 | R01-15 | Probabilistic persistence comparator evaluated (D4); text states AUROC reflects persistence. | 3.5 | fixed (new analysis) |
 | R01-16 | Weight source stated (largest tested count per pathogen). | 2.2 | fixed |
+
+## Round 2 changes (after verifier 2)
+| ID | Change |
+|---|---|
+| R01-10 | Supplementary Table S11: omitted pathogen groups with expected direction of bias for each regimen (qualitative; shares not available from EARS-Net). |

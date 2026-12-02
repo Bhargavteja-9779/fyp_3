@@ -7,6 +7,19 @@ ROOT = Path(__file__).resolve().parents[1]
 REF = ROOT / "manuscript" / "references"
 
 
+def nlm_abbrev(doi):
+    """NLM journal abbreviation from PubMed (esummary 'source') for a DOI, or None."""
+    try:
+        eu = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/"
+        ids = requests.get(eu + "esearch.fcgi", params={"db": "pubmed", "term": f"{doi}[doi]", "retmode": "json"}, timeout=30).json()["esearchresult"]["idlist"]
+        time.sleep(0.4)
+        if len(ids) == 1:
+            return requests.get(eu + "esummary.fcgi", params={"db": "pubmed", "id": ids[0], "retmode": "json"}, timeout=30).json()["result"][ids[0]]["source"]
+    except Exception:
+        return None
+    return None
+
+
 def vancouver(m):
     au = m.get("author", [])
     names = [f"{a.get('family','')} {''.join(x[0] for x in a.get('given','').replace('-', ' ').split() if x)}".strip() for a in au]
@@ -22,7 +35,7 @@ def vancouver(m):
     names = [n for n in names if n.strip() and "*" not in n]
     a = ", ".join(names[:6]) + (", et al" if len(names) > 6 else "")
     y = (m.get("published-print") or m.get("published-online") or m.get("issued"))["date-parts"][0][0]
-    j = (m.get("short-container-title") or m.get("container-title") or [""])[0].replace(".", "")
+    j = (nlm_abbrev(m["DOI"]) or (m.get("short-container-title") or m.get("container-title") or [""])[0]).replace(".", "")
     t = m["title"][0].rstrip(".*").replace("*", "")
     vol, iss, pg = m.get("volume", ""), m.get("issue", ""), m.get("page", "")
     if m.get("type") == "book":
@@ -40,7 +53,12 @@ def main():
             w = requests.get(f"https://api.openalex.org/works/{doi.split(':', 1)[1]}", timeout=30).json()
             b = w["biblio"]; au = [a["author"]["display_name"] for a in w["authorships"]]
             last = [x.split()[-1] + " " + "".join(p[0] for p in x.split()[:-1]) for x in au]
-            fmt[k] = (f"{', '.join(last)}. {w['title'].rstrip('.')}. {w['primary_location']['source']['display_name']}. "
+            src = w["primary_location"]["source"]
+            try:
+                abbr = requests.get(f"https://api.openalex.org/sources/{src['id'].split('/')[-1]}", timeout=30).json().get("abbreviated_title")
+            except Exception:
+                abbr = None
+            fmt[k] = (f"{', '.join(last)}. {w['title'].rstrip('.')}. {(abbr or src['display_name']).replace('.', '')}. "
                       f"{w['publication_year']};{b['volume']}:{b['first_page']}-{b['last_page']}.")
             out.append(dict(key=k, doi=doi, verified=True, source="OpenAlex (no DOI registered)", title=w["title"],
                             first_author=last[0].split()[0] if last else "", year=w["publication_year"], retracted=False,

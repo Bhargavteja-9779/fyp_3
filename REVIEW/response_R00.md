@@ -17,3 +17,10 @@ Changes are in commit a4a3689 and later (see git log). Status column is the auth
 | R00-11 | Section 3.5 now reports the Holm-adjusted p for the persistence comparison and states that P did not differ from persistence. | 3.5 | fixed |
 | R00-12 | Countries are now the summary unit throughout (median across countries of country medians; annual medians across countries). | 2.4; 3.1; Abstract | fixed |
 | R00-13 | Template and line numbers will be applied when building Final_Manuscript.docx. | format | pending (K.3) |
+
+## Round 2 changes (after verifier 2)
+| ID | Change |
+|---|---|
+| R00-4 | manuscript/Supplementary_Material.docx: SM1 (protocol, deviations, pre-registration-to-results map), STROBE/RECORD checklist with line numbers from the rendered PDF and no repository paths, Tables S2-S11, Figure S1; Tables S4 and S6 cited in Results. |
+| R00-8 | Journal names now NLM abbreviations from PubMed for all journal articles; only Holm 1979 (no PubMed record, no OpenAlex abbreviation) keeps the full title; Sergounioti 2026 (SHTI) has no volume/pages in Crossref. |
+| R00-10 | Alt text (figure legend) embedded for every figure in Final_Manuscript.docx (docPr descr). |

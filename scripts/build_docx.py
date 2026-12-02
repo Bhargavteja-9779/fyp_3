@@ -76,9 +76,59 @@ def main():
             m = re.match(r"\*\*(Figure \d+\.)\*\*", l)
             if m and m.group(1) in FIG:
                 doc.add_picture(str(FIG[m.group(1)]), width=Inches(6.0))
+                alt = re.sub(r"\*\*", "", l)  # R00-10: alt text = figure legend
+                for dp in doc.paragraphs[-1]._p.iter(qn("wp:docPr")):
+                    dp.set("descr", alt[:1000]); dp.set("title", m.group(1))
         i += 1
     out = M / "Final_Manuscript.docx"; doc.save(out); print("written", out)
 
 
+def supplement():
+    """Supplementary_Material.docx: SM1 + Tables S1-S11 + Figure S1 (R00-4)."""
+    import subprocess
+    pdf = M / "Final_Manuscript.pdf"
+    txt = subprocess.run(["pdftotext", "-layout", str(pdf), "-"], capture_output=True, text=True).stdout if pdf.exists() else ""
+    def line_of(head):
+        for l in txt.splitlines():
+            mm = re.match(r"\s*(\d+)\s+(.*)", l)
+            if mm and mm.group(2).strip().startswith(head):
+                return mm.group(1)
+        return "?"
+    heads = {"Abstract": "Abstract", "1 Introduction": "1 Introduction", "2.1": "2.1 Design", "2.2": "2.2 Estimand", "2.3": "2.3 Partial",
+             "2.4": "2.4 Uncertainty", "2.6": "2.6 Agreement", "2.7": "2.7 Forecasting", "2.8": "2.8 Deviations", "2.9": "2.9 Sensitivity",
+             "3.1": "3.1 Coverage", "3.2": "3.2 How", "3.3": "3.3 Change", "3.4": "3.4 Agreement", "3.5": "3.5 Forecasting", "3.6": "3.6 Sensitivity",
+             "4 Discussion": "4 Discussion", "Data availability": "Data availability", "Funding": "Funding"}
+    L = {k: line_of(v) for k, v in heads.items()}
+    sup = ROOT / "supplementary"
+    chk = (sup / "S1_STROBE_RECORD_checklist.md").read_text()
+    for k in sorted(L, key=len, reverse=True):
+        chk = re.sub(rf"(?<![\w.]){re.escape(k)}(?![\w.])", f"{k} (line {L[k]})", chk) if k[0].isdigit() else chk
+    chk = chk.replace("data/DATASETS.md", "Data availability").replace("data/LEAKAGE_AUDIT.md", "Supplementary Material 1").replace("scripts/get_data.py", "code repository")
+    doc = Document(); st = doc.styles["Normal"]; st.font.name = "Times New Roman"; st.font.size = Pt(9)
+    doc.add_heading("Supplementary Material", level=0)
+    parts = [("SM1_protocol_and_deviations.md", None), ("S1_STROBE_RECORD_checklist.md", chk)] + [(f.name, None) for f in sorted(sup.glob("TableS*.md"))]
+    for name, override in parts:
+        md = (override if override is not None else (sup / name).read_text()).splitlines()
+        i = 0
+        while i < len(md):
+            l = md[i]
+            if l.startswith("|"):
+                blk = []
+                while i < len(md) and md[i].startswith("|"):
+                    blk.append(md[i]); i += 1
+                table(doc, blk); continue
+            if l.startswith("#"):
+                doc.add_heading(l.lstrip("#").strip(), level=1 if l.startswith("# ") else 2)
+            elif l.strip():
+                add_runs(doc.add_paragraph(), l)
+            i += 1
+        doc.add_page_break()
+    doc.add_heading("Supplementary Figure S1", level=1)
+    doc.add_paragraph("All-pathogen 3GC coverage (pre-registered estimand) against 3GC-resistant E. coli; every country-year lies below 90%, so the coverage rule flags all of them.")
+    doc.add_picture(str(ROOT / "figures/supplementary/FigS1_rule_agreement_all_pathogen.png"), width=Inches(5.5))
+    out = M / "Supplementary_Material.docx"; doc.save(out); print("written", out, "lines:", L)
+
+
 if __name__ == "__main__":
     main()
+    supplement()

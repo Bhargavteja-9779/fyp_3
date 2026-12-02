@@ -20,3 +20,10 @@ Changes are in commit a4a3689 and later (see git log). Status column is the auth
 | R03-14 | UI described as conservative for the identified set. | 2.4 | fixed |
 | R03-15 | Changing country set stated (2.1, Fig 3 legend). | 2.1; Fig 3 | fixed |
 | R03-16 | AUROC reported to three decimals; Holm p floor stated. | 2.7; 3.5 | fixed |
+
+## Round 2 changes (after verifier 2)
+| ID | Change |
+|---|---|
+| R03-6 | A6 at 95% reported as not estimable (3.5); R2/R3 forecast metrics in Table S9(a); S6/S7 for all regimens in Table S10(a); SM1 map corrected. |
+| R03-9 | Per-country external CRPS differences (Table S9(b)); P worse than ARIMA in 5 of 6; tuning-optimism sentence added (3.5). |
+| R03-12 | Missing-weight bias bounded (best/worst reassignment: median 0.27, max 6.5 pp; Table S10(b)); S6/S7 for all regimens (max change 0.6 pp). |

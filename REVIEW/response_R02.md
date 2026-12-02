@@ -15,3 +15,9 @@ Changes are in commit a4a3689 and later (see git log). Status column is the auth
 | R02-9 | Sentence restricted to combinations. | Discussion | fixed |
 | R02-10 | Probabilistic persistence comparator added (D4); Sergounioti cited for early warning. | 3.5 | fixed |
 | R02-11 | Missed papers added to literature/matrix.csv (65 rows). | literature/matrix.csv | fixed |
+
+## Round 2 changes (after verifier 2)
+| ID | Change |
+|---|---|
+| R02-2 | Decomposition restricted to the 14 countries with stable ascertainment (isolates per 100,000 changed < 1.7-fold): mix larger in 9 (3.3). |
+| R02-11 | Hashiguchi 2019, Alvarez-Uria 2018, Colson 2019, Wong 2016 added to literature/matrix.csv (69 rows). Forward-citation chaining was done by reviewer R02 and its hits are included. |
