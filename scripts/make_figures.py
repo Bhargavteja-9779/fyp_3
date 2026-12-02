@@ -76,7 +76,8 @@ def fig_eu_trend(eu):
         ax.annotate(REG_LABEL[r], (eu.year.max(), yv), xytext=(eu.year.max() + 0.3, yl), fontsize=7, color=INK,
                     va="center", arrowprops=dict(arrowstyle="-", color=GRID, lw=0.6))
     ax.set_ylabel("Coverage, lower bound (%)"); ax.set_xlabel("Year")
-    ax.set_xlim(eu.year.min(), eu.year.max() + 4)
+    ax.set_xlim(eu.year.min(), eu.year.max() + 2.6)
+    ax.set_xticks(range(int(eu.year.min()), int(eu.year.max()) + 1, 2))
     ax.legend(loc="lower left", fontsize=6.5, ncol=2)
     ax.set_title("Median across countries (band: interquartile range; dashed: upper bound, 3GC + aminoglycoside)",
                  loc="left", fontsize=8)
@@ -167,13 +168,13 @@ def fig_independence(s8_csv, base_csv):
 def fig_flow(inc):
     n_all = len(inc); n_inc = int(inc.included.sum())
     fig, ax = plt.subplots(figsize=(6.0, 3.2)); ax.axis("off")
-    boxes = [(0.5, 0.88, f"EARS-Net country-years 2012-2025\n(Atlas dataset 2080): n = {n_all}"),
+    boxes = [(0.5, 0.88, f"EARS-Net country-years 2012-2025\n(release 2025.AMR.YEARLY.SDW9): n = {n_all}"),
              (0.5, 0.58, f"Included country-years: n = {n_inc}\n({inc[inc.included].country.nunique()} countries)"),
              (0.22, 0.22, "Descriptive analyses A1-A4\nall included country-years"),
              (0.78, 0.22, "Forecasting A5-A6\ninternal: development <= 2022, locked test 2023-2025\nexternal: 6 held-out countries")]
     for x, y, t in boxes:
         ax.text(x, y, t, ha="center", va="center", fontsize=7.5, bbox=dict(boxstyle="round,pad=0.5", fc="white", ec=INK2))
-    ax.text(0.86, 0.73, f"Excluded: n = {n_all - n_inc}\n(inclusion rule, section 2.2)", ha="center", fontsize=7, color=INK2)
+    ax.text(0.86, 0.73, f"Excluded: n = {n_all - n_inc}\n(inclusion rule, section 2.1)", ha="center", fontsize=7, color=INK2)
     for (x0, y0, x1, y1) in [(0.5, 0.8, 0.5, 0.66), (0.5, 0.5, 0.25, 0.3), (0.5, 0.5, 0.75, 0.3)]:
         ax.annotate("", (x1, y1), (x0, y0), arrowprops=dict(arrowstyle="->", color=INK2))
     save(fig, "Fig1_flow")
