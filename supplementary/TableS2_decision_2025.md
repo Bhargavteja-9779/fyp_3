@@ -32,3 +32,12 @@ Supplementary Table S2. NOT A TREATMENT RECOMMENDATION. In vitro coverage (lower
 | SE        |      24483 |   89.3 | does not meet |   95.5 | meets         |   98.7 | meets         |   99.5 | meets         |
 | SI        |       3495 |   81.4 | does not meet |   91   | uncertain     |   95.8 | meets         |   98.6 | meets         |
 | SK        |       2497 |   62.8 | does not meet |   77.6 | does not meet |   88.3 | does not meet |   93.3 | meets         |
+
+Countries per category at 85%, 90% and 95% (meets / uncertain / does not meet):
+
+| regimen   | 85%        | 90%         | 95%         |
+|:----------|:-----------|:------------|:------------|
+| R1        | 7 / 3 / 20 | 1 / 1 / 28  | 0 / 0 / 30  |
+| R2        | 16 / 6 / 8 | 13 / 4 / 13 | 5 / 8 / 17  |
+| R3        | 24 / 1 / 5 | 19 / 2 / 9  | 15 / 4 / 11 |
+| R5        | 25 / 1 / 4 | 23 / 2 / 5  | 18 / 3 / 9  |

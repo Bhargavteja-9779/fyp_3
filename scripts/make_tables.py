@@ -62,7 +62,7 @@ def main():
     put("A1.incomplete_n", str(int(obs[obs.regimen == "R1"].incomplete_mix.sum())))
     put("A1.R1.below90_n", str(int((obs[obs.regimen == "R1"].L < .9).sum())))
     write(pd.DataFrame(rows), "Table2_coverage_summary",
-          f"Table 2. Lower bound (L) of in vitro coverage of the eight EARS-Net pathogens, {N['n_cy']} included country-years, {N['n_countries']} countries, 2012-2025. Countries are the summary unit (median across countries of each country's median; IQR across countries); bound widths and shares are across country-years; pp = percentage points; spectrum-restricted = exploratory deviation D2.")
+          f"Table 2. Lower bound (L) of in vitro coverage of the eight EARS-Net pathogens, {N['n_cy']} included country-years, {N['n_countries']} countries, 2012-2025. Countries are the summary unit (median across countries of each country's median; IQR across countries); bound widths and shares are across country-years; pp = percentage points; spectrum-restricted = exploratory deviation D2; spectrum-restricted values use a different pathogen set for each regimen and are not comparable across regimens (Supplementary Table S2 gives a common base).")
     eu = pd.read_csv(R1D / "A1_eu_median_by_year.csv")
     for r in REG:
         for y in (2012, 2025):
@@ -168,7 +168,8 @@ def main():
     T4 = pd.DataFrame(rows)
     (ROOT / "supplementary" / "TableS8_forecasting_spectrum.md").write_text("Supplementary Table S8. Forecast performance for spectrum-restricted 3GC coverage (exploratory, deviation D2), descriptive.\n\n" + T4[~T4.Target.str.startswith("pre")].drop(columns=["Target"]).to_markdown(index=False) + "\n")
     rows = T4[T4.Target.str.startswith("pre")].drop(columns=["Target"]).to_dict(orient="records")
-    write(pd.DataFrame(rows), "Table4_forecasting", "Table 4. Forecast performance for the lower bound of 3GC coverage (R1), horizons 1-3 years pooled. Negative differences favour P. CIs by country-cluster bootstrap (2,000 resamples); Holm correction over six comparisons for the pre-registered internal test only; (floor) = smallest attainable value 6/2,000. External rows (6 countries) are descriptive; exact sign-flip p for P vs ARIMA externally is reported in the text; exploratory spectrum-restricted results are in Supplementary Table S8.")
+    put("CAP.holm_floor", f"6/{2000:,}")  # 6 Holm comparisons x 2,000 pre-registered bootstrap resamples
+    write(pd.DataFrame(rows), "Table4_forecasting", "Table 4. Forecast performance for the lower bound of 3GC coverage (R1), horizons 1-3 years pooled. Negative differences favour P. CIs by country-cluster bootstrap (2,000 resamples); Holm correction over six comparisons for the pre-registered internal test only; (floor) = smallest attainable value " + N["CAP.holm_floor"] + ". External rows (6 countries) are descriptive; the exact sign-flip test, per-country external differences, per-horizon and leave-one-country-out results were added during review (post hoc re-analyses of archived test predictions) and are reported in the text; exploratory spectrum-restricted results are in Supplementary Table S8.")
     abl = S1["A5"]["internal_ablations"]
     for a, d in abl.items():
         put(f"ABL.{a}", f"{d['diff']:.2f}"); put(f"ABL.{a}.lo", f"{d['lo']:.2f}"); put(f"ABL.{a}.hi", f"{d['hi']:.2f}")
@@ -371,7 +372,7 @@ def main():
     (SUP / "TableS9_forecast_secondary.md").write_text("Supplementary Table S9. (a) Forecast performance for 3GC plus aminoglycoside (R2) and carbapenem (R3) lower bounds, locked test, pre-registered secondary targets (CRPS, MAE and interval width in percentage points). (b) Per-country mean CRPS difference for R1 in the six external countries (positive = P worse).\n\n(a)\n\n" + f2.to_markdown(index=False) + "\n\n(b)\n\n" + pc.to_markdown(index=False) + "\n")
     s67t = pd.DataFrame([{"Regimen": REG[r], "Primary (all country-years)": pct(v["primary"]), "S6 (complete mix)": pct(v["S6"]), "S7 (>= 100 isolates)": pct(v["S7"])} for r, v in s67.items()])
     mbt = pd.read_csv(ROOT / "results/revision5/incomplete_mix_bounds.csv").round(4)
-    (SUP / "TableS10_S6_S7_incomplete_mix.md").write_text("Supplementary Table S10. (a) Median lower bound of coverage (%) across country-years, primary analysis and exclusions S6/S7. (b) Bounds for the bias from weight 0 for a missing pathogen in the 30 incomplete-mix country-years: the missing pathogen is given the country's average share with coverage 0 (worst) or 1 (best), R1.\n\n(a)\n\n" + s67t.to_markdown(index=False) + "\n\n(b)\n\n" + mbt.to_markdown(index=False) + "\n")
+    (SUP / "TableS10_S6_S7_incomplete_mix.md").write_text("Supplementary Table S10. (a) Median lower bound of coverage (%) across country-years, primary analysis and exclusions S6/S7. (b) Bounds for the bias from weight 0 for a missing pathogen in the " + N["A1.incomplete_n"] + " incomplete-mix country-years: the missing pathogen is given the country's average share with coverage 0 (worst) or 1 (best), R1.\n\n(a)\n\n" + s67t.to_markdown(index=False) + "\n\n(b)\n\n" + mbt.to_markdown(index=False) + "\n")
     om = pd.DataFrame([
         ["Enterobacter, Citrobacter, Serratia (AmpC producers)", "lower (intrinsic/derepressed AmpC)", "small", "small", "lower"],
         ["Proteus and other Enterobacterales", "mostly higher", "higher", "higher", "higher"],
@@ -432,7 +433,15 @@ def main():
     put("R8.errL_B", f1(V8["driams_B_err_L"]["ECO"])); put("R8.errI_B", f1(V8["driams_B_err_ind"]["ECO"]))
     put("R8.errL_C", f1(V8["driams_C_err_L"]["ECO"])); put("R8.errI_C", f1(V8["driams_C_err_ind"]["ECO"]))
     put("R8.FR2023_iso", f"{V8['FR2023']['isolates']:,}")
-    put("CAP.holm_floor", f"{6}/{2000:,}"); put("CAP.n_cfg", "30")
+    V9 = json.loads((ROOT / "results/revision9/statistics.json").read_text())
+    put("R9.kmin", f"{V9['grid_kappa_range'][0]:.2f}"); put("R9.kmax", f"{V9['grid_kappa_range'][1]:.2f}")
+    for r in ("R1", "R3"):
+        w = V9["weights_min"][r]
+        put(f"R9.w.{r}.max", f1(w["median_max"])); put(f"R9.w.{r}.min", f1(w["median_min"])); put(f"R9.w.{r}.diff", f1(w["abs_diff_median"]))
+    grid = pd.read_csv(ROOT / "results/revision9/rule_grid.csv")
+    (SUP / "TableS12_rule_grid.md").write_text("Supplementary Table S12. Agreement between the coverage rule (spectrum-restricted lower bound of 3GC coverage below the threshold) "
+        "and the single-pathogen rule (3GC-resistant E. coli above 10%) across thresholds and spectra (exploratory, added during review). below = % of country-years "
+        "with L below the threshold. Recomputed with fresh Monte Carlo draws, so the D2 row may differ from Table 3 by Monte Carlo error.\n\n" + grid.to_markdown(index=False) + "\n")
     s2 = pd.read_csv(ROOT / "results/revision8/TableS2_common_base_2025.csv")
     cols = ["country", "isolates"] + [f"{r}_{k}" for r in ("R1", "R2", "R3", "R5") for k in ("L", "90")]
     (ROOT / "supplementary" / "TableS2_decision_2025.md").write_text(
@@ -440,7 +449,9 @@ def main():
         "(E. coli, K. pneumoniae, P. aeruginosa, Acinetobacter spp., S. aureus, S. pneumoniae) and classification at 90% using the 95% uncertainty interval: "
         "meets = 2.5th percentile of L >= 90%; does not meet = 97.5th percentile of U < 90%; otherwise uncertain. Full 85/90/95% classification in "
         "results/revision8/TableS2_common_base_2025.csv. Countries with < 100 isolates: " + ", ".join(s2[s2.isolates < 100].country) + " (interpret with caution).\n\n"
-        + s2[cols].to_markdown(index=False) + "\n")
+        + s2[cols].to_markdown(index=False) + "\n\nCountries per category at 85%, 90% and 95% (meets / uncertain / does not meet):\n\n"
+        + pd.DataFrame([dict(regimen=r, **{f"{th}%": " / ".join(str(int((s2[f"{r}_{th}"] == k).sum())) for k in ("meets", "uncertain", "does not meet")) for th in (85, 90, 95)})
+                        for r in ("R1", "R2", "R3", "R5")]).to_markdown(index=False) + "\n")
     (ROOT / "results" / "numbers.json").write_text(json.dumps(N, indent=1, sort_keys=True))
     print(len(N), "numbers;", "tables written")
 

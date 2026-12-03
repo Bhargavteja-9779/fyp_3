@@ -1,0 +1,21 @@
+{
+ "grid_kappa_range": [
+  0.0,
+  0.76
+ ],
+ "weights_min": {
+  "R1": {
+   "median_max": 67.5920442143068,
+   "median_min": 70.05164873769803,
+   "abs_diff_median": 1.548225483658311,
+   "abs_diff_p95": 8.847631243006388
+  },
+  "R3": {
+   "median_max": 84.11552190744077,
+   "median_min": 83.49998749590688,
+   "abs_diff_median": 1.3442704533313061,
+   "abs_diff_p95": 8.305568135061675
+  }
+ },
+ "weights_min_decomp_mixdom": "18 of 28 (scripts/r05_controls.py, 'weights=min N across groups')"
+}
