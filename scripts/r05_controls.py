@@ -1,5 +1,5 @@
 import sys, numpy as np, pandas as pd
-sys.path.insert(0,'/home/user/fyp_3/src')
+from pathlib import Path; sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'src'))
 from amrproj.data import load_tidy, pathogen_counts, inclusion
 P=["ECO","KPN","PAE","ACI","SAU","SPN","EFA","EFM"]
 t=load_tidy(); inc=inclusion(t); incl=set(inc[inc.included].index)

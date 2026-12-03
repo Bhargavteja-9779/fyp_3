@@ -1,0 +1,6 @@
+script,reads,new_predictions,purpose
+scripts/rescore_ew.py,results/release3 (archived early-warning predictions),no,R04-5/R04-8 rescoring of archived probabilities (lead time; decision curve)
+revision4.py,results/release/A5_forecast_cases.csv,no,exact sign-flip test and per-country external differences (R03/R04)
+revision5.py,results/release/A5_forecast_cases.csv,no,transition-only Brier and related re-analyses (R04-18)
+revision8.py,results/release/A5_forecast_cases.csv,no,per-horizon and leave-one-country-out P minus persistence; six-country subset distribution (R05-4; R07-6)
+scripts/r07_controls.py,results/release/A5_forecast_cases.csv,no,reviewer R07 control analyses

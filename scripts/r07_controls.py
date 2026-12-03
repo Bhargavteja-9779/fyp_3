@@ -2,7 +2,7 @@
 import json, sys, itertools
 from pathlib import Path
 import numpy as np, pandas as pd
-ROOT = Path("/home/user/fyp_3"); sys.path.insert(0, str(ROOT / "src")); sys.path.insert(0, str(ROOT))
+ROOT = Path(__file__).resolve().parents[1]; sys.path.insert(0, str(ROOT / "src")); sys.path.insert(0, str(ROOT))
 import release as R
 import amrproj.estimand as E
 from amrproj.data import load_tidy, pathogen_counts, inclusion
