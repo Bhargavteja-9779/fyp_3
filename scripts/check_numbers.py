@@ -29,6 +29,17 @@ def main(path):
     body = re.sub(r"\b(Figure|Figures|Table|Tables|Section|Sections|S|R|B|D)\s?\d+(?:\.\d+)?(?:-\d+(?:\.\d+)?)?", "", body)
     nums = re.findall(r"(?<![\w.])-?\d{1,3}(?:,\d{3})+(?![\d])|(?<![\w.])-?\d+(?:\.\d+)?", body)
     bad = sorted({n for n in nums if n not in rendered and n not in allow and n.lstrip("-") not in allow})
+    # R04-16 strict mode: in the SOURCE (manuscript.md), every digit outside {{placeholders}} and citations must be allowlisted
+    src = (ROOT / "manuscript" / "manuscript.md").read_text().split("## References")[0]
+    src = re.sub(r"\{\{.*?\}\}", " ", src); src = re.sub(r"\[@[^\]]+\]", " ", src)
+    src = re.sub(r"10\.\d{4,9}/\S+", " ", src)
+    src = re.sub(r"^#+ [\d.]+ ", "# ", src, flags=re.M)
+    src = re.sub(r"\b(Figure|Figures|Table|Tables|Section|Sections|S|R|B|D)\s?\d+(?:\.\d+)?(?:-\d+(?:\.\d+)?)?", "", src)
+    raw = re.findall(r"(?<![\w.])-?\d{1,3}(?:,\d{3})+(?![\d])|(?<![\w.])-?\d+(?:\.\d+)?", src)
+    hand = sorted({n for n in raw if n not in allow and n.lstrip("-") not in allow})
+    for h in hand:
+        print("HAND-TYPED number in source (not from results):", h)
+    bad = sorted(set(bad) | set(hand))
     for b in bad:
         print("UNTRACED number:", b)
     print(f"{len(nums)} numbers, {len(bad)} untraced")
