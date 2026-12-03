@@ -22,7 +22,7 @@
     "7.1",
     "7.2"
   ],
-  "next_action": "resume verifier (R04-R07 + R00-8), gate v5 re-score; then rounds R08-R13",
+  "next_action": "Manuscript edits for 16 open issues using results/revision8 numbers (keys R8.*): abstract qualifier (R06-10); 3.2 DRIAMS tested fractions + L error caveat + dependence with AG I-as-R; 3.4 E. coli share/rho, multi-rule (adds no flags), S13 all below 90%; 3.5 per-horizon, LOO, six-country subsets 55%, post hoc labels, external PI over-wide; 2.1 FR 2023 only S. pneumoniae; Discussion plain-language template + spectrum comparability + SM3 reference; check_numbers source-based; captions; then responses, verifier, R08-R13",
   "target_journal": "Frontiers in Public Health",
   "publisher": "Frontiers Media SA",
   "topic": "National syndromic coverage of empiric antibiotic regimens for bloodstream infection in 30 European countries (population-level WISCA from EARS-Net), with partial-identification bounds for combination regimens, temporal trends and validated early warning of coverage falling below decision thresholds",
@@ -44,6 +44,6 @@
   "session_seq": 3,
   "working_branch": "claude/festive-bohr-cjiqao",
   "last_commit": null,
-  "updated_utc": "2026-12-02T18:30:30Z",
+  "updated_utc": "2026-12-03T15:26:24Z",
   "method": "Beta-binomial hierarchical estimation of pathogen-drug resistance; regimen coverage = sum over pathogens of share x P(susceptible to >=1 regimen agent); Frechet bounds tightened by EARS-Net combined-resistance indicators; temporal hold-out and leave-country-out validation; probabilistic forecasts of threshold crossing vs pathogen-specific resistance thresholds"
 }
