@@ -1,34 +1,34 @@
-Supplementary Table S2. Spectrum-restricted lower bounds of coverage in 2025 by country (exploratory), 3GC-resistant E. coli (%), and the 3GC decision under each rule.
+Supplementary Table S2. NOT A TREATMENT RECOMMENDATION. In vitro coverage (lower bound L, %) in 2025 on a common base of six pathogens (E. coli, K. pneumoniae, P. aeruginosa, Acinetobacter spp., S. aureus, S. pneumoniae) and classification at 90% using the 95% uncertainty interval: meets = 2.5th percentile of L >= 90%; does not meet = 97.5th percentile of U < 90%; otherwise uncertain. Full 85/90/95% classification in results/revision8/TableS2_common_base_2025.csv. Countries with < 100 isolates: LI (interpret with caution).
 
-| country   |    R1 |    R2 |    R3 |    R4 |    R5 |   ECO_3GC_R_pct | coverage_rule_3GC_ok   | ecoli_rule_3GC_ok   | regimens_ge90   |
-|:----------|------:|------:|------:|------:|------:|----------------:|:-----------------------|:--------------------|:----------------|
-| AT        | 0.91  | 0.948 | 0.976 | 0.93  | 0.987 |          10.927 | True                   | False               | R1,R2,R3,R4,R5  |
-| BE        | 0.899 | 0.926 | 0.973 | 0.927 | 0.991 |          11.921 | False                  | False               | R2,R3,R4,R5     |
-| BG        | 0.518 | 0.558 | 0.604 | 0.622 | 0.677 |          35.836 | False                  | False               | nan             |
-| CY        | 0.49  | 0.7   | 0.704 | 0.611 | 0.772 |          42.733 | False                  | False               | nan             |
-| CZ        | 0.813 | 0.877 | 0.966 | 0.843 | 0.98  |          18.754 | False                  | False               | R3,R5           |
-| DE        | 0.913 | 0.953 | 0.979 | 0.93  | 0.986 |          11.129 | True                   | False               | R1,R2,R3,R4,R5  |
-| DK        | 0.936 | 0.963 | 0.993 | 0.944 | 0.995 |           8.248 | True                   | True                | R1,R2,R3,R4,R5  |
-| EE        | 0.914 | 0.953 | 0.977 | 0.931 | 0.989 |          10.176 | True                   | False               | R1,R2,R3,R4,R5  |
-| EL        | 0.531 | 0.496 | 0.528 | 0.613 | 0.589 |          27.135 | False                  | False               | nan             |
-| ES        | 0.796 | 0.853 | 0.932 | 0.866 | 0.979 |          17.948 | False                  | False               | R3,R5           |
-| FI        | 0.935 | 0.961 | 0.986 | 0.951 | 0.997 |           7.631 | True                   | True                | R1,R2,R3,R4,R5  |
-| FR        | 0.864 | 0.912 | 0.957 | 0.913 | 0.989 |          12.042 | False                  | False               | R2,R3,R4,R5     |
-| HR        | 0.7   | 0.713 | 0.811 | 0.765 | 0.856 |          21.444 | False                  | False               | nan             |
-| HU        | 0.747 | 0.819 | 0.866 | 0.814 | 0.905 |          23.877 | False                  | False               | R5              |
-| IE        | 0.876 | 0.91  | 0.968 | 0.898 | 0.977 |          13.588 | False                  | False               | R2,R3,R5        |
-| IS        | 0.906 | 0.93  | 0.985 | 0.924 | 0.994 |          11.576 | True                   | False               | R1,R2,R3,R4,R5  |
-| IT        | 0.676 | 0.779 | 0.854 | 0.754 | 0.896 |          28.506 | False                  | False               | nan             |
-| LI        | 0.911 | 0.922 | 0.904 | 0.947 | 0.936 |           0     | True                   | True                | R1,R2,R3,R4,R5  |
-| LT        | 0.791 | 0.79  | 0.925 | 0.81  | 0.931 |          19.94  | False                  | False               | R3,R5           |
-| LU        | 0.87  | 0.929 | 0.977 | 0.902 | 0.991 |          16.633 | False                  | False               | R2,R3,R4,R5     |
-| LV        | 0.813 | 0.868 | 0.949 | 0.824 | 0.94  |          25.94  | False                  | False               | R3,R5           |
-| MT        | 0.748 | 0.81  | 0.957 | 0.78  | 0.972 |          26.316 | False                  | False               | R3,R5           |
-| NL        | 0.924 | 0.947 | 0.982 | 0.946 | 0.996 |           9.218 | True                   | True                | R1,R2,R3,R4,R5  |
-| NO        | 0.95  | 0.961 | 0.992 | 0.96  | 0.997 |           6.778 | True                   | True                | R1,R2,R3,R4,R5  |
-| PL        | 0.732 | 0.785 | 0.864 | 0.782 | 0.885 |          19.583 | False                  | False               | nan             |
-| PT        | 0.72  | 0.84  | 0.897 | 0.795 | 0.95  |          19.785 | False                  | False               | R5              |
-| RO        | 0.623 | 0.655 | 0.683 | 0.731 | 0.77  |          20.767 | False                  | False               | nan             |
-| SE        | 0.933 | 0.955 | 0.987 | 0.947 | 0.995 |           9.494 | True                   | True                | R1,R2,R3,R4,R5  |
-| SI        | 0.876 | 0.91  | 0.958 | 0.912 | 0.986 |          12.234 | False                  | False               | R2,R3,R4,R5     |
-| SK        | 0.712 | 0.776 | 0.883 | 0.79  | 0.929 |          24.725 | False                  | False               | R5              |
+| country   |   isolates |   R1_L | R1_90         |   R2_L | R2_90         |   R3_L | R3_90         |   R5_L | R5_90         |
+|:----------|-----------:|-------:|:--------------|-------:|:--------------|-------:|:--------------|-------:|:--------------|
+| AT        |      13692 |   84.2 | does not meet |   94.8 | meets         |   97.6 | meets         |   98.9 | meets         |
+| BE        |      12883 |   83.7 | does not meet |   92.6 | meets         |   97.3 | meets         |   99.3 | meets         |
+| BG        |       1546 |   42.5 | does not meet |   55.8 | does not meet |   60.4 | does not meet |   62.9 | does not meet |
+| CY        |       1598 |   41   | does not meet |   70   | does not meet |   70.4 | does not meet |   78.8 | does not meet |
+| CZ        |      11070 |   75.6 | does not meet |   87.7 | uncertain     |   96.6 | meets         |   98.6 | meets         |
+| DE        |     125265 |   85.8 | does not meet |   95.3 | meets         |   97.9 | meets         |   99.2 | meets         |
+| DK        |      12051 |   88.3 | does not meet |   96.3 | meets         |   99.3 | meets         |   99.8 | meets         |
+| EE        |       2654 |   87.1 | does not meet |   95.3 | meets         |   97.7 | meets         |   99.2 | meets         |
+| EL        |       8330 |   35.6 | does not meet |   49.6 | does not meet |   52.8 | does not meet |   58.3 | does not meet |
+| ES        |      23182 |   73.4 | does not meet |   85.3 | uncertain     |   93.2 | meets         |   97.8 | meets         |
+| FI        |       9433 |   89.2 | does not meet |   96.1 | meets         |   98.6 | meets         |   99.8 | meets         |
+| FR        |      68086 |   76.7 | does not meet |   91.2 | meets         |   95.7 | meets         |   98.7 | meets         |
+| HR        |       3651 |   60.4 | does not meet |   71.3 | does not meet |   81.1 | does not meet |   86.4 | does not meet |
+| HU        |       9957 |   61.9 | does not meet |   81.9 | does not meet |   86.6 | does not meet |   91.8 | meets         |
+| IE        |       5726 |   81.6 | does not meet |   91   | meets         |   96.8 | meets         |   99.6 | meets         |
+| IS        |        644 |   85.2 | does not meet |   93   | meets         |   98.5 | meets         |   99.6 | meets         |
+| IT        |      97498 |   58.9 | does not meet |   77.9 | does not meet |   85.4 | does not meet |   90.7 | meets         |
+| LI        |         21 |   75.1 | uncertain     |   92.2 | uncertain     |   90.4 | uncertain     |   94.7 | uncertain     |
+| LT        |       4854 |   72.7 | does not meet |   79   | does not meet |   92.5 | meets         |   95.2 | meets         |
+| LU        |       1103 |   80.4 | does not meet |   92.9 | meets         |   97.7 | meets         |   99.2 | meets         |
+| LV        |       2427 |   75.5 | does not meet |   86.8 | does not meet |   94.9 | meets         |   96.1 | meets         |
+| MT        |        747 |   69.1 | does not meet |   81   | does not meet |   95.7 | meets         |   98.1 | meets         |
+| NL        |      18993 |   86.5 | does not meet |   94.7 | meets         |   98.2 | meets         |   99.6 | meets         |
+| NO        |       9026 |   91.2 | meets         |   96.1 | meets         |   99.2 | meets         |   99.7 | meets         |
+| PL        |      11910 |   64.9 | does not meet |   78.5 | does not meet |   86.4 | does not meet |   89.7 | uncertain     |
+| PT        |      18908 |   66.4 | does not meet |   84   | does not meet |   89.7 | uncertain     |   95   | meets         |
+| RO        |       5273 |   52.7 | does not meet |   65.5 | does not meet |   68.3 | does not meet |   76.3 | does not meet |
+| SE        |      24483 |   89.3 | does not meet |   95.5 | meets         |   98.7 | meets         |   99.5 | meets         |
+| SI        |       3495 |   81.4 | does not meet |   91   | uncertain     |   95.8 | meets         |   98.6 | meets         |
+| SK        |       2497 |   62.8 | does not meet |   77.6 | does not meet |   88.3 | does not meet |   93.3 | meets         |

@@ -1,0 +1,31 @@
+country,isolates,R1_L,R1_85,R1_90,R1_95,R2_L,R2_85,R2_90,R2_95,R3_L,R3_85,R3_90,R3_95,R4_L,R4_85,R4_90,R4_95,R5_L,R5_85,R5_90,R5_95,small (<100 isolates)
+AT,13692,84.2,does not meet,does not meet,does not meet,94.8,meets,meets,uncertain,97.6,meets,meets,meets,85.4,uncertain,does not meet,does not meet,98.9,meets,meets,meets,False
+BE,12883,83.7,uncertain,does not meet,does not meet,92.6,meets,meets,uncertain,97.3,meets,meets,meets,85.7,meets,does not meet,does not meet,99.3,meets,meets,meets,False
+BG,1546,42.5,does not meet,does not meet,does not meet,55.8,does not meet,does not meet,does not meet,60.4,does not meet,does not meet,does not meet,45.1,does not meet,does not meet,does not meet,62.9,does not meet,does not meet,does not meet,False
+CY,1598,41.0,does not meet,does not meet,does not meet,70.0,does not meet,does not meet,does not meet,70.4,does not meet,does not meet,does not meet,49.4,does not meet,does not meet,does not meet,78.8,does not meet,does not meet,does not meet,False
+CZ,11070,75.6,does not meet,does not meet,does not meet,87.7,meets,uncertain,does not meet,96.6,meets,meets,meets,77.6,does not meet,does not meet,does not meet,98.6,meets,meets,meets,False
+DE,125265,85.8,meets,does not meet,does not meet,95.3,meets,meets,meets,97.9,meets,meets,meets,87.1,meets,does not meet,does not meet,99.2,meets,meets,meets,False
+DK,12051,88.3,meets,does not meet,does not meet,96.3,meets,meets,meets,99.3,meets,meets,meets,88.8,meets,does not meet,does not meet,99.8,meets,meets,meets,False
+EE,2654,87.1,meets,does not meet,does not meet,95.3,meets,meets,uncertain,97.7,meets,meets,meets,88.5,meets,does not meet,does not meet,99.2,meets,meets,meets,False
+EL,8330,35.6,does not meet,does not meet,does not meet,49.6,does not meet,does not meet,does not meet,52.8,does not meet,does not meet,does not meet,41.1,does not meet,does not meet,does not meet,58.3,does not meet,does not meet,does not meet,False
+ES,23182,73.4,does not meet,does not meet,does not meet,85.3,uncertain,uncertain,does not meet,93.2,meets,meets,uncertain,78.0,does not meet,does not meet,does not meet,97.8,meets,meets,meets,False
+FI,9433,89.2,meets,does not meet,does not meet,96.1,meets,meets,meets,98.6,meets,meets,meets,90.3,meets,uncertain,does not meet,99.8,meets,meets,meets,False
+FR,68086,76.7,does not meet,does not meet,does not meet,91.2,meets,meets,does not meet,95.7,meets,meets,meets,79.8,does not meet,does not meet,does not meet,98.7,meets,meets,meets,False
+HR,3651,60.4,does not meet,does not meet,does not meet,71.3,does not meet,does not meet,does not meet,81.1,does not meet,does not meet,does not meet,65.6,does not meet,does not meet,does not meet,86.4,meets,does not meet,does not meet,False
+HU,9957,61.9,does not meet,does not meet,does not meet,81.9,uncertain,does not meet,does not meet,86.6,meets,does not meet,does not meet,67.0,does not meet,does not meet,does not meet,91.8,meets,meets,does not meet,False
+IE,5726,81.6,does not meet,does not meet,does not meet,91.0,meets,meets,uncertain,96.8,meets,meets,meets,84.3,uncertain,does not meet,does not meet,99.6,meets,meets,meets,False
+IS,644,85.2,uncertain,does not meet,does not meet,93.0,meets,meets,uncertain,98.5,meets,meets,meets,86.2,uncertain,does not meet,does not meet,99.6,meets,meets,meets,False
+IT,97498,58.9,does not meet,does not meet,does not meet,77.9,does not meet,does not meet,does not meet,85.4,meets,does not meet,does not meet,64.2,does not meet,does not meet,does not meet,90.7,meets,meets,does not meet,False
+LI,21,75.1,uncertain,uncertain,does not meet,92.2,uncertain,uncertain,uncertain,90.4,uncertain,uncertain,uncertain,79.7,uncertain,uncertain,does not meet,94.7,uncertain,uncertain,uncertain,True
+LT,4854,72.7,does not meet,does not meet,does not meet,79.0,uncertain,does not meet,does not meet,92.5,meets,meets,does not meet,75.4,does not meet,does not meet,does not meet,95.2,meets,meets,uncertain,False
+LU,1103,80.4,does not meet,does not meet,does not meet,92.9,meets,meets,uncertain,97.7,meets,meets,meets,81.9,does not meet,does not meet,does not meet,99.2,meets,meets,meets,False
+LV,2427,75.5,does not meet,does not meet,does not meet,86.8,meets,does not meet,does not meet,94.9,meets,meets,uncertain,76.8,does not meet,does not meet,does not meet,96.1,meets,meets,meets,False
+MT,747,69.1,does not meet,does not meet,does not meet,81.0,uncertain,does not meet,does not meet,95.7,meets,meets,uncertain,71.4,does not meet,does not meet,does not meet,98.1,meets,meets,meets,False
+NL,18993,86.5,meets,does not meet,does not meet,94.7,meets,meets,uncertain,98.2,meets,meets,meets,87.9,meets,does not meet,does not meet,99.6,meets,meets,meets,False
+NO,9026,91.2,meets,meets,does not meet,96.1,meets,meets,meets,99.2,meets,meets,meets,91.7,meets,meets,does not meet,99.7,meets,meets,meets,False
+PL,11910,64.9,does not meet,does not meet,does not meet,78.5,does not meet,does not meet,does not meet,86.4,meets,does not meet,does not meet,68.2,does not meet,does not meet,does not meet,89.7,meets,uncertain,does not meet,False
+PT,18908,66.4,does not meet,does not meet,does not meet,84.0,uncertain,does not meet,does not meet,89.7,meets,uncertain,does not meet,71.7,does not meet,does not meet,does not meet,95.0,meets,meets,uncertain,False
+RO,5273,52.7,does not meet,does not meet,does not meet,65.5,does not meet,does not meet,does not meet,68.3,does not meet,does not meet,does not meet,60.7,does not meet,does not meet,does not meet,76.3,does not meet,does not meet,does not meet,False
+SE,24483,89.3,meets,does not meet,does not meet,95.5,meets,meets,meets,98.7,meets,meets,meets,90.1,meets,uncertain,does not meet,99.5,meets,meets,meets,False
+SI,3495,81.4,does not meet,does not meet,does not meet,91.0,meets,uncertain,does not meet,95.8,meets,meets,meets,84.1,uncertain,does not meet,does not meet,98.6,meets,meets,meets,False
+SK,2497,62.8,does not meet,does not meet,does not meet,77.6,does not meet,does not meet,does not meet,88.3,meets,does not meet,does not meet,67.8,does not meet,does not meet,does not meet,93.3,meets,meets,does not meet,False

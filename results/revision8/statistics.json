@@ -1,0 +1,149 @@
+{
+ "S2": {
+  "R1_85": {
+   "does not meet": 20,
+   "meets": 7,
+   "uncertain": 3
+  },
+  "R1_90": {
+   "does not meet": 28,
+   "uncertain": 1,
+   "meets": 1
+  },
+  "R1_95": {
+   "does not meet": 30
+  },
+  "R2_85": {
+   "meets": 16,
+   "does not meet": 8,
+   "uncertain": 6
+  },
+  "R2_90": {
+   "meets": 13,
+   "does not meet": 13,
+   "uncertain": 4
+  },
+  "R2_95": {
+   "does not meet": 17,
+   "uncertain": 8,
+   "meets": 5
+  },
+  "R3_85": {
+   "meets": 24,
+   "does not meet": 5,
+   "uncertain": 1
+  },
+  "R3_90": {
+   "meets": 19,
+   "does not meet": 9,
+   "uncertain": 2
+  },
+  "R3_95": {
+   "meets": 15,
+   "does not meet": 11,
+   "uncertain": 4
+  },
+  "R5_85": {
+   "meets": 25,
+   "does not meet": 4,
+   "uncertain": 1
+  },
+  "R5_90": {
+   "meets": 23,
+   "does not meet": 5,
+   "uncertain": 2
+  },
+  "R5_95": {
+   "meets": 18,
+   "does not meet": 9,
+   "uncertain": 3
+  }
+ },
+ "S2_small": [
+  "LI"
+ ],
+ "ecoli_share_spectrum_median": 0.5252739948017294,
+ "spearman_spectrumcov_vs_ecoliR": -0.9223066394176817,
+ "S13_spectrum_note": "with MSSA not covered by 3GC, S. aureus contributes 0 to spectrum R1; coverage <= 1 - S. aureus share",
+ "S13_spectrum_share_below90": 1.0,
+ "multi_rule_agreement": {
+  "kappa": 0.586662380548818,
+  "discordance": 0.19825072886297376,
+  "n_cov_only": 0,
+  "n_res_only": 68
+ },
+ "dependence_ratio_AG_IasR": {
+  "ECO": 3.5410371909789307,
+  "KPN": 2.5699902229910125
+ },
+ "six_country_subsets": {
+  "n_subsets": 475020,
+  "share_P_worse_than_ARIMA": 0.5501494673908467,
+  "n_countries": 29
+ },
+ "P_minus_persistence_by_h": {
+  "1": 0.07,
+  "2": 0.151,
+  "3": 0.37
+ },
+ "P_minus_persistence_loo_range": [
+  0.11641849219776446,
+  0.1729935420901831
+ ],
+ "external_cov95": {
+  "B1": 1.0,
+  "B2": 1.0,
+  "B3": 1.0,
+  "B4": 0.97,
+  "B5": 1.0,
+  "B6": 1.0,
+  "P": 1.0,
+  "P_direct": 1.0,
+  "P_fullpool": 1.0,
+  "P_hist2012": 1.0,
+  "P_nodamp": 1.0,
+  "P_nomeas": 1.0,
+  "P_nopool": 1.0
+ },
+ "weight_variant_note": "see results/review_controls (R05 controls reported 18/28 with minimum tested count)",
+ "driams_tested_fraction": {
+  "B_ECO": [
+   213,
+   838
+  ],
+  "B_KPN": [
+   152,
+   189
+  ],
+  "C_ECO": [
+   900,
+   927
+  ],
+  "C_KPN": [
+   366,
+   366
+  ]
+ },
+ "FR2023": {
+  "pathogens": [
+   "SPN"
+  ],
+  "isolates": 1181
+ },
+ "driams_B_err_L": {
+  "ECO": 4.817999999999996,
+  "KPN": 0.0
+ },
+ "driams_B_err_ind": {
+  "ECO": 4.172760000000002,
+  "KPN": 1.759420000000002
+ },
+ "driams_C_err_L": {
+  "ECO": 5.355999999999996,
+  "KPN": 0.0
+ },
+ "driams_C_err_ind": {
+  "ECO": 3.0694400000000033,
+  "KPN": 5.0559600000000025
+ }
+}

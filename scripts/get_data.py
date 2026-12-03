@@ -50,6 +50,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--record", action="store_true", help="write checksums instead of verifying")
     ap.add_argument("--force", action="store_true", help="re-download even if present")
+    ap.add_argument("--driams", action="store_true", help="also download DRIAMS-B/C archives (CC0, Zenodo 5640517; 3.7 and 12.4 GB) "
+                    "to data/raw/driams/ and extract */id/*/*_clean.csv (used only by scripts/driams_check.py)")
     a = ap.parse_args()
     RAW.mkdir(parents=True, exist_ok=True)
     known = json.loads(CHK.read_text()) if CHK.exists() else {}
@@ -65,6 +67,19 @@ def main():
             bad += 1
             print(f"CHECKSUM MISMATCH {name}: got {h}, expected {known.get(name)}")
         print(name, p.stat().st_size, h[:16])
+    if a.driams:
+        import subprocess
+        dd = RAW / "driams"; dd.mkdir(exist_ok=True)
+        for site in ("B", "C"):
+            f = dd / f"DRIAMS_{site}.tar.gz"
+            subprocess.run(["curl", "-sL", "-C", "-", "--retry", "5", "-o", str(f),
+                            f"https://zenodo.org/records/5640517/files/DRIAMS_{site}.tar.gz?download=1"], check=False)
+            subprocess.run(["tar", "-xzf", str(f), "-C", str(dd), "--wildcards", "*/id/*"], check=False)
+            h = sha(f); print(f.name, h[:16])
+            if a.record:
+                known[f.name] = h
+            elif known.get(f.name) and known[f.name] != h:
+                bad += 1; print("CHECKSUM MISMATCH", f.name)
     if a.record:
         CHK.write_text(json.dumps(known, indent=2) + "\n")
     sys.exit(1 if bad else 0)

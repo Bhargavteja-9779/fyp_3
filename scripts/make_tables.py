@@ -158,7 +158,7 @@ def main():
                              "MAE (pp)": round(x.mae, 2), "95% PI coverage": round(x.cov95, 2),
                              "P minus model, CRPS (95% CI)": "-" if d is None else f"{d['diff']:.2f} ({d['lo']:.2f} to {d['hi']:.2f})",
                              "Holm p": "-" if d is None else ("descriptive" if not tag.startswith("pre") or s == "external" else
-                                                              (f"{d['p_holm']:.3f}" + (" (floor)" if d["p_holm"] <= 0.0031 else "")))})
+                                                              (f"{d['p_holm']:.3f}" + (" (floor)" if d["p_holm"] <= 6 / 2000 + 1e-9 else "")))})
                 key = "A5" if tag.startswith("pre") else "A5s"
                 put(f"{key}.{s}.{m}.crps", f"{x.crps:.2f}"); put(f"{key}.{s}.{m}.cov95", pct(x.cov95))
                 if d is not None:
@@ -417,6 +417,30 @@ def main():
         put(f"DC.{lab}.rank_flip", str(V7[lab]["rank_flip"])); put(f"DC.{lab}.rank_flip_pct", pct(V7[lab]["rank_flip"] / V7[lab]["n"]))
     put("DC.spectrum.2025_90", ", ".join(V7["spectrum"]["false_meet_2025_90"]))
     put("DC.spectrum.90.false_pct", pct(V7["spectrum"]["90"]["n_false_meet_medianU"] / V7["spectrum"]["90"]["n_ind_meets"]))
+    V8 = json.loads((ROOT / "results/revision8/statistics.json").read_text())
+    put("R8.eco_share", pct(V8["ecoli_share_spectrum_median"])); put("R8.rho_eco", f"{V8['spearman_spectrumcov_vs_ecoliR']:.2f}")
+    put("R8.multi_kappa", f"{V8['multi_rule_agreement']['kappa']:.2f}"); put("R8.multi_covonly", str(V8["multi_rule_agreement"]["n_cov_only"]))
+    put("R8.multi_resonly", str(V8["multi_rule_agreement"]["n_res_only"]))
+    put("R8.dep_ECO", f1(V8["dependence_ratio_AG_IasR"]["ECO"])); put("R8.dep_KPN", f1(V8["dependence_ratio_AG_IasR"]["KPN"]))
+    put("R8.subsets", f"{V8['six_country_subsets']['n_subsets']:,}"); put("R8.subsets_worse", pct(V8["six_country_subsets"]["share_P_worse_than_ARIMA"]))
+    for h, v in V8["P_minus_persistence_by_h"].items():
+        put(f"R8.h{h}", f"{v:.2f}")
+    put("R8.loo_lo", f"{V8['P_minus_persistence_loo_range'][0]:.2f}"); put("R8.loo_hi", f"{V8['P_minus_persistence_loo_range'][1]:.2f}")
+    tf = V8["driams_tested_fraction"]
+    for k, (a_, b_) in tf.items():
+        put(f"R8.tf.{k}", f"{a_} of {b_}")
+    put("R8.errL_B", f1(V8["driams_B_err_L"]["ECO"])); put("R8.errI_B", f1(V8["driams_B_err_ind"]["ECO"]))
+    put("R8.errL_C", f1(V8["driams_C_err_L"]["ECO"])); put("R8.errI_C", f1(V8["driams_C_err_ind"]["ECO"]))
+    put("R8.FR2023_iso", f"{V8['FR2023']['isolates']:,}")
+    put("CAP.holm_floor", f"{6}/{2000:,}"); put("CAP.n_cfg", "30")
+    s2 = pd.read_csv(ROOT / "results/revision8/TableS2_common_base_2025.csv")
+    cols = ["country", "isolates"] + [f"{r}_{k}" for r in ("R1", "R2", "R3", "R5") for k in ("L", "90")]
+    (ROOT / "supplementary" / "TableS2_decision_2025.md").write_text(
+        "Supplementary Table S2. NOT A TREATMENT RECOMMENDATION. In vitro coverage (lower bound L, %) in 2025 on a common base of six pathogens "
+        "(E. coli, K. pneumoniae, P. aeruginosa, Acinetobacter spp., S. aureus, S. pneumoniae) and classification at 90% using the 95% uncertainty interval: "
+        "meets = 2.5th percentile of L >= 90%; does not meet = 97.5th percentile of U < 90%; otherwise uncertain. Full 85/90/95% classification in "
+        "results/revision8/TableS2_common_base_2025.csv. Countries with < 100 isolates: " + ", ".join(s2[s2.isolates < 100].country) + " (interpret with caution).\n\n"
+        + s2[cols].to_markdown(index=False) + "\n")
     (ROOT / "results" / "numbers.json").write_text(json.dumps(N, indent=1, sort_keys=True))
     print(len(N), "numbers;", "tables written")
 

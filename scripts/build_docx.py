@@ -106,7 +106,7 @@ def supplement():
     chk = chk.replace("data/DATASETS.md", "Data availability").replace("data/LEAKAGE_AUDIT.md", "Supplementary Material 1").replace("scripts/get_data.py", "code repository")
     doc = Document(); st = doc.styles["Normal"]; st.font.name = "Times New Roman"; st.font.size = Pt(9)
     doc.add_heading("Supplementary Material", level=0)
-    parts = [("SM1_protocol_and_deviations.md", None), ("SM2_forecasting_models.md", None), ("S1_STROBE_RECORD_checklist.md", chk)] + [(f.name, None) for f in sorted(sup.glob("TableS*.md"))]
+    parts = [("SM1_protocol_and_deviations.md", None), ("SM2_forecasting_models.md", None), ("SM3_worked_example.md", None), ("S1_STROBE_RECORD_checklist.md", chk)] + [(f.name, None) for f in sorted(sup.glob("TableS*.md"))]
     for name, override in parts:
         md = (override if override is not None else (sup / name).read_text()).splitlines()
         i = 0
