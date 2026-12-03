@@ -19,3 +19,4 @@
 - 2026-12-02T03:50:30Z R00-R03 cycle: 44 closed, 4 limitation, 7 author-only, 1 open (R00-8, re-rendered, awaiting verifier). R04-R07 running.
 - 2026-12-02T18:28:36Z D9(b) DRIAMS-C: tightened bound over-tightens in 15.6% of E. coli sub-samples by <=0.38 pp (independence 2.0 pp); manuscript updated.
 - 2026-12-02T18:30:30Z E.6 gate v5 PASS (38; significance 3). Figure clarity fixes.
+- 2026-12-03T15:33:15Z P8.12: revision9 + round-2 responses committed; verifier round 2 and R08 reproduction launched (background subagents)
