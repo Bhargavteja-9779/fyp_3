@@ -14,7 +14,7 @@ S2 = json.loads((R2D / "statistics.json").read_text())
 REG = {"R1": "3GC", "R2": "3GC + aminoglycoside", "R3": "Carbapenem", "R4": "3GC + vancomycin",
        "R5": "Carbapenem + vancomycin", "R6": "Aminopenicillin + aminoglycoside (exploratory)"}
 MOD = {"B1": "Persistence", "B2": "Mean of last 3 years", "B3": "Local linear trend", "B4": "Damped-trend ETS",
-       "B5": "ARIMA (AICc)", "B6": "Gradient boosting (LightGBM)", "P": "Component model with partial pooling (P)"}
+       "B5": "ARIMA (AICc)", "B6": "Gradient boosting (LightGBM)", "P": "Component damped-trend model, pooled drift (P)"}
 N = {}
 
 
@@ -79,7 +79,7 @@ def main():
     # sensitivity table
     s1c = S2["S1_corrected"]
     VN = {"S1c": "S1 I counted as not covered (corrected, D1)", "S2_ACI_3GC_unknown": "S2 Acinetobacter 3GC coverage unknown",
-          "S3_EFA_carb": "S3 carbapenem covers ampicillin-susceptible E. faecalis", "S4_SAU_van099": "S4 S. aureus vancomycin coverage 99%",
+          "S3_EFA_carb": "S3 carbapenem covers aminopenicillin-susceptible E. faecalis", "S4_SAU_van099": "S4 S. aureus vancomycin coverage 99%",
           "S5_fixed_mix": "S5 pathogen mix fixed at country average", "S8_independence": "S8 independence of joint resistance (reference)"}
     trows = []
     for v, lab in VN.items():
@@ -89,8 +89,14 @@ def main():
                 md, mx = s1c[r]["median_diff_pp"], s1c[r]["max_abs_diff_pp"]
             else:
                 x = ss[(ss.variant == v) & (ss.regimen == r)].iloc[0]; md, mx = x.median_diff_L_pp, x.max_abs_diff_L_pp
-            rr[f"{r}: median (max abs) change in L, pp"] = f"{md:.1f} ({mx:.1f})"
+            rr[f"{REG[r].replace(' (exploratory)', '')}: median (max abs) change in L, pp"] = f"{md + 0:.1f} ({mx:.1f})".replace("-0.0 ", "0.0 ")
         trows.append(rr)
+    V10 = json.loads((ROOT / "results/revision10/statistics.json").read_text())
+    rr = {"Sensitivity analysis": "Pathogen weights from the smallest instead of the largest tested count (review)"}
+    for r in ["R1", "R2", "R3", "R4", "R5", "R6"]:
+        w = V10["weights_min"].get(r)
+        rr[f"{REG[r].replace(' (exploratory)', '')}: median (max abs) change in L, pp"] = "-" if w is None else f"{w['median_diff']:.1f} ({w['max_abs_diff']:.1f})".replace("-0.0 ", "0.0 ")
+    trows.append(rr)
     V4 = json.loads((ROOT / "results/revision4/statistics.json").read_text())
     for v in ("S_S2_ACI_3GC_unknown", "S_S4_SAU_van099"):
         lab = VN[v[2:]]
@@ -98,7 +104,7 @@ def main():
             if rr["Sensitivity analysis"] == lab:
                 rr["Change in U (R1), median (max abs), pp"] = f"{V4['S2_S4_L_and_U'][v]['R1']['dU']:.1f} ({V4['S2_S4_L_and_U'][v]['R1']['dU_max']:.1f})"
     write(pd.DataFrame(trows).fillna("L only"), "Table5_sensitivity",
-          "Table 5. Sensitivity analyses: change in the lower bound of coverage versus the primary analysis, percentage points (pp), median across country-years (maximum absolute change). S6/S7 (exclusions) are reported in the text. The original S1 implementation treated R-only groups (MRSA, high-level gentamicin) as missing and is superseded (deviation D1; results/release/S_summary.csv).")
+          "Table 5. Sensitivity analyses (all-pathogen coverage of the eight pathogens): change in the lower bound of coverage versus the primary analysis, percentage points (pp), median across country-years (maximum absolute change). S6/S7 (exclusions) are reported in the text. The original S1 implementation treated R-only groups (MRSA, high-level gentamicin) as missing and is superseded (deviation D1; results/release/S_summary.csv).")
     for r in ["R1", "R2", "R3"]:
         put(f"S1c.{r}.median_diff", f1(s1c[r]["median_diff_pp"]))
     disc = ss[ss.regimen == "A4_discordance"].set_index("variant").median_diff_L_pp
@@ -155,7 +161,7 @@ def main():
                 x = sm[(sm.set == s) & (sm.regimen == "R1") & (sm.model == m)].iloc[0]
                 d = st[s].get(m)
                 rows.append({"Target": tag, "Test set": s, "Model": MOD[m], "n": int(x.n), "CRPS (pp)": round(x.crps, 2),
-                             "MAE (pp)": round(x.mae, 2), "95% PI coverage": round(x.cov95, 2),
+                             "MAE (pp)": round(x.mae, 2), "95% PI coverage": round(x.cov95, 2), "Mean 95% PI width (pp)": round(x.width95, 1) if "width95" in x.index else "-",
                              "P minus model, CRPS (95% CI)": "-" if d is None else f"{d['diff']:.2f} ({d['lo']:.2f} to {d['hi']:.2f})",
                              "Holm p": "-" if d is None else ("descriptive" if not tag.startswith("pre") or s == "external" else
                                                               (f"{d['p_holm']:.3f}" + (" (floor)" if d["p_holm"] <= 6 / 2000 + 1e-9 else "")))})
@@ -169,7 +175,7 @@ def main():
     (ROOT / "supplementary" / "TableS8_forecasting_spectrum.md").write_text("Supplementary Table S8. Forecast performance for spectrum-restricted 3GC coverage (exploratory, deviation D2), descriptive.\n\n" + T4[~T4.Target.str.startswith("pre")].drop(columns=["Target"]).to_markdown(index=False) + "\n")
     rows = T4[T4.Target.str.startswith("pre")].drop(columns=["Target"]).to_dict(orient="records")
     put("CAP.holm_floor", f"6/{2000:,}")  # 6 Holm comparisons x 2,000 pre-registered bootstrap resamples
-    write(pd.DataFrame(rows), "Table4_forecasting", "Table 4. Forecast performance for the lower bound of 3GC coverage (R1), horizons 1-3 years pooled. Negative differences favour P. CIs by country-cluster bootstrap (2,000 resamples); Holm correction over six comparisons for the pre-registered internal test only; (floor) = smallest attainable value " + N["CAP.holm_floor"] + ". External rows (6 countries) are descriptive; the exact sign-flip test, per-country external differences, per-horizon and leave-one-country-out results were added during review (post hoc re-analyses of archived test predictions) and are reported in the text; exploratory spectrum-restricted results are in Supplementary Table S8.")
+    write(pd.DataFrame(rows), "Table4_forecasting", "Table 4. Forecast performance for the lower bound of 3GC coverage (R1), horizons 1-3 years pooled. Negative differences favour P. CIs by country-cluster bootstrap (2,000 resamples); Holm correction over six comparisons for the pre-registered internal test only; (floor) = smallest attainable value " + N["CAP.holm_floor"] + ". P's selected settings (damping 0.5, shrinkage multiplier 4, window 8 years; Supplementary Material 2) amount to full pooling of drift. External rows (6 countries) are descriptive; the exact sign-flip test, per-country external differences, per-horizon and leave-one-country-out results were added during review (post hoc re-analyses of archived test predictions) and are reported in the text; exploratory spectrum-restricted results are in Supplementary Table S8.")
     abl = S1["A5"]["internal_ablations"]
     for a, d in abl.items():
         put(f"ABL.{a}", f"{d['diff']:.2f}"); put(f"ABL.{a}.lo", f"{d['lo']:.2f}"); put(f"ABL.{a}.hi", f"{d['hi']:.2f}")
@@ -452,6 +458,28 @@ def main():
         + s2[cols].to_markdown(index=False) + "\n\nCountries per category at 85%, 90% and 95% (meets / uncertain / does not meet):\n\n"
         + pd.DataFrame([dict(regimen=r, **{f"{th}%": " / ".join(str(int((s2[f"{r}_{th}"] == k).sum())) for k in ("meets", "uncertain", "does not meet")) for th in (85, 90, 95)})
                         for r in ("R1", "R2", "R3", "R5")]).to_markdown(index=False) + "\n")
+    for r, w in V10["weights_min"].items():
+        put(f"R10.w.{r}.min", f1(w["min_count"])); put(f"R10.w.{r}.diff", f1(w["abs_diff_median"]))
+    for lab, d in V10["S8"].items():
+        put(f"R10.S8.{lab}.median", f1(d["median_excess"])); put(f"R10.S8.{lab}.pos", pct(d["share_pos"]))
+    put("R10.S8.y1921", f1(V10["S8_2019_2021_vs_other"][0])); put("R10.S8.yother", f1(V10["S8_2019_2021_vs_other"][1]))
+    put("R10.R2.agI", f1(V10["R2_median"]["AG_I_as_R"]))
+    yy = V10["S8_by_year"]; put("R10.S8.ymin", f1(min(yy.values()))); put("R10.S8.ymax", f1(max(yy.values())))
+    dy = V10["dep_ratio_ECO_by_year"]; put("R10.dep.ymin", f1(min(dy.values()))); put("R10.dep.ymax", f1(max(dy.values())))
+    an = pd.read_csv(ROOT / "results/revision10/annual_S8_dependence.csv")
+    (SUP / "TableS13_annual_independence.md").write_text("Supplementary Table S13. Annual median across included countries of the excess of independence-based coverage of 3GC plus aminoglycoside over the upper bound U (all-pathogen coverage, percentage points), primary and with aminoglycoside I results counted as resistant, and annual median dependence ratio m/(a b) for E. coli. 2019-2021: years of EUCAST breakpoint revisions affecting the I category (added during review).\n\n" + an.to_markdown(index=False) + "\n")
+    RT = json.loads((ROOT / "results/revision10/runtime.json").read_text()); put("RT.seconds", f"{RT['seconds']:.0f}")
+    s2u = pd.read_csv(ROOT / "results/revision8/TableS2_common_base_2025.csv")
+    for r in ("R1", "R2", "R3", "R5"):
+        put(f"CBU.{r}", str(int((s2u[f"{r}_90"] == "meets").sum())))
+    ic = pd.read_csv(R1D / "inclusion.csv")
+    for x in ic[~ic.included].itertuples():
+        put(f"EXC.{x.country}{x.year}.npath", str(int(x.n_pathogens))); put(f"EXC.{x.country}{x.year}.iso", f"{int(x.total_isolates):,}")
+    R5C = json.loads((ROOT / "results/review_controls/r05_decomposition_controls.json").read_text())
+    put("R5C.min.mixdom", str(R5C["weights=min N across groups"]["mix_dominant"])); put("R5C.min.n", str(R5C["weights=min N across groups"]["n"]))
+    for k, v in list(N.items()):
+        if isinstance(v, str) and v.startswith("-") and v[1:].replace(".", "", 1).isdigit():
+            N[k + ".abs"] = v[1:]
     (ROOT / "results" / "numbers.json").write_text(json.dumps(N, indent=1, sort_keys=True))
     print(len(N), "numbers;", "tables written")
 

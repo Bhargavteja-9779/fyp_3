@@ -51,14 +51,17 @@ pd.DataFrame(dict(year=list(st["S8_by_year"]), S8_excess_primary=list(st["S8_by_
                   dep_ratio_ECO=[st["dep_ratio_ECO_by_year"].get(y) for y in st["S8_by_year"]],
                   breakpoint_transition=[2019 <= y <= 2021 for y in st["S8_by_year"]])).to_csv(OUT / "annual_S8_dependence.csv", index=False)
 # pneumococcal non-susceptible (R + I) as not covered
-st["SPN_I_as_R"] = {r: dict(primary=cm(base, r), spn_nonsusceptible=cm(spn, r)) for r in ("R1", "R4", "R5")}
+ms = base.merge(spn, on=["country", "year", "regimen"], suffixes=("", "_s"))
+st["SPN_I_as_R"] = {r: dict(primary=cm(base, r), spn_nonsusceptible=cm(spn, r), median_diff=float(((g.L_s - g.L) * 100).median()),
+                            max_abs_diff=float(((g.L_s - g.L) * 100).abs().max())) for r, g in ms.groupby("regimen")}
 # R05-8 / V2-5: smallest tested count as weight, same procedure as the primary analysis
 nongc = t[t.group != "COMB"]
 wmin = nongc.groupby(["country", "year", "pathogen"]).N.min().unstack().reindex(columns=pathogen_counts(t).columns).fillna(0)
 orig = R.pathogen_counts; R.pathogen_counts = lambda _t: wmin
 wm = run(Options()); R.pathogen_counts = orig
 m = base.merge(wm, on=["country", "year", "regimen"], suffixes=("", "_w"))
-st["weights_min"] = {r: dict(primary=cm(base, r), min_count=cm(wm, r), abs_diff_median=float(((g.L_w - g.L).abs() * 100).median()))
+st["weights_min"] = {r: dict(primary=cm(base, r), min_count=cm(wm, r), abs_diff_median=float(((g.L_w - g.L).abs() * 100).median()),
+                             median_diff=float(((g.L_w - g.L) * 100).median()), max_abs_diff=float(((g.L_w - g.L).abs() * 100).max()))
                      for r, g in m.groupby("regimen")}
 (OUT / "statistics.json").write_text(json.dumps(st, indent=1))
 print(json.dumps({k: v for k, v in st.items() if "by_year" not in k}, indent=1)); print(st["S8_by_year"], st["dep_ratio_ECO_by_year"])

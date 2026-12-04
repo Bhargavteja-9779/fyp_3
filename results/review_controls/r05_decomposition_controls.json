@@ -1,0 +1,54 @@
+{
+ "baseline 2012-14 vs 2023-25": {
+  "n": 28,
+  "mix_dominant": 19
+ },
+ "2012-13 vs 2024-25": {
+  "n": 28,
+  "mix_dominant": 17
+ },
+ "2012 vs 2025 single years": {
+  "n": 28,
+  "mix_dominant": 17
+ },
+ "pre-COVID 2012-14 vs 2017-19": {
+  "n": 30,
+  "mix_dominant": 21
+ },
+ "2016-18 vs 2023-25": {
+  "n": 28,
+  "mix_dominant": 11
+ },
+ "placebo-ish 2015-16 vs 2018-19": {
+  "n": 30,
+  "mix_dominant": 19
+ },
+ "weights=min N across groups": {
+  "n": 28,
+  "mix_dominant": 18
+ },
+ "weights=fixed reference group": {
+  "n": 28,
+  "mix_dominant": 19
+ },
+ "R1 spectrum-restricted": {
+  "n": 28,
+  "mix_dominant": 4
+ },
+ "R1 excl enterococci": {
+  "n": 28,
+  "mix_dominant": 10
+ },
+ "R1 excl SAU": {
+  "n": 28,
+  "mix_dominant": 15
+ },
+ "R3 carbapenem all-pathogen": {
+  "n": 15,
+  "mix_dominant": 7
+ },
+ "R3 spectrum": {
+  "n": 15,
+  "mix_dominant": 3
+ }
+}

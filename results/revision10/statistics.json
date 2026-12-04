@@ -70,42 +70,70 @@
  "SPN_I_as_R": {
   "R1": {
    "primary": 67.2233011827448,
-   "spn_nonsusceptible": 67.2233011827448
+   "spn_nonsusceptible": 67.2233011827448,
+   "median_diff": -0.24430234960635122,
+   "max_abs_diff": 2.1582132355505212
+  },
+  "R2": {
+   "primary": 77.59458982096119,
+   "spn_nonsusceptible": 76.83060396986284,
+   "median_diff": -0.25324319241759596,
+   "max_abs_diff": 2.157792470772524
+  },
+  "R3": {
+   "primary": 84.14709036581132,
+   "spn_nonsusceptible": 83.60115678825618,
+   "median_diff": -0.24359948683146393,
+   "max_abs_diff": 2.1521968600418884
   },
   "R4": {
    "primary": 82.78629230979003,
-   "spn_nonsusceptible": 82.78629230979003
+   "spn_nonsusceptible": 82.78629230979003,
+   "median_diff": 0.0,
+   "max_abs_diff": 0.06746316822652254
   },
   "R5": {
    "primary": 97.13674826819835,
-   "spn_nonsusceptible": 97.13949255399159
+   "spn_nonsusceptible": 97.13949255399159,
+   "median_diff": 0.0,
+   "max_abs_diff": 0.059009352819683336
   }
  },
  "weights_min": {
   "R1": {
    "primary": 67.2233011827448,
    "min_count": 70.05197624771262,
-   "abs_diff_median": 1.5361233461529622
+   "abs_diff_median": 1.5361233461529622,
+   "median_diff": 0.743475436213914,
+   "max_abs_diff": 19.30263457032666
   },
   "R2": {
    "primary": 77.59458982096119,
    "min_count": 79.62659953407753,
-   "abs_diff_median": 1.1698581376825334
+   "abs_diff_median": 1.1698581376825334,
+   "median_diff": 0.3076507145190144,
+   "max_abs_diff": 13.181955390574995
   },
   "R3": {
    "primary": 84.14709036581132,
    "min_count": 83.49293013947536,
-   "abs_diff_median": 1.3878369315002859
+   "abs_diff_median": 1.3878369315002859,
+   "median_diff": 0.25198683406933986,
+   "max_abs_diff": 16.151877954246373
   },
   "R4": {
    "primary": 82.78629230979003,
    "min_count": 83.9878996444569,
-   "abs_diff_median": 0.4021569621492027
+   "abs_diff_median": 0.4021569621492027,
+   "median_diff": 0.0269270179793335,
+   "max_abs_diff": 8.63666977430253
   },
   "R5": {
    "primary": 97.13674826819835,
    "min_count": 97.49101699297114,
-   "abs_diff_median": 0.1113057531330286
+   "abs_diff_median": 0.1113057531330286,
+   "median_diff": 0.019529079676594563,
+   "max_abs_diff": 7.597281783344345
   }
  }
 }

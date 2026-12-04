@@ -22,3 +22,6 @@
 ## Not used
 - Credentialed clinical databases (MIMIC-IV, eICU): would require PhysioNet credentialing (human); not needed for this question.
 - Release vintages of EARS-Net: deliberately not analysed (sibling project fyp_1 studies revisions).
+
+## DRIAMS-B and DRIAMS-C (isolate-level checks D5/D9)
+Weis et al., DRIAMS, Zenodo record 5640517 (CC0); also Dryad doi:10.5061/dryad.bzkh1899q. DRIAMS-B: one Swiss hospital laboratory (Kantonsspital Baselland), 2018; DRIAMS-C: one Swiss hospital laboratory (Kantonsspital Aarau), 2018. Only the `*/id/*/*_clean.csv` susceptibility-category tables are used (no spectra, no patient data). Archives are verified against the MD5 checksums Zenodo publishes (B: 86ef245c53b1a2cf547d04dee1dc79ea; C: b11fd90a8986bc679434ab9468759f9c) by `python3 scripts/get_data.py --driams`. Raw archives are not committed (size).

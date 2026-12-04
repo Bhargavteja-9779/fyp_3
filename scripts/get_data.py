@@ -46,6 +46,10 @@ def fetch(name, spec):
     raise RuntimeError(f"could not download {name}")
 
 
+# MD5 checksums published by Zenodo for record 5640517 (https://zenodo.org/api/records/5640517, retrieved 2026-12-04)
+DRIAMS_MD5 = {"DRIAMS_B.tar.gz": "86ef245c53b1a2cf547d04dee1dc79ea", "DRIAMS_C.tar.gz": "b11fd90a8986bc679434ab9468759f9c"}
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--record", action="store_true", help="write checksums instead of verifying")
@@ -75,11 +79,13 @@ def main():
             subprocess.run(["curl", "-sL", "-C", "-", "--retry", "5", "-o", str(f),
                             f"https://zenodo.org/records/5640517/files/DRIAMS_{site}.tar.gz?download=1"], check=False)
             subprocess.run(["tar", "-xzf", str(f), "-C", str(dd), "--wildcards", "*/id/*"], check=False)
-            h = sha(f); print(f.name, h[:16])
-            if a.record:
-                known[f.name] = h
-            elif known.get(f.name) and known[f.name] != h:
-                bad += 1; print("CHECKSUM MISMATCH", f.name)
+            md5 = hashlib.md5()
+            with open(f, "rb") as fh:
+                for chunk in iter(lambda: fh.read(1 << 24), b""):
+                    md5.update(chunk)
+            ok = md5.hexdigest() == DRIAMS_MD5[f.name]
+            print(f.name, "md5", md5.hexdigest(), "OK" if ok else "MISMATCH (expected " + DRIAMS_MD5[f.name] + ")")
+            bad += 0 if ok else 1
     if a.record:
         CHK.write_text(json.dumps(known, indent=2) + "\n")
     sys.exit(1 if bad else 0)

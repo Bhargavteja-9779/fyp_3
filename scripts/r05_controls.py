@@ -40,12 +40,14 @@ def kit(c,w1,w2,reg="R1",wk="max",spec=False,drop=(),minyrs=2):
     qa=qa.fillna(0); qb=qb.fillna(0)
     mix=(((qa+qb)/2)*(wb-wa)).sum()*100; res=(((wa+wb)/2)*(qb-qa)).sum()*100
     return mix,res
+OUTD = {}
 def summ(label,**kw):
     rows=[]
     for c in sorted({c for c,_ in incl}):
         o=kit(c,**kw)
         if o: rows.append((c,)+o)
     d=pd.DataFrame(rows,columns=["c","mix","res"])
+    OUTD[label] = dict(n=len(d), mix_dominant=int((d.mix.abs() > d.res.abs()).sum()))
     print(f"{label:55s} n={len(d):2d} mix>res={int((d.mix.abs()>d.res.abs()).sum()):2d} med|mix|={d.mix.abs().median():.2f} med|res|={d.res.abs().median():.2f}")
     return d
 base=summ("baseline 2012-14 vs 2023-25",w1=(2012,2014),w2=(2023,2025))
@@ -62,3 +64,7 @@ summ("R1 excl SAU",w1=(2012,2014),w2=(2023,2025),drop=("SAU",))
 summ("R3 carbapenem all-pathogen",w1=(2012,2014),w2=(2023,2025),reg="R3")
 summ("R3 spectrum",w1=(2012,2014),w2=(2023,2025),reg="R3",spec=True)
 print(base.round(2).to_string())
+
+import json as _json
+_out = Path(__file__).resolve().parents[1] / "results" / "review_controls"; _out.mkdir(parents=True, exist_ok=True)
+(_out / "r05_decomposition_controls.json").write_text(_json.dumps(OUTD, indent=1))
