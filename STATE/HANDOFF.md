@@ -19,3 +19,8 @@ D-012 decision + deviation D7 recorded; revision6.py done (results/revision6).
 2. Bugs: R04-6 (revision5 avg share over years with share>0), R04-10 (df-corrected overdispersion), R04-14 (region key collision, Cyprus), R04-17 (Kitagawa 4000 draws, per-cy seeds), R04-12 (straddle with L sampling interval), R04-15 (draw-level clamp freq), R04-16 (captions from variables), R04-8 (Fig 7 from release3 predictions), R04-5 (lead time not estimable for new crossings).
 3. Manuscript restructure (D-012): abstract/results/discussion centred on bounds + independence (pp error with MC interval; drop 9,600 count & per-100k from main text), decomposition reported with spectrum + window variants, trends with pre-COVID window + constant countries, agreement at 85/90/95, 2025 common-base table, forecasting condensed + persistence recommended + "persistence nominally better" wording, model P documented honestly (equations, grids, selected config ~ full pooling) in supplement, GBM feature deviation, S12/S13 (MSSA rule drives levels: -17.9 pp), DRIAMS wording (500 per species; lower bound vs independence; overlap), R06-4 three-state categories, R06-13 implementation paragraph, R05 Atlas penicillin NWT mention, R05-11 within-network external.
 4. Responses R04-R07, verifier, gate re-score; then R08-R13.
+
+## 2026-12-04 15:5x UTC - paused by weekly usage limit
+Weekly model limit reached; resets 2026-12-10 02:00 UTC. Not a human blocker: the scheduled "continue" trigger will resume at state.json next_action.
+Pending: verifier round 3 and R12 (both interrupted before writing output; relaunch if not resumable), then R13 fixes, R10, R11, J.5, Part K.
+Open issues: see REVIEW/issues.csv (R08, R09, R13, V2 and six R04-R07 items awaiting verification).
