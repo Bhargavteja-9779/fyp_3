@@ -25,6 +25,7 @@ class Options:
     independence: bool = False        # S8 reference: P(both R) = a*b (point)
     fixed_weights: dict = field(default=None)  # S5: pathogen -> mean count, overrides weights
     spectrum: bool = False            # D2 (exploratory): renormalise weights over the regimen's spectrum
+    i_as_r_cells: tuple = ()          # review (R05-6): count I as resistant only for these (pathogen, group) cells
 
 
 def _beta(rng, r, n, nd):
@@ -39,7 +40,7 @@ def resistance_draws(cell: pd.DataFrame, rng, nd: int, opt: Options) -> dict:
         n = float(row.N)
         if n <= 0:
             continue
-        if opt.i_as_resistant and row.group != "COMB":
+        if (opt.i_as_resistant and row.group != "COMB") or (row.pathogen, row.group) in opt.i_as_r_cells:
             if pd.isna(row.S):
                 r = float(row.R)  # D1: groups without I/S reporting (MRSA, HLG) keep R
             else:
