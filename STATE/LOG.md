@@ -21,3 +21,4 @@
 - 2026-12-02T18:30:30Z E.6 gate v5 PASS (38; significance 3). Figure clarity fixes.
 - 2026-12-03T15:33:15Z P8.12: revision9 + round-2 responses committed; verifier round 2 and R08 reproduction launched (background subagents)
 - 2026-12-04T03:25:47Z P9.R08 done; verifier round 2 and R09 resumed after rate limit
+- 2026-12-04T09:33:08Z P9.R09 revision committed (a4f6c18); verifier round 3, R12, R13 launched
