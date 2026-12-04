@@ -7,6 +7,11 @@ ROOT = Path(__file__).resolve().parents[1]
 REF = ROOT / "manuscript" / "references"
 
 
+ISO_ABBR = {"Journal of the American Statistical Association": "J Am Stat Assoc", "Journal of Econometrics": "J Econom",
+            "Eurosurveillance": "Euro Surveill", "Euro Surveillance": "Euro Surveill"}
+BOOK_CITY = {"10.1007/b97478": "New York"}  # Springer-Verlag New York (Manski 2003, Springer Series in Statistics)
+
+
 def nlm_abbrev(doi):
     """NLM journal abbreviation from PubMed (esummary 'source') for a DOI, or None."""
     try:
@@ -36,10 +41,12 @@ def vancouver(m):
     a = ", ".join(names[:6]) + (", et al" if len(names) > 6 else "")
     y = (m.get("published-print") or m.get("published-online") or m.get("issued"))["date-parts"][0][0]
     j = (nlm_abbrev(m["DOI"]) or (m.get("short-container-title") or m.get("container-title") or [""])[0]).replace(".", "")
+    j = ISO_ABBR.get(j, j)  # R09-18: ISO/NLM abbreviations for journals without a PubMed record
     t = m["title"][0].rstrip(".*").replace("*", "")
-    vol, iss, pg = m.get("volume", ""), m.get("issue", ""), m.get("page", "")
+    vol, iss, pg = m.get("volume", ""), m.get("issue", ""), m.get("page", "") or m.get("article-number", "")
     if m.get("type") == "book":
-        return f"{a}. {t}. {m.get('publisher','')}; {y}. doi: {m['DOI']}"
+        loc = (m.get("publisher-location") or BOOK_CITY.get(m["DOI"].lower(), ""))
+        return f"{a}. {t}. {loc + ': ' if loc else ''}{m.get('publisher','')}; {y}. doi: {m['DOI']}"
     tail = f"{y}" + (f";{vol}" if vol else "") + (f"({iss})" if iss else "") + (f":{pg}" if pg else "")
     return f"{a}. {t}. {j}. {tail}. doi: {m['DOI']}"
 

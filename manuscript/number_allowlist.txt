@@ -1,4 +1,4 @@
-4.0 85 2015 2017 0.5 500 1,000 2018 2020 100,000 0 2000 2005 2012 2014 2016 2019 2022 2023 2024 2025 2026
+2021 5640517 4.0 85 2015 2017 0.5 500 1,000 2018 2020 100,000 0 2000 2005 2012 2014 2016 2019 2022 2023 2024 2025 2026
 90 80 95 10 20 100 99 2.5 97.5 0.05 1 2 3 4 5 6 8 14 30 31
 4,000 2,000
 5.5
@@ -9,3 +9,4 @@
 # 0.5 = probability smoothing (k+0.5)/(n+1); 500 sub-samples and 1,000 predictive draws (D4/D5 protocol); 2018 = DRIAMS year; 2020 = EUCAST breakpoint change year
 # 85 = secondary coverage threshold (D7); 2015, 2017 = window boundaries (D7)
 # 4.0 = CC BY 4.0 licence version
+# 2021 = end of breakpoint-transition window 2019-2021 (R05-6); 5640517 = Zenodo record id of DRIAMS (Data availability)

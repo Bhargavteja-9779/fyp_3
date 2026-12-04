@@ -96,7 +96,7 @@ def supplement():
         return "?"
     heads = {"Abstract": "Abstract", "1 Introduction": "1 Introduction", "2.1": "2.1 Design", "2.2": "2.2 Estimand", "2.3": "2.3 Partial",
              "2.4": "2.4 Uncertainty", "2.6": "2.6 Agreement", "2.7": "2.7 Forecasting", "2.8": "2.8 Deviations", "2.9": "2.9 Sensitivity",
-             "3.1": "3.1 Coverage", "3.2": "3.2 How", "3.3": "3.3 Change", "3.4": "3.4 Agreement", "3.5": "3.5 Forecasting", "3.6": "3.6 Sensitivity",
+             "3.1": "3.1 How", "3.2": "3.2 Coverage", "3.3": "3.3 Change", "3.4": "3.4 Agreement", "3.5": "3.5 Forecasting", "3.6": "3.6 Sensitivity",
              "4 Discussion": "4 Discussion", "Data availability": "Data availability", "Funding": "Funding"}
     L = {k: line_of(v) for k, v in heads.items()}
     sup = ROOT / "supplementary"

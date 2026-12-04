@@ -475,6 +475,9 @@ def main():
     ic = pd.read_csv(R1D / "inclusion.csv")
     for x in ic[~ic.included].itertuples():
         put(f"EXC.{x.country}{x.year}.npath", str(int(x.n_pathogens))); put(f"EXC.{x.country}{x.year}.iso", f"{int(x.total_isolates):,}")
+    ex = pd.read_csv(R1D / "A5_forecast_summary.csv").query("set == 'external' and regimen == 'R1'")
+    put("EXT.cov95.min", pct(ex.cov95.min())); put("EXT.cov95.max", pct(ex.cov95.max()))
+    put("EXT.w95.min", f"{ex.width95.min():.0f}"); put("EXT.w95.max", f"{ex.width95.max():.0f}")
     R5C = json.loads((ROOT / "results/review_controls/r05_decomposition_controls.json").read_text())
     put("R5C.min.mixdom", str(R5C["weights=min N across groups"]["mix_dominant"])); put("R5C.min.n", str(R5C["weights=min N across groups"]["n"]))
     for k, v in list(N.items()):
