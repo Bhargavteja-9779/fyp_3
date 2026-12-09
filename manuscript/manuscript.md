@@ -2,7 +2,7 @@
 
 Running title: Bounding combination antibiotic coverage
 
-Authors: [AUTHOR NAMES]; Affiliations: [AFFILIATIONS]; Corresponding author: [NAME, EMAIL]
+Authors: Bhargav Teja P N, Chinnu [SURNAME]; Affiliations: [AFFILIATIONS]; Corresponding author: Chinnu [SURNAME], [EMAIL]
 
 ## Abstract
 
@@ -138,7 +138,7 @@ When regimen coverage is computed from published surveillance aggregates, joint 
 
 ## Data availability statement
 
-Publicly available datasets were analysed in this study. EARS-Net data are available from the ECDC Surveillance Atlas of Infectious Diseases (https://atlas.ecdc.europa.eu), release dataset 2025.AMR.YEARLY.SDW9; ECDC material is licensed under CC BY 4.0 and was modified here by computing derived indicators. DRIAMS-B and DRIAMS-C are available under CC0 (https://doi.org/10.5061/dryad.bzkh1899q; Zenodo record 5640517). Code, split files, configuration files, run logs, the test-access log, result files, independent review reports with their control scripts, and the time-stamped protocol with its deviation log are available at [REPOSITORY URL / ZENODO DOI TO BE ADDED BY AUTHORS].
+Publicly available datasets were analysed in this study. EARS-Net data are available from the ECDC Surveillance Atlas of Infectious Diseases (https://atlas.ecdc.europa.eu), release dataset 2025.AMR.YEARLY.SDW9; ECDC material is licensed under CC BY 4.0 and was modified here by computing derived indicators. DRIAMS-B and DRIAMS-C are available under CC0 (https://doi.org/10.5061/dryad.bzkh1899q; Zenodo record 5640517). Code, split files, configuration files, run logs, the test-access log, result files, independent review reports with their control scripts, and the time-stamped protocol with its deviation log are available from the corresponding author on reasonable request.
 
 ## Ethics statement
 

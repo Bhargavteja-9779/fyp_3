@@ -24,3 +24,4 @@
 - 2026-12-04T09:33:08Z P9.R09 revision committed (a4f6c18); verifier round 3, R12, R13 launched
 - 2026-12-04T16:14:37Z paused: weekly usage limit until 2026-12-10 02:00 UTC; verifier3 and R12 interrupted
 - 2026-12-09T14:01:16Z P10: novelty re-check passed; R13 majors fixed; K.1-K.6 packaged; status ready-for-author-submission (D-014)
+- 2026-12-09T16:28:39Z P10: R10-R12 inline pass done; code availability -> on request; authors set (Bhargav Teja P N; Chinnu placeholder); docx/pdf rebuilt
