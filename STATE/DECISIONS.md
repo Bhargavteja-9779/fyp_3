@@ -63,3 +63,11 @@ Decision: centre the paper on partial identification and the independence error;
 
 ## 2026-12-02T08:25:13Z D-013 E.6 gate v4 FAIL (significance 2) -> novelty iteration 3
 Upgrades: U8 decision consequence of independence (country-years where independence-based coverage of 3GC+AG meets a threshold that the data-implied upper bound U cannot meet, at 80/85/90%, all-pathogen and spectrum-restricted; also where independence changes the ranking of R2 vs R3). U9 second isolate-level site: DRIAMS-C (12.4 GB, CC0) same check as D5. Rejected: head-to-head with Ciccolini/Hughes indices (their inputs are not public at country-year level).
+
+## D-014 (2026-12-09) Submit now; remaining review rounds deferred (user-directed)
+The user instructed: "Focus on novelty; if novelty is good, submit; small changes can follow in review round 1." The novelty re-check passed (REVIEW/novelty_recheck_2026-12-09.md). The R13 MAJOR framing issues were fixed (title, abstract and conclusions narrowed; bases and exploratory status labelled). The following were NOT done, and the deviation from MASTER_PROMPT J.5/K.7 is recorded:
+- R10, R11 and R12 review rounds
+- final independent verification of 48 fixes
+- two consecutive minor-only J.5 cycles
+- R13-6 to R13-12 (presentation)
+Status: ready for author submission, pending the author-only items.

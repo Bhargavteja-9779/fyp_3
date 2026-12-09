@@ -24,3 +24,7 @@ D-012 decision + deviation D7 recorded; revision6.py done (results/revision6).
 Weekly model limit reached; resets 2026-12-10 02:00 UTC. Not a human blocker: the scheduled "continue" trigger will resume at state.json next_action.
 Pending: verifier round 3 and R12 (both interrupted before writing output; relaunch if not resumable), then R13 fixes, R10, R11, J.5, Part K.
 Open issues: see REVIEW/issues.csv (R08, R09, R13, V2 and six R04-R07 items awaiting verification).
+
+## 2026-12-09 - READY FOR AUTHOR SUBMISSION (user-directed, D-014)
+HUMAN BLOCKER: complete manuscript/AUTHOR_VERIFICATION_CHECKLIST.md, fill the placeholders in Final_Manuscript.docx and cover_letter.docx, deposit the code on Zenodo, then submit using SUBMISSION_MANIFEST.md.
+Deferred to revision: R13-6..12. Not run: R10, R11, R12, and the final verification of 48 fixes (REVIEW/issues.csv status fixed-unverified).

@@ -1,7 +1,7 @@
 {
  "phase": "P8_review",
  "step": "8.3_novelty_iteration",
- "status": "in_progress",
+ "status": "ready-for-author-submission",
  "completed_steps": [
   "C.1",
   "0.1",
@@ -22,7 +22,7 @@
   "7.1",
   "7.2"
  ],
- "next_action": "WEEKLY USAGE LIMIT until 2026-12-10 02:00 UTC. On resume: (1) resume or relaunch verifier round 3 (all open issues in REVIEW/issues.csv -> REVIEW/verification3.md) and R12 integrity/biosafety audit (REVIEW/review_R12.md); (2) fix R13 issues (review_R13.md: narrow title/abstract to the cephalosporin-aminoglycoside combination, label bases and exploratory results in the abstract, demote secondary figures, figure legend fixes, DRIAMS figure panel) together with verifier/R12 findings; (3) R10 AE, R11 rejector; (4) J.5 cycles; (5) Part K.",
+ "next_action": "HUMAN BLOCKER: authors complete AUTHOR_VERIFICATION_CHECKLIST.md (names, affiliations, CRediT, funding, COI, Zenodo DOI, ethics waiver, AI human-verification text, suggested reviewers) and submit per SUBMISSION_MANIFEST.md. After reviewer comments arrive: address them plus deferred R13-6..12; optionally run R12 integrity audit before submission.",
  "target_journal": "Frontiers in Public Health",
  "publisher": "Frontiers Media SA",
  "topic": "National syndromic coverage of empiric antibiotic regimens for bloodstream infection in 30 European countries (population-level WISCA from EARS-Net), with partial-identification bounds for combination regimens, temporal trends and validated early warning of coverage falling below decision thresholds",
@@ -46,5 +46,5 @@
  "last_commit": null,
  "updated_utc": "2026-12-03T15:26:24Z",
  "method": "Beta-binomial hierarchical estimation of pathogen-drug resistance; regimen coverage = sum over pathogens of share x P(susceptible to >=1 regimen agent); Frechet bounds tightened by EARS-Net combined-resistance indicators; temporal hold-out and leave-country-out validation; probabilistic forecasts of threshold crossing vs pathogen-specific resistance thresholds",
- "last_completed": "P9.R13 busy-reader review logged; R09 revision a4f6c18"
+ "last_completed": "P10 K.1-K.6 packaging (user-directed submission, D-014)"
 }
