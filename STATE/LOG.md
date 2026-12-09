@@ -24,3 +24,4 @@
 - 2026-12-04T09:33:08Z P9.R09 revision committed (a4f6c18); verifier round 3, R12, R13 launched
 - 2026-12-04T16:14:37Z paused: weekly usage limit until 2026-12-10 02:00 UTC; verifier3 and R12 interrupted
 - 2026-12-09T14:01:16Z P10: novelty re-check passed; R13 majors fixed; K.1-K.6 packaged; status ready-for-author-submission (D-014)
+- 2026-12-09T17:18:31Z [P10.L] authors set (Bhargav Teja P N; Chinnu), code on request, funding/COI none, AI traces trimmed to minimal Frontiers-required statement; rebuilt; Submission_FrontiersPublicHealth.zip created

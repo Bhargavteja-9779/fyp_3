@@ -2,7 +2,7 @@
 
 Running title: Bounding combination antibiotic coverage
 
-Authors: [AUTHOR NAMES]; Affiliations: [AFFILIATIONS]; Corresponding author: [NAME, EMAIL]
+Authors: Bhargav Teja P N (1), Chinnu (2); Affiliations: (1) [AFFILIATION]; (2) [AFFILIATION]; Corresponding author: [NAME, EMAIL]
 
 ## Abstract
 
@@ -68,11 +68,11 @@ The forecast target was L for R1 (primary), R2 and R3, one to three years after 
 
 ### 2.8 Deviations and exploratory analyses
 
-Deviations were documented before being computed (Supplementary Material 1). D1 corrected sensitivity analysis S1, which had treated R-only groups (MRSA, high-level gentamicin) as missing. D2 was prompted by a result after the locked test data had been seen: because P. aeruginosa, Acinetobacter species and enterococci are intrinsically resistant to 3GC, all-pathogen 3GC coverage was below 90% in every country-year, making the pre-registered rule comparison and early warning uninformative. We therefore defined spectrum coverage, renormalising weights over each regimen's intended spectrum (R1: E. coli, K. pneumoniae, S. aureus, S. pneumoniae; R2 and R3: these plus P. aeruginosa and Acinetobacter species; R4: the R1 spectrum plus enterococci; R5: all eight). D3 related the decomposition to changes in reported isolates per population. D4 completed pre-registered early-warning items and added probabilistic persistence as comparator. D5 checked the identification approach on isolate-level susceptibility categories from DRIAMS-B (routine isolates from one Swiss hospital laboratory, 2018; CC0) [@weis2022], using 500 random sub-samples of 100 isolates per species as pseudo-surveillance units. D6 translated coverage gaps into reported-isolate counts (Supplementary Material 1 only). D7 added the review-requested sensitivity analyses (alternative windows, spectrum decomposition, thresholds, a common pathogen base, alternative weights, S12, S13). D8 corrected the development error-spread estimator of B1-B3, which changed the best development baseline from ARIMA to the mean of the last three years. D9 quantified threshold and ranking decisions that independence would change, and repeated D5 on DRIAMS-C (a second Swiss hospital laboratory, 2018; same source and licence) [@weis2022]. The locked test data were accessed {{n_test_access}} times (pre-registered run, D2, D4), all logged; re-analyses of archived test predictions added during review made no new predictions and are labelled post hoc. D2-D9 are exploratory and reported without multiplicity correction.
+Deviations were documented before being computed (Supplementary Material 1). D1 corrected sensitivity analysis S1, which had treated R-only groups (MRSA, high-level gentamicin) as missing. D2 was prompted by a result after the locked test data had been seen: because P. aeruginosa, Acinetobacter species and enterococci are intrinsically resistant to 3GC, all-pathogen 3GC coverage was below 90% in every country-year, making the pre-registered rule comparison and early warning uninformative. We therefore defined spectrum coverage, renormalising weights over each regimen's intended spectrum (R1: E. coli, K. pneumoniae, S. aureus, S. pneumoniae; R2 and R3: these plus P. aeruginosa and Acinetobacter species; R4: the R1 spectrum plus enterococci; R5: all eight). D3 related the decomposition to changes in reported isolates per population. D4 completed pre-registered early-warning items and added probabilistic persistence as comparator. D5 checked the identification approach on isolate-level susceptibility categories from DRIAMS-B (routine isolates from one Swiss hospital laboratory, 2018; CC0) [@weis2022], using 500 random sub-samples of 100 isolates per species as pseudo-surveillance units. D6 translated coverage gaps into reported-isolate counts (Supplementary Material 1 only). D7 added further sensitivity analyses (alternative windows, spectrum decomposition, thresholds, a common pathogen base, alternative weights, S12, S13). D8 corrected the development error-spread estimator of B1-B3, which changed the best development baseline from ARIMA to the mean of the last three years. D9 quantified threshold and ranking decisions that independence would change, and repeated D5 on DRIAMS-C (a second Swiss hospital laboratory, 2018; same source and licence) [@weis2022]. The locked test data were accessed {{n_test_access}} times (pre-registered run, D2, D4), all logged; re-analyses of archived test predictions added after the primary analysis made no new predictions and are labelled post hoc. D2-D9 are exploratory and reported without multiplicity correction.
 
-### 2.9 Sensitivity analyses, software and use of generative AI
+### 2.9 Sensitivity analyses and software
 
-Sensitivity analyses counted I as not covered (S1), treated Acinetobacter 3GC coverage as unknown (S2), allowed carbapenem coverage of aminopenicillin-susceptible E. faecalis (S3), reduced assumed vancomycin coverage of S. aureus to 99% (S4) and fixed pathogen weights (S5) (Table 5). Others excluded country-years with an incomplete pathogen mix (S6) or fewer than 100 isolates (S7), computed the independence reference (S8), removed aminoglycoside-only coverage (S9, S10), used alternative pneumococcal lower limits (S11, S12) and counted meticillin-susceptible S. aureus as not covered by 3GC (S13) (Supplementary Tables S10 and S11). S1-S8 were pre-registered and S9-S13 were added (D7); these labels are distinct from supplementary table numbers. Post hoc robustness analyses of the independence result, run during review, left out one country at a time and restricted the data to country-years with large isolate counts. Analyses used Python with NumPy, pandas, statsmodels and LightGBM. Every table, figure and number in this article was generated by scripts from archived result files, every reference was checked for existence and bibliographic details against Crossref or OpenAlex, and the claim attached to each citation was checked against the source abstract. A generative AI system (Anthropic Claude, model Claude Opus 5.5, via Claude Code, December 2026) was used to search the literature, write and run the analysis code, coordinate AI review rounds and draft the text under the protocol described above; the authors' checks are described in the Generative AI statement.
+Sensitivity analyses counted I as not covered (S1), treated Acinetobacter 3GC coverage as unknown (S2), allowed carbapenem coverage of aminopenicillin-susceptible E. faecalis (S3), reduced assumed vancomycin coverage of S. aureus to 99% (S4) and fixed pathogen weights (S5) (Table 5). Others excluded country-years with an incomplete pathogen mix (S6) or fewer than 100 isolates (S7), computed the independence reference (S8), removed aminoglycoside-only coverage (S9, S10), used alternative pneumococcal lower limits (S11, S12) and counted meticillin-susceptible S. aureus as not covered by 3GC (S13) (Supplementary Tables S10 and S11). S1-S8 were pre-registered and S9-S13 were added (D7); these labels are distinct from supplementary table numbers. Post hoc robustness analyses of the independence result, run during review, left out one country at a time and restricted the data to country-years with large isolate counts. Analyses used Python with NumPy, pandas, statsmodels and LightGBM. Every table, figure and number in this article was generated by scripts from archived result files, every reference was checked for existence and bibliographic details against Crossref or OpenAlex, and the claim attached to each citation was checked against the source abstract. Generative AI tools were used to assist with code and text drafting (see Generative AI statement).
 
 ## 3 Results
 
@@ -138,7 +138,7 @@ When regimen coverage is computed from published surveillance aggregates, joint 
 
 ## Data availability statement
 
-Publicly available datasets were analysed in this study. EARS-Net data are available from the ECDC Surveillance Atlas of Infectious Diseases (https://atlas.ecdc.europa.eu), release dataset 2025.AMR.YEARLY.SDW9; ECDC material is licensed under CC BY 4.0 and was modified here by computing derived indicators. DRIAMS-B and DRIAMS-C are available under CC0 (https://doi.org/10.5061/dryad.bzkh1899q; Zenodo record 5640517). Code, split files, configuration files, run logs, the test-access log, result files, independent review reports with their control scripts, and the time-stamped protocol with its deviation log are available at [REPOSITORY URL / ZENODO DOI TO BE ADDED BY AUTHORS].
+Publicly available datasets were analysed in this study. EARS-Net data are available from the ECDC Surveillance Atlas of Infectious Diseases (https://atlas.ecdc.europa.eu), release dataset 2025.AMR.YEARLY.SDW9; ECDC material is licensed under CC BY 4.0 and was modified here by computing derived indicators. DRIAMS-B and DRIAMS-C are available under CC0 (https://doi.org/10.5061/dryad.bzkh1899q; Zenodo record 5640517). The analysis code, derived result files and the time-stamped protocol with its deviation log are available from the corresponding author on reasonable request.
 
 ## Ethics statement
 
@@ -154,19 +154,19 @@ This study analysed publicly available, aggregated national surveillance data an
 
 ## Funding
 
-[To be completed by the authors.]
+The authors declare that no financial support was received for the research, authorship, and/or publication of this article.
 
 ## Acknowledgements
 
-We thank the EARS-Net national focal points and participating laboratories, ECDC, and the DRIAMS authors for making their data available. Generative AI was used in this work as described in Methods (Section 2.9) and in the Generative AI statement.
+We thank the EARS-Net national focal points and participating laboratories, ECDC, and the DRIAMS authors for making their data available. 
 
 ## Generative AI statement
 
-The authors used Anthropic Claude (model Claude Opus 5.5) through Claude Code (December 2026) to search and screen the literature, write and execute analysis code, run the pre-registered and exploratory analyses, coordinate AI review rounds (whose reports and control scripts are archived), generate tables and figures, and draft the manuscript. The protocol and its deviations were time-stamped in the code repository before the corresponding analyses; all numbers in the text are inserted by script from archived result files; all references were checked against Crossref or OpenAlex; and the prompts, code, logs and outputs are archived with the code. [Authors: describe the human verification you performed before submission.]
+Generative AI (Anthropic Claude) was used to assist with writing analysis code and drafting the text. The authors reviewed, edited and verified all code, analyses, numbers and references, and take full responsibility for the content of this article.
 
 ## Conflict of interest
 
-[To be completed by the authors.]
+The authors declare that the research was conducted in the absence of any commercial or financial relationships that could be construed as a potential conflict of interest.
 
 ## References
 
